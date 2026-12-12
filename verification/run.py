@@ -36,3 +36,15 @@ with fitz.open(part1/"original/ssrn-7114138.pdf") as src, fitz.open(part1/"Two-P
     if len(src)!=27 or len(dst)!=34 or any(p.get_pixmap().digest != dst[i+1].get_pixmap().digest for i,p in enumerate(src)):
         raise ValueError("Check original pages in Part I")
     print("PASS 27 original pages in the reading edition")
+
+clock = root/"Entropic-Clocks"
+with fitz.open(clock/"Entropic-Clocks-v1.1.pdf") as dst:
+    if len(dst)!=29 or [item[2] for item in dst.get_toc() if item[0]==1]!=[1,2,25]:
+        raise ValueError("Check clock edition pagination or bookmarks")
+    if {link.get("page") for link in dst[0].get_links() if link["kind"]==fitz.LINK_GOTO}!={1,24}:
+        raise ValueError("Check clock guide links")
+    for path,offset,count in [(clock/"original/ssrn-7154998.pdf",1,23),(tripod/"Tripod-Clock.pdf",24,5)]:
+        with fitz.open(path) as src:
+            if len(src)!=count or any(p.get_pixmap().digest!=dst[offset+i].get_pixmap().digest for i,p in enumerate(src)):
+                raise ValueError(f"Page mismatch for {path.name}")
+            print(f"PASS {count} pages from {path.name}")

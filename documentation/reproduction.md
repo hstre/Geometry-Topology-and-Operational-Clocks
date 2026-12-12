@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python verification/run.py
 ```
 
-On Windows use `.venv\Scripts\activate` in Command Prompt. The runner uses temporary working directories. It compares algebraic script output with the matching text files after stripping outer whitespace. For tripod floating-point results and CSV values it allows absolute error 1e-10 and relative error 1e-9. It also compares rendered pages of Part I against the July PDF.
+On Windows use `.venv\Scripts\activate` in Command Prompt. The runner uses temporary working directories. It compares algebraic script output with the matching text files after stripping outer whitespace. For tripod floating-point results and CSV values it allows absolute error 1e-10 and relative error 1e-9. It also compares the rendered pages of both reading editions against their July originals and checks the appended tripod supplement.
 
 | Location | What to inspect |
 | --- | --- |
@@ -31,6 +31,6 @@ python verification/build.py
 python verification/run.py
 ```
 
-The build replaces the generated PDFs. It compiles each LaTeX source twice, then assembles Part I with bookmarks and internal links. The original July paper is an input PDF. Only the guide and correction have LaTeX sources here. The tripod figure is an input as well. PDF metadata and rendering can vary across TeX installations.
+The build replaces the generated PDFs. It compiles each LaTeX source twice, then assembles both reading editions with bookmarks and internal links. The July papers are input PDFs. The guides, correction and supplement have LaTeX sources here. The tripod figure is an input as well. PDF metadata and rendering can vary across TeX installations.
 
 To verify the distributed files before a rebuild, use `sha256sum -c documentation/SHA256SUMS` from the root on systems with GNU coreutils.

@@ -21,3 +21,4 @@ for src in sorted(root.glob("*/*.tex")) + sorted(root.glob("*/*/*.tex")):
         pdf.write_bytes((Path(out)/pdf.name).read_bytes())
         print(pdf.relative_to(root))
 subprocess.run([sys.executable, root/"Two-Photons-I/assemble-part-i.py"],check=True)
+subprocess.run([sys.executable, root/"Entropic-Clocks/assemble.py"],check=True)
