@@ -1,0 +1,7 @@
+k 0 Smith entries [2, 2, 0] orientation lifts 0
+k 0 compact OM5 16 A1 circles 8
+k 1 Smith entries [1, 4, 0] orientation lifts 4
+k 1 compact OM5 16 A1 circles 0
+local combinations checked 131072 including redundant frames
+complex Clifford test 55 matrices, ranks give kernels 16 and 8
+All assertions passed.

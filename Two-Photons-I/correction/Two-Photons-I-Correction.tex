@@ -1,0 +1,423 @@
+% Standalone source. Compile twice with pdflatex. No bibliography processor required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143458}
+\definecolor{accent}{HTML}{006964}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Correction to Two Photons from the Klein Bottle},pdfauthor={Steffen Rentschler}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Correction to Two Photons from the Klein Bottle}
+\fancyhead[R]{\small\color{accent}Reading edition 1.1 \quad 12 December 2026}
+\fancyfoot[L]{\small Steffen Rentschler}\fancyfoot[R]{\thepage}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\Pin}{\mathrm{Pin}}
+\newcommand{\cA}{\mathcal A}\newcommand{\cL}{\mathcal L}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{accent}\small CORRECTION AND ADDENDUM \quad / \quad 12 DECEMBER 2026 \quad / \quad READING EDITION\par}
+\vspace{1em}
+{\sffamily\color{ink}\huge\bfseries Correction to Two Photons from the Klein Bottle\par}
+\vspace{.5em}
+{\sffamily\Large Integral torsion, omitted fixed points and the defect exterior\par}
+\vspace{.8em}
+{\large Steffen Rentschler\par}
+\vspace{1em}\hrule
+\begin{abstract}
+The July 2026 manuscript (SSRN 7114138) misstates twisted integral
+cohomology in its mass discussion and omits fixed points in its
+proposed geometric core. Its zero-mode gauge action also misses a
+freely acting isometry. We specify the corrections and distinguish
+them from additional results on flux quantization and supersymmetry
+outside the sources. The original electric winding lattice survives.
+The exclusively $A_1$ filling does not. The four-dimensional tension
+formula remains conditional on the asymptotic geometry.
+\end{abstract}
+\section{Corrections to the July manuscript}
+\paragraph{Abstract, Sections 1 and 4.2, and conclusion.}
+The flat Klein bottle also has the free order-two isometry
+$S(y,z)=(y+1/2,z)$ in unit coordinates. It acts trivially on both
+vector zero modes. If $S$ preserves the full compactification data
+and is gauged, the disconnected gauge group displayed in Ref.~\cite{I}
+is incomplete as a description of the full gauge symmetry.
+Part II \cite{II} distinguishes $S$ from charge conjugation and
+computes its nontrivial action on the integral two-form data.
+
+\paragraph{Page 23, Section 11.3.}
+Replace the claim that $H^1(K;o)$ is free by
+$H^1(K;o)=\Z\oplus\Z_2$ with integral orientation coefficients $o$.
+The electric group in Appendix A is $H_1(K;o)=\Z$. The free harmonic
+mode is massless in the stated flat kinetic reduction. Its masslessness
+does not follow from the absence of integral cohomological torsion.
+\paragraph{Abstract, Sections 9.1--9.3 and conclusion.}
+The original involution is $k=0$ below. In addition to two $A_1$
+components the enlarged quotient contains four components with
+normal geometry $\R^5/\Z_2$ per defect. Withdraw the assertion that
+an $A_1$ resolution alone completes the core. Proposition 3 retains
+its conditional cone calculation. It cannot establish that the
+microscopic sources realize that cone.
+\paragraph{Prior work (Section 10).}
+Greene, Kabat, Levin and Porrati \cite{GKLP} study six-dimensional
+fields on the same flat Klein-bottle geometry and analyze the
+consequences of $\Pin^\pm$ boundary conditions for discrete symmetries
+in four dimensions. The questions here concern the metric and
+twisted-form vectors, their gauge action and their integral charges.
+
+\paragraph{Conventions for the addendum.}
+Use unit coordinates $y,z$ on a covering torus with physical periods
+$L_y,2L_z$. On the universal cover write
+\begin{equation}
+ b(y,z)=(y+1,z),\qquad a(y,z)=(-y,z+1/2),\qquad
+ K=\R^2/\langle a,b\rangle,\qquad aba^{-1}=b^{-1}.
+\end{equation}
+Write $o$ for the integral orientation system, with $a$ acting by $-1$
+and $b$ by $+1$. The ordinary harmonic one-form $dz$ and the twisted
+one-form $dy\otimes\varepsilon$ span their respective real spaces.
+Here $\varepsilon$ is a local orientation generator. In a product with
+four-dimensional spacetime the corresponding vectors come from $G_{\mu z}$
+and $B_{\mu y}$, respectively. We fix the natural orientation lift of
+each diffeomorphism. The maps
+\begin{equation}
+ c_k(y,z)=(y+k/2,-z),\qquad k=0,1
+\end{equation}
+invert both harmonic forms. On the cover,
+\begin{equation}\label{normal}
+ c_k^2=b^k,\qquad c_kac_k^{-1}=b^ka^{-1},\qquad
+ c_kbc_k^{-1}=b.
+\end{equation}
+Both descend to involutions of $K$. The glide used to form $K$ acts
+trivially on the surviving modes.
+
+\subsection{Integral coefficients}
+For the cellular attaching word $aba^{-1}b$, the two Fox derivatives
+evaluate to $1-\rho(aba^{-1})=0$ and
+$\rho(a)+\rho(aba^{-1})=0$ in the orientation representation.
+The twisted cellular boundary in degree one is $(-2,0)$. Thus
+\begin{align}
+ H_1(K;o)&=\Z[b],&
+ H^1(K;o)&=\Z x\oplus\Z_2\tau,\label{lat}\\
+ H^0(K;o)&=0,& H^2(K;o)&=\Z .
+\end{align}
+A crossed homomorphism $v$ obeys
+$v(gg')=v(g)+\rho(g)v(g')$. We use representatives
+$(v(a),v(b))=(0,1)$ for $x$ and $(1,0)$ for $\tau$.
+Coboundaries change the first entry by an even integer. Equivalently,
+$\tau$ is the Bockstein of $1\in H^0(K;\F)$ for multiplication by two
+on $o$. These calculations also follow by twisted Poincar\'e duality
+\cite{Hat}.
+
+\begin{prop}\label{action}
+The pullback on $L=H^1(K;o)$ is
+\begin{equation}
+ c_k^*x=-x+k\tau,\qquad c_k^*\tau=\tau .
+\end{equation}
+In coordinates $(n,d)$ it is $(-n,d+k\bar n)$, where bars denote
+reduction modulo two. For $k=1$ the free quotient has no equivariant
+integral splitting.
+\end{prop}
+\begin{proof}
+Using \eqref{normal} gives $v(b^ka^{-1})=kv(b)+v(a)$.
+The natural coefficient lift contributes a minus sign. Thus the
+transformed values are $(-v(a)-kv(b),-v(b))$ modulo coboundaries.
+Replacing $x$ by $x+\tau$ leaves the extra $k\tau$ unchanged.
+\end{proof}
+The $\Z_2$ in \eqref{lat} pairs trivially with the free electric cycle.
+Its appearance does not halve the electric winding unit.
+
+Put $S(y,z)=(y+1/2,z)$, so $c_1=c_0S$. Since $SaS^{-1}=ba$,
+$SbS^{-1}=b$ and $S$ preserves local orientation, pullback sends
+$v(a)$ to $v(a)+v(b)$ and fixes $v(b)$. Thus $S^*x=x+\tau$
+and $S^*\tau=\tau$. The next calculation includes the additional
+circle of Section 7.2 of Ref.~\cite{I}.
+\section{Fixed sets and the compact comparison}\label{sec:core}
+
+The geometric calculation includes an extra circle $u$ of unit
+period and a transverse plane with coordinate $w$. The glide $a$ acts
+as before. Define
+\begin{equation}
+ h_k(w,y,z,u)=(-w,y+k/2,-z,-u).
+\end{equation}
+On the torus cover $a$ is free and $\langle a,h_k\rangle=\Z_2^2$.
+A point of $K$ fixed by $c_k$ can lift either to a point fixed by $c_k$
+on the torus or to one fixed by $ac_k$. For $k=0$ the first set
+consists of the circles $z=0,1/2$, exchanged by $a$. For $k=1$ it is
+empty. In both cases the second set solves
+\begin{equation}
+ 2y=-k/2\pmod1,\qquad 2z=1/2\pmod1 .
+\end{equation}
+Its four points form two pairs. Thus both involutions have fixed points.
+
+At $w=0$ one also requires $2u=0$ modulo one. Along the fixed circles
+the normal action inverts four coordinates, giving $\R^4/\Z_2$.
+At the isolated internal fixed points it inverts five, giving
+$\R^5/\Z_2$. The latter are standard OM5 candidates in the M-theory
+frame. The ordinary $A_1$ resolution does not fill these links.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & $k=0$ & $k=1$\\
+\midrule
+Fixed circles on $K$ & 1 & 0\\
+Isolated fixed points on $K$ & 2 & 2\\
+Four-normal components per defect & 2 & 0\\
+Five-normal components per defect & 4 & 4\\
+Compact orientifold of Ref.~\cite{GM} & B$'$ & A$'$\\
+Compact six-dimensional $(T,H,V)$ & $(9,20,8)$ & $(9,12,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Temporarily replace the $w$ plane by a two-torus with inversion.
+There are four defect regions. In the ordering $(y,z,u,w_1,w_2)$ let
+$y'=y-k/4$, $z'=z-1/4$. The generator $\alpha=ah_k$ becomes full
+inversion, while $\beta=h_k$ becomes
+\[
+ (y',z',u,w_1,w_2)\mapsto
+ (y'+k/2,-z'+1/2,-u,-w_1,-w_2).
+\]
+Permuting the four reflected coordinates gives exactly the affine actions
+in Ref.~\cite{GM}, models B$'$ and A$'$. Their spectra both obey
+$H-V+29T=273$, the irreducible gravitational anomaly test. The spectra
+refer to the compact models with their specified projections. See also
+the related discussion in Ref.~\cite{MV}, Section 3. The agreement
+fixes the historical attribution and provides a check on fixed-set
+counting. Equality of affine actions alone does not fix discrete quantum
+choices or construct a unique noncompact limit.
+
+\subsection{A necessary distinction between the two form fields}\label{sec:compare}
+Let $U=K\times S^1_u$ and use the orientation twist of $U$ for the
+M-theory three-form. Choose an orientation of the extra circle and let
+$q=[du]$. On the internal product,
+\begin{equation}
+ H^2(U;o_U)=H^2(K;o)\oplus H^1(K;o)\,q
+          =\Z\omega\oplus(\Z x\oplus\Z_2\tau)q .
+\end{equation}
+The natural action of $(c_k,R_u)$ on the first summand has the extra
+orientation sign from $R_u$. On the second summand that sign cancels
+the pullback sign of $q$. Hence
+\begin{equation}\label{three}
+ \omega\mapsto-\omega,\qquad xq\mapsto-xq+k\tau q,\qquad
+ \tau q\mapsto\tau q .
+\end{equation}
+For $S$ alone the action on $\omega$ is trivial and $xq$ gains
+$\tau q$. Intrinsically, for $v=m\omega+n xq+d\tau q$ the difference
+$(S^*-1)v=\bar n\,\tau q$ detects exactly odd $n$. This kernel test
+survives a change of basis transporting the action. The component names
+depend on the frame. For example $u\mapsto u+2z$ descends, commutes
+with $(c_k,R_u)$ and adds $\omega$ to $xq$ modulo torsion, using
+$\omega=2\,dy\wedge dz$ with its orientation coefficient.
+The splitting is preserved by the original product maps. The vector
+$C_{\mu yz}$ used in the original comparison \cite{I,AKP} follows
+$\omega$. The mixed transformation is carried by $C_{\mu yu}$ in this
+frame. Reduction along $u$ yields a two-form on $K$ with the latter
+component. In particular a zero $u$ momentum does not by itself
+specify the reflection parity of a tensor index. Equation~\eqref{three}
+prevents transferring the mixed law to the original AOA photon without
+an explicit duality or a different identification. This is a statement
+about the linear action on the lattice of flux differences, leaving
+possible affine shifts of a quantized $C$-field background open.
+
+\section{Flux on the excised five-dimensional space}\label{sec:flux}
+We start with $k=1$ because the half-shift removes all $A_1$ circles,
+isolating the OM5 links. We then restore the circles below. Assume flat, trivially framed spectator directions, periodic
+translation lifts and the ordinary OM5 charge assignment. The link of
+each OM5 is $\RP^4$ with quotient charge $-1/2$ in M5 units
+\cite{Wit,Hori,HK}. Four such charges require two unit M5 orbits if there
+is no net outward flux and no other magnetic source. At $w=0$ take
+representatives
+\begin{align}
+ {\rm OM5}:&\quad (y,z,u)\in
+ \{1/4\}\times\{1/4,3/4\}\times\{0,1/2\},\nonumber\\
+ {\rm M5}:&\quad (y,z,u)\in
+ \{1/4\}\times\{1/4,3/4\}\times\{1/4\}.
+\end{align}
+The latter have trivial stabilizers. Delete disjoint small neighborhoods
+of all six orbits and cut off the plane at large radius. Denote the
+resulting connected smooth five-manifold by $X$. Its boundary is
+$Y_\infty\sqcup4\RP^4\sqcup2S^4$, with $Y_\infty$ the four-dimensional
+mapping torus of $(c_1,R_u)$ on $U$. It differs from $Y_1$.
+
+\begin{prop}\label{fluxprop}
+With the periodic lifts specified below, $X$ admits an $m_c$ structure
+whose twisted integral lift of $w_4$ has link periods
+$(-1,-1,-1,-1,2,2)$ and outer period zero, using common source-link
+conventions. The physical flux in units of $2\pi$ is half the real image
+of this lift.
+\end{prop}
+\begin{proof}
+The $\Pin^+$ lifts in Section~\ref{sec:spinor} commute and square to
+one, hence descend on the free cover. The remaining requirement
+\cite{FH} is $\widetilde c\in H^4(X;o_X)$ with
+$\widetilde c\bmod2=w_4(TX)$. Since
+$H^5(X;o_X)\cong H_0(X,\partial X;\Z)=0$, the Bockstein obstruction
+vanishes. Choose any lift $c_0'$.
+
+On $\RP^4$ the stable tangent formula gives $(1+t)^5$ and fourth
+Stiefel--Whitney number one. On $S^4$ it is zero. At the outer boundary
+the radial and angular directions are trivial and the vertical bundle
+has rank three. Thus the desired values have the correct parity on
+each component. The connecting homomorphism
+\[
+ H^4(\partial X;o_X)\to H^5(X,\partial X;o_X)\cong\Z
+\]
+is the signed sum, by duality. With the common reversal for the inner
+links the prescribed sum is still zero. The difference between the
+target periods and those of $c_0'$ is even and has sum zero. Its half
+therefore extends by exactness to $q'\in H^4(X;o_X)$.
+Now $\widetilde c=c_0'+2q'$ has all prescribed properties.
+\end{proof}
+This proves existence on the source complement. It does not establish
+a differential refinement with all specified boundary potentials or
+worldvolume anomaly cancellation. An individual link cannot be capped
+by a smooth compact five-manifold with no other boundary. Its nonzero
+Stiefel--Whitney number already obstructs unoriented null-bordism
+\cite{MS}. The compact comparison supplies a framework for treating
+the singular sources rather than a smooth local cap.
+
+\paragraph{The original case $k=0$.}
+On the quarter grid, representatives for the four OM5 links have
+$y=0,1/2$, $z=1/4$ and $u=0,1/2$. For the two regular M5 orbits
+keep those $y,z$ values and take $u=1/4$. The other two fixed
+components are circles with $z=0$, $u=0,1/2$, paired with their
+$z=1/2$ images by $a$. Before pairing, $h_0$ acts as the identity
+on each circle and as inversion on its trivial rank-four normal bundle.
+Thus excision adds two $S^1\times\RP^3$ boundary components to the
+preceding list. Each is parallelizable, so its fourth Stiefel--Whitney
+number is zero. Prescribing zero periods on them preserves the parity
+and sum conditions in Proposition~\ref{fluxprop}. Its proof applies
+unchanged to this enlarged boundary with $(c_0,R_u)$ at infinity.
+This is one allowed topological boundary assignment. It leaves local
+$A_1$ degrees of freedom and possible flat potentials undetermined.
+
+\section{Supergravity on the positive exterior}\label{sec:spinor}
+Work on the cover with worldvolume directions $0,\ldots,5$ and
+transverse directions $(6,7,8,9,10)=(w_1,w_2,y,z,u)$ in local
+orthonormal units. For periodic translations take
+\begin{equation}
+ P_a=\Gamma_8,\qquad P_h=\Gamma_6\Gamma_7\Gamma_9\Gamma_{10},\qquad
+ T=P_aP_h=\Gamma_{6789\,10}.
+\end{equation}
+The distinct spacelike gamma matrices anticommute and square to one.
+The first two lifts commute and square to one, consistent with the
+affine relations modulo periodic translations. Their common positive
+projector $(1+P_a)(1+P_h)/4$ has trace eight. Here $P_h$ includes
+rotation of the transverse plane. The internal lift alone,
+$\Gamma_9\Gamma_{10}$, squares to $-1$.
+
+Use the magnetic M5 ansatz \cite{M5} on a source-free patch with $H>0$,
+\begin{equation}
+ ds^2=H^{-1/3}ds^2_{5,1}+H^{2/3}ds^2_{\perp,0},\quad
+ G_4=-*_{\perp,0}dH,\quad \Delta_{\perp,0}H=0 .
+\end{equation}
+The star uses the flat transverse metric and the indicated coordinate
+order. Invariant $H$ makes $G_4$ odd under $a$ and even under $h_1$.
+With mostly plus signature choose the convention
+\[
+ {\cal D}_M=\nabla_M-\frac{1}{288}
+  (\Gamma_M{}^{NPQR}-8\delta_M^N\Gamma^{PQR})G_{NPQR},
+\]
+where the five-index term is fully antisymmetrized. For
+$\epsilon=H^{-1/12}\epsilon_0$, take out the common factor
+$H^{-1/12}/12$ and use the orthonormal derivatives of $\log H$.
+The coefficient of derivative $j$ in component $m$ is
+\begin{equation}\label{kse}
+ \begin{cases}
+ -\Gamma_m\Gamma_j(1-T),&m<6,\\
+ -(1-T),&m=j,\\
+ 2\Gamma_m\Gamma_j(1-T),&m\ge6,\ m\ne j.
+ \end{cases}
+\end{equation}
+Indeed, for the coframe warp exponents $-1/6,1/3$ the off-diagonal
+spin connection gives respectively $-1,2$ times $\Gamma_m\Gamma_j$
+in these units. The derivative of the spinor gives $-1$ on the
+diagonal. Contracting the complementary transverse four indices
+contributes the opposite terms multiplied by $T$. The companion check
+constructs the contractions before applying the projector.
+The constant Majorana spinors obeying both quotient projections
+therefore yield eight solutions in this ansatz.
+The relative lift sign is tied to magnetic orientation. With $P_a$
+fixed, reversing $P_h$ selects $T=-1$. At a point with nonzero
+gradient, the longitudinal equation then contains an invertible
+transverse Clifford contraction, excluding any nonzero solution of this
+form for the stated flux sign.
+
+\paragraph{Long distance and breakdown.}
+On the covering three-torus each OM5 lifts with charge $-1$ and each
+regular M5 image has charge $+1$. At every occupied $(y,z)$ the
+$u$-profile is proportional to
+$-\delta_0+\delta_{1/4}-\delta_{1/2}+\delta_{3/4}$, in unit coordinates.
+Its Fourier coefficient vanishes unless $n_u=2\bmod4$. Thus the
+two-dimensional logarithmic source vanishes for this array.
+The remaining decaying Green functions are proportional to
+$K_0(mr)$ with $m\ge4\pi/L_u$. An additive positive constant gives
+a positive exterior. Near an isolated negative source the leading
+term is $-q/\rho^3$ with $q>0$. Consequently the harmonic ansatz
+cannot remain positive down to that source. This limitation persists
+even with zero total charge.
+
+With asymptotically constant moduli, unwarped limiting cover and the
+two-derivative four-dimensional Einstein relation for pure tension,
+the half-angle quotient gives $\delta=\pi$ and
+$T_{\rm eff}=\delta/(8\pi G_4^{\rm Newton})=1/(8G_4^{\rm Newton})$.
+This conditional asymptotic inference assigns no separate microscopic
+tension to each link.
+
+With the proposed core filling withdrawn, the physical tension of
+the completed defect and any relic predictions that rely on this
+completion remain open (Part I, Sections 11.2 and 12). The separate
+stability argument for winding relics assumes conserved charge and
+the absence of an allowed decay channel.
+
+
+\paragraph{Scope and review.}
+The comparison with known compact orientifolds checks the geometric
+identification. It leaves local quantum dynamics and the boundary data
+of the singular sectors open. AI assistance was used for drafting,
+calculation and non-blind review. The script \texttt{correction/verify.py}
+checks selected matrix and orbit identities. Its Clifford calculation
+uses the spin connection coefficients as inputs. No formal peer
+review is claimed.
+
+\begin{thebibliography}{99}\small
+\bibitem{I} S. Rentschler, \emph{Two Photons from the Klein Bottle.
+Disconnected Gauge Structure from Metric and Twisted-Form Zero Modes},
+July 2026 manuscript, \href{https://ssrn.com/abstract=7114138}{SSRN 7114138}.
+\bibitem{II} S. Rentschler, \emph{Two Photons from the Klein Bottle II.
+A hidden half-translation and the lifting of integral flux in flat
+Klein-bottle bundles}, version 1.0 (2026).
+\bibitem{GKLP} B. Greene, D. Kabat, J. Levin and M. Porrati,
+\emph{Compactification without orientation, or a topological scenario for
+CP violation}, \arx{2510.05270}, \href{https://doi.org/10.1103/fp2t-9xwj}{Phys. Rev. D}.
+\bibitem{GM} R. Gopakumar and S. Mukhi, \emph{Orbifold and Orientifold
+Compactifications of F-Theory and M-Theory to Six and Four Dimensions},
+\arx{hep-th/9607057}, especially models A$'$ and B$'$.
+\bibitem{Hat} A. Hatcher, \emph{Algebraic Topology}, Cambridge University
+Press (2002), Section 3.3 and local coefficients.
+\bibitem{MS} J. W. Milnor and J. D. Stasheff, \emph{Characteristic Classes},
+Princeton University Press (1974).
+\bibitem{MV} M. Montero and C. Vafa, \emph{Cobordism Conjecture,
+Anomalies, and the String Lamppost Principle}, \arx{2008.11729}.
+\bibitem{AKP} O. Aharony, Z. Komargodski and A. Patir, \emph{The Moduli
+Space and M(atrix) Theory of 9d N=1 Backgrounds of M/String Theory},
+\arx{hep-th/0702195}.
+\bibitem{Hori} K. Hori, \emph{Consistency Conditions for Fivebrane in
+M-Theory on $\R^5/\Z_2$ Orbifold}, \arx{hep-th/9805141}.
+\bibitem{HK} A. Hanany and B. Kol, \emph{On Orientifolds, Discrete
+Torsion, Branes and M Theory}, \arx{hep-th/0003025}.
+\bibitem{FH} D. S. Freed and M. J. Hopkins, \emph{Consistency of M-Theory
+on Nonorientable Manifolds}, \arx{1908.09916}, Definition 2.1.
+\bibitem{M5} A. Miemiec and I. Schnakenburg, \emph{Basics of M-Theory},
+\arx{hep-th/0509137}, especially Section 5.1. Signs here are fixed by
+the displayed gravitino equation.
+\bibitem{Wit} E. Witten, \emph{Five-branes and M-Theory on an Orbifold},
+\arx{hep-th/9512219}.
+\end{thebibliography}
+\end{document}

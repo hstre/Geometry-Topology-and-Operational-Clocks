@@ -1,0 +1,3 @@
+531441 group triples passed the twisted Z4 lift check.
+k = 0 Wang image [(0, 0)]
+k = 1 Wang image [(0, 0), (1, 0)]

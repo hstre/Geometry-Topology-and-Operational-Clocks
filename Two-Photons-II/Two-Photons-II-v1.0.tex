@@ -1,0 +1,735 @@
+% Standalone source. Compile twice with pdflatex. No bibliography processor required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143458}
+\definecolor{accent}{HTML}{006964}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Two Photons from the Klein Bottle II},pdfauthor={Steffen Rentschler}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two Photons from the Klein Bottle II}
+\fancyhead[R]{\small\color{accent}Version 1.0 \quad 12 December 2026}
+\fancyfoot[L]{\small Steffen Rentschler}\fancyfoot[R]{\thepage}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\Pin}{\mathrm{Pin}}
+\newcommand{\cA}{\mathcal A}\newcommand{\cL}{\mathcal L}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{accent}\small VERSION 1.0 \quad / \quad 12 DECEMBER 2026 \quad / \quad FOR INDEPENDENT REVIEW\par}
+\vspace{1.1em}
+{\sffamily\color{ink}\huge\bfseries Two Photons from the Klein Bottle II\par}
+\vspace{.55em}
+{\sffamily\Large A hidden half-translation and the lifting of integral flux\\[2pt]
+in flat Klein-bottle bundles\par}
+\vspace{.9em}
+{\large Steffen Rentschler\par}
+\vspace{1em}\hrule
+\begin{abstract}
+A free half-translation $S$ of the Klein bottle fixes both harmonic
+vector modes but adds torsion to the free integral generator. We separate
+its background $B$ from the sign background $A$ of charge conjugation.
+A twisted Maxwell class $F$ lifts through the degree-one coefficient
+system precisely when $B\smile\bar F=0$. We compute the additional
+Serre differential for the total two-form flux. It can identify distinct
+lifts without changing the allowed Maxwell classes. A second fibration
+checks this effect on $\RP^3\times S^1$. The Postnikov class $b_S w_2$ detects existence and restricts to
+$w_1w_2$ on the diagonal $B=A$. Counting total-space classes requires
+the separate identification $D\sim D+B^2$. A finite action tests
+existence only. Its dynamical realization remains open.
+In the pure-shift example the obstruction vanishes for zero Maxwell
+flux, yet two candidate lifts represent just one total-space class.
+For finite holonomies we determine the sharp power of two needed to
+test existence and give a spin example where the shear cancels the obstruction.
+\end{abstract}
+
+\section{Question and scope}
+A real harmonic expansion can identify the local gauge bosons while
+discarding a distinction between the transformations that act on their
+quantized fluxes. We ask whether this happens for the two-vector model of
+Ref.~\cite{I}. The answer is affirmative already for two affine maps
+differing by a half-period. The sharp test is whether a prescribed
+charge-conjugating Maxwell bundle admits discrete flux data consistent
+with its transition functions.
+
+The distinction between $H_1(K;o)$ and $H^1(K;o)$ corrects the
+integral cohomology statement on p.~23 of Ref.~\cite{I}. The electric
+homology calculation there remains valid. Here we study a compact
+nonchiral two-form with ordinary twisted integral quantization.
+This is a model assumption. We leave open whether the AOA or
+M-theory field requires a shift or a K-theoretic refinement.
+The independent backgrounds in Section~\ref{sec:lift} separate the
+test for existence from the counting problem. Section 5 gives a finite
+description of the test. The arguments require no assumption about
+an eleven-dimensional defect core.
+
+\paragraph{From Part I to Part II.}
+Part I determines the two local vector fields and the sign of their
+charges under the normalizer reflection. The distinction considered
+here concerns the integral representatives of the twisted-form
+flux. The electric winding lattice remains the one computed in
+Part I. The corrected cohomology and the action of the shift on it
+are derived in the next section.
+
+\section{The integral datum lost in reduction}
+Use unit coordinates $y,z$ on a covering torus with physical periods
+$L_y,2L_z$. On the universal cover write
+\begin{equation}
+ b(y,z)=(y+1,z),\qquad a(y,z)=(-y,z+1/2),\qquad
+ K=\R^2/\langle a,b\rangle,\qquad aba^{-1}=b^{-1}.
+\end{equation}
+Write $o$ for the integral orientation system, with $a$ acting by $-1$
+and $b$ by $+1$. The ordinary harmonic one-form $dz$ and the twisted
+one-form $dy\otimes\varepsilon$ span their respective real spaces.
+Here $\varepsilon$ is a local orientation generator. In a product with
+four-dimensional spacetime the corresponding vectors come from $G_{\mu z}$
+and $B_{\mu y}$, respectively. We fix the natural orientation lift of
+each diffeomorphism. The maps
+\begin{equation}
+ c_k(y,z)=(y+k/2,-z),\qquad k=0,1
+\end{equation}
+invert both harmonic forms. On the cover,
+\begin{equation}\label{normal}
+ c_k^2=b^k,\qquad c_kac_k^{-1}=b^ka^{-1},\qquad
+ c_kbc_k^{-1}=b.
+\end{equation}
+Both descend to involutions of $K$. The glide used to form $K$ acts
+trivially on the surviving modes.
+
+\subsection{Chains, cochains and signs}
+For the cellular attaching word $aba^{-1}b$, the two Fox derivatives
+evaluate to $1-\rho(aba^{-1})=0$ and
+$\rho(a)+\rho(aba^{-1})=0$ in the orientation representation.
+The twisted cellular boundary in degree one is $(-2,0)$. Thus
+\begin{align}
+ H_1(K;o)&=\Z[b],&
+ H^1(K;o)&=\Z x\oplus\Z_2\tau,\label{lat}\\
+ H^0(K;o)&=0,& H^2(K;o)&=\Z .
+\end{align}
+A crossed homomorphism $v$ obeys
+$v(gg')=v(g)+\rho(g)v(g')$. We use representatives
+$(v(a),v(b))=(0,1)$ for $x$ and $(1,0)$ for $\tau$.
+Coboundaries change the first entry by an even integer. Equivalently,
+$\tau$ is the Bockstein of $1\in H^0(K;\F)$ for multiplication by two
+on $o$. These calculations also follow by twisted Poincar\'e duality
+\cite{Hat}.
+
+\begin{prop}\label{action}
+The pullback on $L=H^1(K;o)$ is
+\begin{equation}
+ c_k^*x=-x+k\tau,\qquad c_k^*\tau=\tau .
+\end{equation}
+In coordinates $(n,d)$ it is $(-n,d+k\bar n)$, where bars denote
+reduction modulo two. For $k=1$ the free quotient has no equivariant
+integral splitting.
+\end{prop}
+\begin{proof}
+Using \eqref{normal} gives $v(b^ka^{-1})=kv(b)+v(a)$.
+The natural coefficient lift contributes a minus sign. Thus the
+transformed values are $(-v(a)-kv(b),-v(b))$ modulo coboundaries.
+Replacing $x$ by $x+\tau$ leaves the extra $k\tau$ unchanged.
+\end{proof}
+The $\Z_2$ in \eqref{lat} pairs trivially with the free electric cycle.
+Its appearance does not halve the electric winding unit.
+
+In the title, \emph{hidden} means invisible to the two harmonic vector
+modes. The mapping class group of the closed Klein bottle is the
+classical Klein four-group \cite[Proposition 20]{Paris}. The commuting
+involutions $c_0$ and $S=c_0c_1$ generate it since their four products
+have distinct actions on $L$ by Proposition~\ref{action}.
+We study the consequences of this action for quantized flux.
+
+\section{Mapping tori and the fermionic test}
+Define $Y_k=(K\times[0,1])/(p,1)\sim(c_kp,0)$.
+Let $d$ denote the suspension generator chosen using the lift in
+\eqref{normal}. In addition to the Klein-bottle relation one has
+$dad^{-1}=b^ka^{-1}$ and $dbd^{-1}=b$. The suspension is an infinite
+cyclic direction, so imposing $d^2=b^k$ here would be incorrect.
+Abelianization gives $2b=0$ and $2a=kb$. Hence
+\begin{equation}
+ H_1(Y_k;\Z)=\Z[d]\oplus Q_k,\qquad
+ Q_0=\Z_2\oplus\Z_2,\quad Q_1=\Z_4 .
+\end{equation}
+The same finite groups arise as $L/(1-c_k^*)L$, by $2x=k\tau$.
+The twisted Wang sequence gives $H^2(Y_k;o_{Y_k})\cong Q_k\oplus\Z$,
+since the twisted top class of $K$ is invariant and the base circle
+is oriented. This agrees with duality. In particular $Q_k$ is not the
+two-photon electric coinvariant group computed from the free charge
+lattice alone.
+
+\begin{prop}\label{pin}
+Both mapping tori admit $\Pin^-$ structures. Only $Y_1$ admits
+$\Pin^+$ structures. In this pair the latter condition is equivalent to
+the liftability of $w_1(TY_k)$ to $H^1(Y_k;\Z_4)$.
+\end{prop}
+\begin{proof}
+For a closed three-manifold the second Wu class vanishes and
+$w_2=w_1^2$ \cite{MS}. The $\Pin^-$ obstruction is $w_2+w_1^2$.
+The $\Pin^+$ obstruction $w_2$ is the Bockstein of $w_1$ for
+$0\to\Z_2\to\Z_4\to\Z_2\to0$. On $(a,b,d)$ the orientation character
+is $(1,0,1)$. For $k=0$ an element $a$ of order two cannot map to an
+odd element of $\Z_4$. For $k=1$ the values $(1,2,1)$ work. Both odd
+entries may independently be replaced by $3$.
+\end{proof}
+
+\paragraph{Spinor check.}
+Let reflection lifts have square $\kappa=+1$ or $-1$ and anticommute in
+orthogonal directions. Let $\epsilon_b$ denote the translation lift
+along $b$. The lifted normalizer relation requires
+$-1=\kappa\epsilon_b^k$. For every compatible bare lift its square on
+the quotient is $\kappa\epsilon_b^k=-1$. This fermionic order four also
+occurs for $k=0$, so it cannot be identified with $Q_1$.
+For $k=1$ the bare $\Pin^+$ lift needs $\epsilon_b=-1$. A flat parallel
+spinor then vanishes, and the minimum absolute $y$ momentum before
+further projections is $\pi/L_y$. 
+
+\paragraph{Degrees of holonomy.}
+For a compact orientation-twisted two-form, flat field classes on $Y_k$
+are $H^2(Y_k;o_{Y_k}\otimes\T)=U(1)$, whereas flat automorphisms up to
+isomorphism give $H^1(Y_k;o_{Y_k}\otimes\T)=Q_k$. Indeed the corresponding
+twisted homology groups in degrees two and one are $\Z$ and $Q_k$ by
+duality and the universal coefficient theorem. An additional untwisted
+test circle gives a cross term $Q_k$ in flat degree two on $S^1\times Y_k$.
+An order-four surface character is possible there. A claim about a
+physical probe additionally requires a permitted worldsheet.
+
+\section{Independent holonomies and integral flux}\label{sec:lift}
+Write $S(y,z)=(y+1/2,z)$ for the half-translation. It normalizes the deck group since
+$SaS^{-1}=ba$, $SbS^{-1}=b$ and $S^2=b$. A translation by half a
+$y$ period cannot be a deck translation, and a glide would change $z$.
+Thus $S$ acts freely. It commutes with $c_0$ and $c_1=c_0S$.
+Its coefficient sign on the cover is positive, so
+\begin{equation}
+ S^*x=x+\tau,\qquad S^*\tau=\tau,\qquad
+ S^*dz=dz,\qquad S^*(dy\otimes\varepsilon)=dy\otimes\varepsilon .
+\end{equation}
+A change of integral generator cannot remove the shear. The free map
+$S$ realizes that shear geometrically. We make no claim that $S$ fixes
+every state of a quantum compactification.
+
+Take an ordered triangulation of a connected closed manifold $M$.
+Glue the fibers of $\pi:E\to M$ by $c_0^{A_{ij}}S^{B_{ij}}$, with
+independent $A,B\in Z^1(M;\F)$. In Sections 4 and 5, $B$ denotes the
+half-shift background, and the six-dimensional two-form is denoted by
+$\mathcal B$. We work at fixed background. If both operations are
+gauged, $(A,B)$ label sectors to be treated in the gauge sum.
+The former cases $c_k$ are the restrictions $B=kA$.
+Writing $\Z_A$ for the sign system, we obtain the extension
+\begin{equation}\label{ses}
+0\to\F\xrightarrow{i}\cL_{A,B}\longrightarrow\Z_A\to0,\qquad
+ i(1)=\tau,\qquad (n,d)\longmapsto((-1)^{A_{ij}}n,d+B_{ij}\bar n).
+\end{equation}
+Bars denote reduction modulo two. We use singular or cellular cohomology
+with the indicated local systems, and suppress brackets on background
+classes in cup products.
+
+\begin{thm}\label{main}
+A flux $[F]\in H^2(M;\Z_A)$ lifts to $H^2(M;\cL_{A,B})$ precisely if
+\begin{equation}\label{ob}
+ B\smile[\bar F]=0\quad\text{in }H^3(M;\F).
+\end{equation}
+When nonempty, the set of lift classes is a torsor for
+\begin{equation}\label{torsor}
+ H^2(M;\F)/\{B\smile\bar v:v\in H^1(M;\Z_A)\}.
+\end{equation}
+\end{thm}
+\begin{proof}
+Use first-vertex trivializations. Only the face $[123]$ in the
+coboundary on $[0123]$ requires transport by $01$. Its discrete entry
+gains $B_{01}\bar F_{123}$. Thus the Alexander--Whitney formula gives
+\begin{equation}\label{diff}
+ \delta_{\cL}(F,D)=(\delta_A F,\delta D+B\smile\bar F).
+\end{equation}
+Setting $D=0$ computes the connecting map. The same calculation one
+degree lower and exactness of the long sequence give \eqref{torsor}.
+\end{proof}
+
+\subsection{The top row when no fixed point is available}
+We now relate the extension to the ordinary compact two-form flux
+$H^3(E;o_v)$, where $o_v$ is the vertical orientation system
+\cite{Gerbe}. A free action rules out a common fixed-point section.
+A section of an associated bundle can nevertheless exist. For example,
+over a circle any path joining a point to its translate supplies one.
+We compute the differential without assuming a section.
+
+\paragraph{Relation to characteristic classes of Klein-bottle bundles.}
+Hidber and Xicot\'encatl \cite{HX} study the cohomology of
+$B\operatorname{Diff}(K)$ via the fibration
+\[
+ B\operatorname{Diff}_0(K)\longrightarrow B\operatorname{Diff}(K)
+ \longrightarrow B\pi_0\operatorname{Diff}(K).
+\]
+Here $\operatorname{Diff}_0(K)$ denotes the identity component.
+The collapse they obtain concerns this classifying-space fibration.
+Our spectral sequence has fiber $K$, base $M$ and coefficients
+$o_v$ on $E$. The differential below records how the half-translation
+acts through the Euler class of an embedded circle bundle.
+
+\begin{thm}\label{trans}
+Let $e_B=\beta_{\Z}(B)$ be the Bockstein for multiplication by two
+on $\Z$. In the cohomological Leray--Serre sequence of $\pi$ with
+coefficients $o_v$, the only possible differential is
+\begin{equation}\label{d2new}
+ d_2^{p,2}(v)=i_*(\bar v\smile B^2)
+ \in H^{p+2}(M;\cL_{A,B}),\qquad v\in H^p(M;\Z).
+\end{equation}
+Here $B^2=B\smile B$ and $i_*$ is induced by \eqref{ses}.
+\end{thm}
+\begin{proof}
+The fiber has twisted cohomology only in rows one and two. Its top
+class has trivial monodromy. Consider the embedded circle $J$ represented
+by $z=0$ in $K$, parametrized once by $y$. Both generators preserve
+$J$ and its orientation. On $J$, $c_0$ acts as the identity while $S$
+is rotation by $\pi$. The associated circle bundle $P\subset E$ is
+therefore the unit circle of the complex sign line with transition
+functions $(-1)^{B_{ij}}$. Lifting their angles to $\widetilde B_{ij}/2$
+in turns gives Euler class $e_B=[\delta\widetilde B/2]$. Its reduction
+is $B^2$. The transgression of the positive generator of $H^1(J;\Z)$
+is $e_B$ up to sign. Indeed, for the universal principal circle bundle
+over $\mathbb{CP}^{\infty}$ the total space is contractible, so
+$d_2^{0,1}:\Z\to H^2(\mathbb{CP}^{\infty};\Z)$ must be an
+isomorphism. The first Chern class of the universal line generates
+this group and is the Euler class of its underlying oriented plane
+\cite[Sections 9 and 14]{MS}. Naturality gives the asserted formula
+on pulling back to $M$.
+
+\smallskip
+\noindent\emph{Compatibility with the filtration.}
+For homological constructions for fiber embeddings see
+Le Borgne \cite{LB} and Meier \cite[Theorem 4.4]{Meier}.
+Their maps lower homological degree. Here we raise cohomological degree
+and give the argument with the required local system
+explicitly. Write $j:P\hookrightarrow E$ and let $\nu$ be the vertical
+normal line. An invariant fiber metric gives a tubular neighborhood
+over $M$. The oriented tangent of the circle fibers identifies
+$o_\nu$ with $j^*o_v$. On the disk bundle with projection $r$ the
+coefficient system is therefore $r^*o_\nu$. Fix one Thom class
+$U\in H^1(D\nu,S\nu;r^*o_\nu)$ and use its restrictions throughout.
+
+For a pair of base subcomplexes $L'\subset L$ write $P_L,E_L$ for
+the restricted bundles, $D_L,S_L$ for the restricted disk and sphere
+bundles. The map on pairs is the composite
+\[
+\begin{aligned}
+ H^m(P_L,P_{L'};\Z)&\xrightarrow{\ r^*(-)\smile U\ }
+ H^{m+1}(D_L,S_L\cup D_{L'};r^*o_\nu)\\
+ &\xrightarrow{\ \mathrm{excision}\ }
+ H^{m+1}(E_L,(E_L\setminus P_L)\cup E_{L'};o_v)
+ \longrightarrow H^{m+1}(E_L,E_{L'};o_v).
+\end{aligned}
+\]
+The middle identification uses the radial retraction of the punctured
+disk bundle onto its sphere bundle. Equivalently one may retain supports
+in a smaller closed disk bundle before forgetting supports. For triples
+$L''\subset L'\subset L$ the restrictions commute with all three maps.
+The connecting homomorphisms are compatible as well. In the relative
+cochain model one can extend a representative before taking its
+coboundary, and $\delta(r^*c\smile U)=r^*(\delta c)\smile U$ for a
+fixed Thom cocycle on the right. Excision and the maps of pairs are
+natural. Taking successive skeleta now gives a map of exact couples
+of bidegree $(0,1)$, up to the conventional suspension sign.
+
+Over each open $p$-cell the Thom construction is the identity on the
+base factor and the fiber Gysin map on the other factor. Thus on $E_1$
+it acts cell by cell, and on $E_2$ by the induced map of coefficient
+systems. The degree sign cannot affect the following order-two image.
+On each fiber the
+degree-one generator maps to the twisted top generator, by integration.
+The degree-zero unit maps to the twisted Poincar\'e dual of the ordinary
+cycle $[b]$. This is $\tau$ since $[b]$ generates the order-two summand
+of $H_1(K;\Z)$. Thus $d_2^{0,2}(1)$ is the image of $e_B$ under
+$\Z\to\cL_{A,B}$, $1\mapsto\tau$. This map factors through reduction
+modulo two. Multiplication by base classes gives \eqref{d2new}, with
+irrelevant signs because the image has exponent two.
+\end{proof}
+
+\begin{cor}\label{cor}
+Define $u=i_*(B^2)$ and $K_1=\ker(d_2^{1,2})$. Then
+\begin{equation}\label{split}
+0\to H^2(M;\cL_{A,B})/\langle u\rangle
+\longrightarrow H^3(E;o_v)\xrightarrow{\pi_!}K_1\to0 .
+\end{equation}
+This splits abstractly since $K_1\subset H^1(M;\Z)$ is free. For zero
+fiber integral the allowed Maxwell fluxes still obey exactly \eqref{ob}.
+For each such flux the discrete choices form a torsor for
+\begin{equation}\label{quotnew}
+ H^2(M;\F)\big/\big(B\smile\overline{H^1(M;\Z_A)}
+                    +\langle B^2\rangle\big).
+\end{equation}
+\end{cor}
+\begin{proof}
+Read the two surviving terms in total degree three. The incoming image
+in bidegree $(2,1)$ is generated by $u$, which maps to zero under the
+free projection in \eqref{ses}. Quotienting therefore keeps the same
+image in $H^2(M;\Z_A)$ and further identifies lifts as in
+\eqref{quotnew}. For nonzero permitted fiber integral a splitting must
+be chosen to give the remaining component a numerical label.
+\end{proof}
+
+When $B=0$ the differential vanishes. When $B=A$, the sign-system
+cocycle with value $(1-(-1)^{A_{ij}})/2$ reduces to $A$. Exactness
+therefore kills $i_*(A^2)$, even if $A^2$ itself is nonzero.
+Both restrictions recover the splitting from a fixed point of $c_k$.
+For universal pure $S$ monodromy, $H^1(B\Z_2;\Z)=0$ and $B^2\ne0$.
+Here $u\ne0$, consistent with the degree-two covering
+$K\to K/\langle S\rangle$ having image $2\Z$ in twisted top degree.
+
+\subsection{Tests on a spin four-manifold}
+Put $M=\RP^3\times S^1$, with $H^*(M;\F)=\F[t,s]/(t^4,s^2)$ and
+$s_{\Z}$ the integral circle generator. The following tests separate
+the two obstructions.
+\begin{enumerate}
+\item For $A=t$, a generator $v$ of $H^1(\RP^3;\Z_t)=\Z_2$ reduces
+to $t$ by the cellular differentials $-2,0,-2$ up to sign.
+The class $F=v\times s_{\Z}$ passes for $B=0$ and fails for $B=t$
+since $t^2s\ne0$.
+\item For $A=0$, $B=t$, let $F=\beta_{\Z}(t)$, an ordinary torsion
+Chern class. Its reduction is $t^2$ and $B\bar F=t^3\ne0$.
+There is an obstruction even without charge conjugation. Both examples
+have zero de Rham flux.
+\item In this same pure-shift background, take $F=0$. Now the lift
+exists. In degree two $B\smile\overline{H^1(M;\Z)}$ spans $ts$,
+while $B^2=t^2$ supplies the other generator. Thus \eqref{torsor}
+leaves two choices and \eqref{quotnew} leaves one. Moreover
+$i_*(t^2s)\ne0$ because the reduction of ordinary $H^2(M;\Z)$ spans
+$t^2$, so the degree-three connecting image spans only $t^3$.
+Consequently $K_1=2\Z s_{\Z}$.
+\end{enumerate}
+
+
+There is a check independent of the Gysin argument above. In the last
+example $E=S^1\times (S^3\times K)/\langle(-1,S)\rangle$. Project
+the second factor onto $K'=K/\langle S\rangle$. This is an $S^3$
+bundle, with $o_v$ pulled back from $o_{K'}$. The antipodal map on
+$S^3$ preserves orientation. Thus the degree-three contribution from
+the sphere is $H^0(K';o_{K'})=0$. Writing $E'$ for this second factor,
+the groups $H^j(E';o_v)$ for $j=1,2,3$ are therefore
+$\Z\oplus\Z_2$, $\Z$, and $0$, respectively.
+The zero in degree three is decisive. Over $\RP^3$ alone, the cellular
+differentials on $L$ alternate $S^*-1$ and $1+S^*$ up to sign, giving
+\[
+ H^2(\RP^3;\mathcal L_{0,t})=
+ \frac{\langle 2x,\tau\rangle}{\langle2x+\tau\rangle}
+ \cong\Z_2 .
+\]
+This entire term must die. The class $i_*(t^2)$ is represented by
+$\tau$ and generates the quotient, in agreement with \eqref{d2new}.
+Restoring the external circle, the product formula gives
+$H^3(E;o_v)=\Z$, generated by the top class of $K'$ times $s_{\Z}$.
+Its fiber integral over $K$ is $2s_{\Z}$, confirming the loss of the
+extra discrete choice and the even image simultaneously.
+
+\subsection{Finite holonomies and the sharp reduction bound}
+For $N>0$ let $q\in H^1(M;(\Z_N)_A)$ and write
+$F=\beta_{N,A}(q)$ for the connecting class for multiplication by
+$N$ on $\Z_A$. Exactness gives precisely the fluxes killed by $N$.
+We ask which reductions of $q$ suffice to decide \eqref{ob}.
+At fixed $A,B$ the obstruction depends only on the projected flux $F$.
+The bound concerns the information needed to compute it from a marked
+reduction $q$. Corollary~\ref{cor} counts flux lifts after the marking
+is forgotten. No Higgs field is needed for this question.
+
+\begin{prop}\label{bound}
+Write $N=2^r h$ with $h$ odd. For $r=0$ every such flux lifts.
+For $r>0$ the reduction of $q$ modulo $2^r$ suffices for the test,
+and no smaller power suffices uniformly, even on oriented spin
+four-manifolds with $A=B$.
+\end{prop}
+\begin{proof}
+For odd $N$, $N\bar F=0$ gives $\bar F=0$. Otherwise the same
+integral cochain lift gives
+$\beta_{2^r,A}(q\bmod 2^r)=hF$, which reduces to $\bar F$.
+On $\RP^3\times S^1$ above choose $A=B=t$ and $q=(N/2)s$,
+using the sign-invariant inclusion of $\F$ into $\Z_N$.
+Dividing the twisted differential of $(N/2)s_{\Z}$ by $N$
+gives $\beta_{2,t}(1)\smile s_{\Z}=v\smile s_{\Z}$.
+Its obstruction $t^2s$ pairs to one with $\RP^2\times S^1$ modulo two.
+Yet $q$ and zero agree modulo every smaller power. The test manifold
+is parallelizable since $\RP^3\cong SO(3)$.
+\end{proof}
+For $N=2m$ and $x=q\bmod2$ the same comparison gives
+\begin{equation}\label{carry6}
+ (m\bmod2)\bar F=\overline{\beta_{2,A}(x)}=x^2+A\smile x .
+\end{equation}
+Indeed, for the zero-one lift the ordinary carry on a triangle is
+$x_{01}x_{12}$. The sign on the first edge adds $-A_{01}x_{12}$
+after division by two. Changing lifts adds a coboundary.
+
+\subsection{A diagonal test on two spin four-manifolds}
+The preceding bound is uniform. On a given space even a nonzero
+$\bar F$ may pass. We exhibit the cancellation directly, retaining
+the full circle holonomy in the test space.
+
+Let $p:M_k=S(\mathbf 1\oplus\det TY_k)\to Y_k$ be the unit circle
+bundle with its distinguished section. Write $t$ for the suspension
+class and $w=w_1(TY_k)$, also denoting their pullbacks by $t,w$.
+Both $M_k$ are oriented and spin, since
+$TM_k\oplus\mathbf 1\cong p^*(TY_k\oplus\mathbf 1\oplus\det TY_k)$
+and $w_2(TY_k)=w^2$. Fix the \emph{same} external test bundle
+$A=B=t$ on each space. For $k=1$ this matches the suspension's
+$c_1$ label. For $k=0$ we deliberately keep the external label fixed
+while changing the test space.
+
+\begin{prop}\label{diag6}
+On $M_1$ every finite rotation class $q$ in Proposition~\ref{bound}
+passes \eqref{ob}. For each even $N$ there is a class with
+$\bar F\ne0$ on both $M_k$ whose obstruction is nonzero only on $M_0$.
+\end{prop}
+\begin{proof}
+Write the circle generator as $f$. The fundamental group is a
+semidirect product with $gfg^{-1}=f^{(-1)^{w(g)}}$ for $g\in\pi_1Y_k$.
+The fiber exponent modulo two defines a class $x$ and its integral
+exponent is a crossed homomorphism for $w$. Thus
+$\beta_{2,w}(x)=0$ and $x^2=wx$ by \eqref{carry6}.
+For even $N$ take $q=(N/2)x$. Direct division of the differential gives
+\[
+ \bar F=\overline{\beta_{2,t}(x)}=(w+t)x=\alpha x,
+ \qquad B\bar F=t\alpha x,\qquad \alpha=w+t .
+\]
+Here $\alpha$ detects $a$ alone on $(a,b,d)$. Fiber integration sends
+$x$ to one, so $\alpha x\ne0$ for both spaces.
+
+The Wang sequence identifies the cancellation. Write
+$\alpha_K,\beta_K$ for the binary basis dual to $a,b$ on $K$.
+For the suspension $Y_k$ the relevant exact segment is
+\[
+ H^1(K;\F)\xrightarrow{1-c_k^*}H^1(K;\F)
+ \xrightarrow{\partial_W}H^2(Y_k;\F).
+\]
+Here $\partial_W$ is the Gysin map of a fiber. Indeed the complement
+of that fiber retracts onto $K$. Excision and the Thom isomorphism
+identify the relative term with $H^1(K;\F)$ and the two ends of the
+cut cylinder give the difference $1-c_k^*$. Since the fiber is dual
+to $t$, the projection formula gives
+$\partial_W(\alpha_K)=t\alpha$. The relations in Section 3 give
+\[
+ c_k^*\alpha_K=\alpha_K,\qquad
+ c_k^*\beta_K=\beta_K+k\alpha_K .
+\]
+Thus $\alpha_K$ belongs to the image precisely for $k=1$.
+Consequently $t\alpha$ vanishes on $Y_1$ and survives on $Y_0$.
+Integrating $t\alpha x$ over the extra circle detects the latter class.
+
+Finally, on $M_1$ a $t$-twisted crossed homomorphism $u$ satisfies
+$2u(f)=0$ by conjugation by $a$. Subtracting the fiber class above
+if necessary leaves a pullback. On the base, evaluating the relation
+$dad^{-1}=ba^{-1}$ gives $-u(a)=u(b)-u(a)$, hence $u(b)=0$.
+Arbitrary integral lifts of $u(a),u(d)$ and zero on $b$ satisfy all
+base relations, so the pullback has zero Bockstein. Additivity proves
+the claim for every $N$.
+\end{proof}
+
+\paragraph{Cochain check.}
+On $Y_k$ let $R$ be the parity of the exponent of $b$ in the unique
+normal form $b^i a^j d^l$. Moving $d^l$ past $a^{j'}$ changes that
+parity by $klj'$ since $dad^{-1}=b^ka^{-1}$. Inversions of $b$
+do not affect parity. Hence on group cochains
+\begin{equation}\label{cancel6}
+ \delta R=k\,t\smile\alpha .
+\end{equation}
+These cochains compute cohomology since the mapping tori have
+contractible universal cover. For $k=1$ a primitive of $t\alpha x$
+is $R\smile x$.
+
+\paragraph{Natural labels.}
+For the suspension's own labels $A=t$, $B=kt$, every finite
+rotation class on either $M_k$ passes the projected test. At $k=0$
+this follows from $B=0$. At $k=1$ the shear is essential to the
+argument. The contrast in Proposition~\ref{diag6} holds $B=t$ fixed
+externally. The projective examples in Section 4.2 prescribe their
+backgrounds independently. These computations do not imply a
+vanishing theorem for arbitrary geometrically defined backgrounds.
+
+Thus the vanishing on the base and the vanishing for the extra
+fiber class have different causes. The latter is a cup-product
+cancellation. For $N=4$ the ordinary orientation lift
+of Section 3 has value two on $b$, so it cannot serve as this
+$t$-twisted rotation cocycle on $Y_1$.
+
+\section{A finite action for the lift}
+Take $M$ closed and four-dimensional, fix $A,B,F$ and write $f=\bar F$.
+A multiplier $C$ of degree one on the dual cellulation pairs with
+primal tetrahedra over $\F$. Define
+\begin{equation}\label{act}
+ e^{iS_{\rm top}}=(-1)^{\langle C,J\rangle},\qquad
+ J=\delta D+B\smile f .
+\end{equation}
+The normalized sum over all $C$ enforces $J=0$ on every tetrahedron
+by character orthogonality. This tests the existence of solutions to
+\eqref{diff}. There are three different operations here.
+\begin{enumerate}
+\item Test $[B]\smile[\bar F]=0$ for existence.
+\item For fixed $[F]$ pass from solutions to the torsor \eqref{torsor}
+by identifying coboundaries and changes of representative.
+\item At zero fiber integral divide this torsor by the subgroup generated
+by the image of $B^2$ in \eqref{torsor}, as in \eqref{quotnew}.
+\end{enumerate}
+For finite $M$, let $N_L$ count local-system lift classes and
+$N_E$ count total-space classes with these data. For an admissible flux,
+\[
+ N_E=N_L/|\langle i_*(B^2)\rangle|.
+\]
+The denominator is one or two. In the pure-shift example above at
+$F=0$, $J=\delta D$ and the phase contains no $B$ at all. The second
+step leaves two classes, while the third gives one. In particular
+the extra quotient cannot be inferred from this phase alone. Under
+$B'=B+\delta h$ the shift is well defined on cohomology since
+$(B')^2-B^2=\delta(h\smile B+B\smile h+h\smile\delta h)$
+over $\F$. We have specified neither path-integral normalization nor a
+dynamical sum over the backgrounds.
+
+\subsection{Local transformations and composition}
+Let $g,h\in C^0(M;\F)$ change the two frames independently by
+$A'=A+\delta g$ and $B'=B+\delta h$. At the first vertex multiply
+$F$ by $(-1)^g$, then add $\delta_{A'}\ell$. For $\lambda=\bar\ell$
+and $\Lambda\in C^1(M;\F)$ the transformations are
+\begin{equation}
+ f'=f+\delta\lambda,\qquad
+ D'=D+h\smile f+B'\smile\lambda+\delta\Lambda .
+\end{equation}
+Expanding gives $J'=J$ since $\delta B'=\delta f=0$. Composing two
+changes differs from the combined discrete change by
+$\delta(h'\smile\lambda)$, an allowed gauge transformation.
+The dual change $C\mapsto C+\delta_{\rm dual}\chi$ leaves the phase
+invariant since $\delta J=0$. Boundaries would require additional data.
+
+For the $O(2)$ bundle $V$ of the second vector let $[A]=w_1(V)$
+and $[F]=e(V)$, the twisted Euler class. Since $\bar e=w_2$ \cite{MS},
+the universal class for this lift problem is
+\begin{equation}
+ \beta=b_S\smile w_2\in H^3(B\Z_2^{S}\times BO(2);\F),
+\end{equation}
+where $b_S$ pulls back to $[B]$. On the diagonal $B=A$ this restricts
+to $w_1w_2$. With $B=0$ it vanishes. The homotopy fiber of the map
+to $K(\F,3)$ representing $\beta$ defines a higher gauge model
+with Postnikov class $\beta$ \cite{BG}. This construction realizes
+the lift test. Assigning it dynamical weights, implementing the global
+identification and specifying sources are additional inputs.
+
+
+\subsection{Local dynamics and what the level means}
+One may multiply \eqref{act} by the Euclidean Maxwell weight with action
+$\sum_{I=KK,B}(2g_I^2)^{-1}\int\mathcal F_I\wedge *\mathcal F_I$,
+where $\mathcal F_B/(2\pi)$ represents the real image of $[F]$.
+For $A=B=0$ the untwisted finite factor has the familiar level-two BF
+description. Unit line and surface probes then have relative phase
+$(-1)^{\mathrm{Lk}}$ when the linking number is defined
+\cite{BS}. The pure untwisted sector has $|H^2(T^3;\F)|=8$ flux
+states. Neither this count nor free probe availability is asserted
+for the full coupled model.
+
+For comparison, a normalized twisted scalar Laplace eigenfunction $p$
+on the flat $K$ with eigenvalue $m^2>0$ gives $\eta=dp/m$.
+Substitution of $B=B_2p+A_1\wedge\eta$ gives
+\begin{equation}
+ dB=dB_2\,p+(dA_1+mB_2)\wedge\eta.
+\end{equation}
+The two terms are orthogonal. Their squared norms yield the quadratic
+massive two-form action, invariant under $B_2\mapsto B_2+d\Lambda_1$,
+$A_1\mapsto A_1-m\Lambda_1$. The conditions $p(y+1,z)=p(y,z)$ and
+$p(-y,z+1/2)=-p(y,z)$ allow $\sin(2\pi y)$ and $\cos(2\pi z)$.
+Fourier expansion gives $m_{\min}=\min(2\pi/L_y,\pi/L_z)$.
+The integer two in \eqref{lat} fixes no mass in these units.
+A separate matching calculation would be required to associate a
+particular massive mode with an infrared finite gauge theory \cite{CMZ}.
+
+
+\section{Conclusion}
+The sign of a Maxwell field and the action on its integral lifts are
+independent data. The half-shift can obstruct a flux with no charge
+conjugation present. It can also identify lifts of a flux that passes
+the test. The two effects have different origins, the extension
+\eqref{ses} and the transgression \eqref{d2new}. The cochain action
+implements the extension test. Counting total-space classes requires
+the additional quotient.
+
+\subsection*{What is fixed by the geometry?}
+\begin{center}\small
+\begin{tabular}{@{}p{.28\linewidth}p{.65\linewidth}@{}}
+\toprule
+Input & Consequence or remaining choice\\
+\midrule
+$A$ alone, $B=0$ & The two harmonic vectors change sign around a
+nontrivial loop. Every twisted integral Maxwell class passes the lift test.\\[4pt]
+$B$ alone, $A=0$ & Both vectors are unchanged. Some ordinary integral
+Chern classes fail the test, and the total-space quotient may be strict.\\[4pt]
+$B=A$ & The mixed class restricts to $w_1w_2$. The extra top-row
+differential vanishes in the target local system.\\[4pt]
+Arbitrary $A,B$ & Use Theorem~\ref{main} for existence and
+Corollary~\ref{cor} for counting in the zero fiber-integral sector.\\[4pt]
+Physical implementation & A probe, a means of writing an invariant
+label, and a dynamical action require input beyond the cohomology.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{From integral flux to marked finite holonomy.}
+At a fixed level $N$, a rotation cocycle $q$ can have Bockstein
+$F=\beta_{N,A}(q)$. The test in this paper then concerns its
+projected flux $F$. Different marked classes $q$ can share that flux.
+Part III \cite{III} asks which $q$ extend when the $N$th power of
+the two-form is trivialized on the total space. The distinction
+can already be seen at $F=0$.
+
+\paragraph{Interpretation.}
+On the parity of $n$ and the torsion label $d$, the shear
+$(n,d)\mapsto(n,d+\bar n)$ has the truth table of a controlled NOT.
+When it is a gauge transformation, the two labels for odd $n$ are in
+one orbit, so this observation alone gives no operational gate.
+
+\paragraph{Review status and reproducibility.}
+AI assistance was used in algebra, drafting and test generation.
+In a non-blind review, Claude (an AI model) identified the
+half-translation as a separate symmetry. In a follow-up, Claude
+reported checking the transgression and the sphere-bundle comparison
+by explicit derivations. Claude also suggested the Wang sequence
+argument in Section 4.4 after reviewing revision 6. These AI-assisted checks do not constitute
+independent human peer review.
+
+\paragraph{Files for replication.}
+Run \texttt{verify.py} for the mapping tori and the tetrahedron identity.
+The script also contains tests for the companion correction. Run \texttt{independent.py} for both background transports,
+the cellular examples and the binary orbits. Its list of differentials
+evaluates the proposed formula rather than proving its naturality.
+Run \texttt{finite.py} for the carry and group-cochain checks.
+
+
+
+\begin{thebibliography}{99}\small
+\bibitem{I} S. Rentschler, \emph{Two Photons from the Klein Bottle.
+Disconnected Gauge Structure from Metric and Twisted-Form Zero Modes},
+July 2026 manuscript, \href{https://ssrn.com/abstract=7114138}{SSRN 7114138}.
+\bibitem{III} S. Rentschler, \emph{Two Photons from the Klein Bottle III.
+Detecting the half-translation at zero Maxwell flux}, version 1.0 (2026).
+\bibitem{Hat} A. Hatcher, \emph{Algebraic Topology}, Cambridge University
+Press (2002), Section 3.3 and local coefficients.
+\bibitem{MS} J. W. Milnor and J. D. Stasheff, \emph{Characteristic Classes},
+Princeton University Press (1974).
+\bibitem{Gerbe} P. Hekmati, M. K. Murray, R. J. Szabo and R. F. Vozzo,
+\emph{Real bundle gerbes, orientifolds and twisted $KR$-homology},
+\arx{1608.06466}.
+\bibitem{BG} F. Benini, C. C\'ordova and P.-S. Hsin,
+\emph{On 2-Group Global Symmetries and Their Anomalies}, \arx{1803.09336}.
+\bibitem{BS} T. Banks and N. Seiberg, \emph{Symmetries and Strings in
+Field Theory and Gravity}, \arx{1011.5120}, Section 2.
+\bibitem{CMZ} G. F. Casas, F. Marchesano and M. Zatti, \emph{Torsion in
+cohomology and dimensional reduction}, \arx{2306.14959}.
+\bibitem{LB} J.-F. Le Borgne, \emph{String spectral sequences},
+\arx{math/0409597}, fiber embeddings and the main result.
+\bibitem{Meier} L. Meier, \emph{Spectral sequences in string topology},
+Algebr. Geom. Topol. 11 (2011), Theorem 4.4 in the preprint, \arx{1001.4906}.
+\bibitem{HX} C. E. Hidber and M. A. Xicot\'encatl,
+\emph{Characteristic classes of Klein bottle bundles},
+Topology Appl. 220 (2017), 1--13,
+\href{https://doi.org/10.1016/j.topol.2017.01.026}{doi:10.1016/j.topol.2017.01.026}.
+\bibitem{Paris} L. Paris, \emph{Mapping class groups of non-orientable
+surfaces for beginners}, Winter Braids Lecture Notes 1 (2014),
+Course III, 1--17, \href{https://doi.org/10.5802/wbln.4}{doi:10.5802/wbln.4}.
+\end{thebibliography}
+\end{document}

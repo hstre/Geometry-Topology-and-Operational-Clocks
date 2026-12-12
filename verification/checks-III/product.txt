@@ -1,0 +1,2 @@
+732160 twisted product checks passed for even N through 64.
+Cellular coefficient check passed. N=4 images [(0, 0), (0, 2), (1, 0), (1, 2)]

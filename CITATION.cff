@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the relevant paper, its version and the Git commit used for computational checks."
+title: "Geometry, Topology and Operational Clocks"
+authors:
+  - family-names: "Rentschler"
+    given-names: "Hanns Steffen"
+repository-code: "https://github.com/hstre/Geometry-Topology-and-Operational-Clocks"
+keywords:
+  - Klein bottle
+  - twisted cohomology
+  - holonomy
+  - quantum geometry
+  - tripod

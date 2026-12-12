@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{graphicx,lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{143458}
+\definecolor{sea}{HTML}{006964}
+\hypersetup{colorlinks=true,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Projective tripod}\fancyhead[R]{\small\color{sea}Supplement 1.0 \quad 12 December 2026}
+\fancyfoot[R]{\thepage}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\ket}[1]{|#1\rangle}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\sffamily\color{sea}\small OPERATIONAL CLOCKS \quad / \quad THEORY AND NUMERICAL CHECK\par}
+{\sffamily\huge\bfseries\color{ink}When a tripod loss clock misses a reflection\par}
+{\large Steffen Rentschler \quad $\cdot$ \quad Supplement to SSRN 7154998\par}
+\textbf{Abstract.} Two projector loops of a real tripod have geometric
+holonomies of traces two and zero. We characterize when their entire
+monitored loss records agree at finite speed. A short inverse-engineered
+pulse satisfies the criterion. A smooth control with matched speed
+between branches produces different records. In the lossless case we
+verify the parallel-transport criterion for a nonadiabatic holonomic gate.
+
+\textbf{Relation to the clock proposal [3].}
+The cumulative probability of an irreversible transfer is a monotone
+record of progress along a driven protocol. In the slow resonant regime
+the leading rate is $\kappa_e g_{\mu\nu}\dot\lambda^\mu\dot\lambda^\nu/
+\Omega^2$ for the parallel state. We call this record a clock. Its
+finite-speed dynamics also retains information about prior excitation.
+Tripod dark states and their gauge potentials are treated in [4,5].
+The real sign change connects to the geometric phases of [6,7].
+
+\section{The real control family}
+The original bright vector has
+entries $(\sin\theta\,e^{i\varphi}/\sqrt2,\sin\theta\,e^{-i\varphi}/\sqrt2,
+\cos\theta)$. Use the orthonormal basis
+$(\ket1+\ket2)/\sqrt2$, $i(\ket1-\ket2)/\sqrt2$, $\ket3$ and denote
+its vectors by $e_1,e_2,e_3$. In these coordinates
+\[
+ n=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta),\qquad
+ P=I_3-nn^T .
+\]
+Thus $P(n)=P(-n)$ and the space of these projectors is $\RP^2$.
+The real dark plane $D$ is the orthogonal complement of the tautological
+line $\ell$. Physical dark states live in its complexification. Since
+$\ell\oplus D$ is trivial, $w_1(D)=w_1(\ell)$. For real metric
+parallel transport the orientation sign is therefore
+\[
+ \det U_\gamma=(-1)^{\langle w_1(D),[\gamma]\rangle}.
+\]
+Equivalently, a continuous unit normal along the loop returns with this
+sign, since a transported orthonormal triple keeps its orientation.
+For background on real-bundle invariants see [1].
+
+Set $\theta=\pi/2$, $m=(-\sin\varphi,\cos\varphi,0)$ and $r=e_3$.
+The pair $(m,r)$ is parallel because $\partial_\varphi m=-n$ and
+$\partial_\varphi r=0$. Both paths start at $\varphi=0$ and reach
+$\pi/2$. One retraces its steps and the other continues to $\pi$.
+The lifted normal ends at $e_1$ or $-e_1$, respectively, so the two
+loops represent the two elements of $\pi_1(\RP^2)$. In the common
+initial frame $(e_2,e_3)$ the endpoint identification gives
+\[
+ U_{\rm back}=I_2,\qquad U_{\rm through}=\operatorname{diag}(-1,1).
+\]
+Dropping the frame identification would incorrectly give two identities.
+The unnormalized Wilson traces are 2 and 0. Every real orthogonal
+reflection in two dimensions has trace zero. Deforming the contractible
+loop can change its trace while keeping its determinant positive.
+
+\newpage
+\section{What the clock measures}
+Use the initial circular state $(e_2+i e_3)/\sqrt2$. Parallel transport
+takes it to $(m+i r)/\sqrt2$. For the projected geometric tensor the two
+bright amplitudes $\langle n|\partial_\mu P|\psi\rangle$ at the equator
+are $i/\sqrt2$ and $-1/\sqrt2$ in $(\theta,\varphi)$ order.
+Hence $g=I_2/2$, $|f_{\theta\varphi}|=1$ and the pure-state saturation
+ratio is one. These are local statements in the lifted charts about
+the ideal parallel state. Reversing the second leg preserves
+$\dot\varphi^2/2$. The leading quadratic clock agrees for matched
+speeds. The finite-speed calculation below uses the actual sink
+population and makes no assumption of exact geometric saturation
+for the evolving dissipative state.
+
+In units $\hbar=\Omega=1$, set
+\[
+ H=\ket e\langle n|+\ket n\langle e|,\quad
+ L=\sqrt{\kappa}\ket s\langle e|,\quad
+ \dot\rho=-i[H,\rho]+L\rho L^\dagger-\tfrac12\{L^\dagger L,\rho\}.
+\]
+Here $e$ and $s$ denote the excited level and an absorbing sink.
+The clock is $J=\rho_{ss}$, initially zero. With no return from the
+sink the unnormalized surviving ket is
+$(d\,m+b\,n-i y\ket e+i r)/\sqrt2$. Substitution gives, for
+$u=\dot\varphi$ and initially $(d,b,y)=(1,0,0)$,
+\[
+ \dot d=-ub,\qquad \dot b=ud-y,\qquad
+ \dot y=b-\kappa y/2,\qquad \dot J=\kappa y^2/2.
+\]
+These equations include the coherences with the spectator $r$.
+
+\section{An exact midpoint criterion}
+Let the two runs agree up to time $T$. On the second leg use
+velocities $+u$ and $-u$ with continuous $u$ strictly positive just
+after the split. Write $(d_*,b_*,y_*)$ for the common midpoint
+amplitudes. For $\kappa>0$ the two records agree at every time if
+and only if
+\[
+ \boxed{d_*=0\quad\text{or}\quad (b_*,y_*)=(0,0).}
+\]
+\textit{Proof.} For zero bright and excited amplitudes, the symmetry
+$(u,d,b,y)\mapsto(-u,d,-b,-y)$ fixes the midpoint data. For $d_*=0$,
+use $(-u,-d,b,y)$ instead. Uniqueness gives equality of the loss rates
+in either case. Conversely, identical records imply identical $y^2$.
+If $y_*\ne0$, both $y$ have the same sign for a short interval.
+If $y_*=0$ and $b_*\ne0$, both have the same nonzero initial slope
+$b_*$. Either way the two $y$ coincide just after the split.
+Then $b=\dot y+\kappa y/2$ coincides too, so the two $\dot b$
+equations imply $d_+=-d_-$ wherever $u>0$ on this interval.
+Continuity forces $d_*=0$. This exhausts the possibilities. $\square$
+
+The second branch of the boxed condition is the one used below.
+The first branch can also erase the difference in the active dark
+amplitude at the common endpoint. Equality of the loss records alone
+does not guarantee a useful output contrast.
+
+\newpage
+\section{Short pulses by inverse engineering}
+Following the inverse-design strategy of [8], prescribe on one leg
+of length $T=7$ in units of $1/\Omega$, for $0\le\kappa\le1$,
+\[
+ y=h\sin^4(\omega t),\quad \omega=\pi/T,\quad
+ b=\dot y+\kappa y/2,\quad
+ d=\sqrt{1-b^2-y^2-\kappa\int_0^t y^2\,dt'},\quad
+ u=(\dot b+y)/d .
+\]
+Differentiating $d^2$ verifies the first evolution equation.
+Both $b,y$ vanish at the endpoints. Choose $h$ for a quarter turn.
+Here is an existence check independent of the numerical root finder.
+For $h>0$ and $0<t<T$,
+\[
+ (\dot b+y)/y=1-4\omega^2+12\omega^2\cot^2(\omega t)
+      +2\kappa\omega\cot(\omega t)
+ \ge 1-4\omega^2-\kappa^2/12>0 .
+\]
+The derivative of $1-d^2$ is $2b(\dot b+y)$, so its maximum is
+at the interior zero of $b$ (the sign of $b/y$ changes once).
+There $1-d^2\le h^2(1+35T/128)<1$ for $h\le0.58$.
+The angle is continuous and strictly increasing from zero because
+the numerator is linear in $h$ and the denominator decreases.
+With $z=\sin^4(\omega t)$, $1/d\ge1+y^2/2$ gives
+\[
+ \int_0^T u\,dt\ge \frac{3Th}{8}
+ +\frac{h^3}{2}\frac{231T}{1024}
+   \left(1-\frac{32\omega^2}{11}\right)>\frac{\pi}{2}
+ \quad\text{at }h=0.58.
+\]
+Indeed $\int z^2\dot z=0$ and integration by parts gives
+$\int z^2\ddot z=-(32\omega^2/11)\int z^3$. Thus a unique root
+exists in this interval. Use the same positive profile again or its
+negative after the midpoint. The negative profile retraces the
+geometric arc with the same elapsed-time speed as the positive branch.
+
+\section{Readout and checks}
+Denote the first-leg endpoint $d(T)$ by $d_*$. Linearity gives
+active amplitude $d_*^2$ after the two legs. The final surviving kets
+in the fixed frame are
+\[
+ \psi_{\rm back}=(d_*^2e_2+i e_3)/\sqrt2,\qquad
+ \psi_{\rm through}=(-d_*^2e_2+i e_3)/\sqrt2 .
+\]
+Measure $Y=-i|e_2\rangle\langle e_3|+i|e_3\rangle\langle e_2|$,
+assigning zero to loss. A calibrated analysis rotation followed by
+population detection gives $\langle Y\rangle=\pm d_*^2$ and
+$J(2T)=(1-d_*^4)/2$. The original complex laser basis already
+contains the two circular combinations of $e_1,e_2$.
+For the monitored run the surviving states have unequal component
+magnitudes. The lossless protocol uses its own pulse and gives
+orthogonal outputs. For arbitrary initial dark spinors the same
+linear active evolution and the fixed spectator give the full
+geometric endpoint maps when $\kappa=0$.
+
+
+\textbf{Holonomic gate at $\kappa=0$.}
+The actual evolving logical plane is spanned by
+$\chi=d m+b n-i y\ket e$ and $r$.
+It closes at $2T$. Since $Hr=0$ and
+$\langle\chi|H|\chi\rangle=2\operatorname{Re}(-iby)=0$,
+the Hamiltonian projected into this plane vanishes throughout.
+This verifies the nonadiabatic holonomy condition [9].
+The through gate is $\operatorname{diag}(-1,1)$, a Pauli $Z$ up
+to global phase. At intermediate times the evolving plane can differ
+from the instantaneous dark plane. We make no priority claim for the gate itself.
+
+\newpage
+\section{Numerical checks and sensitivity}
+The dimensionless rates below are $\kappa_e/\Omega$. We used
+the fixed laboratory basis and integrated the five-level master
+equation via DOP853. The last column compares the two branches for
+a smooth untuned quarter turn $\varphi(t)=(\pi/2)[t/T-
+\sin(2\omega t)/(2\pi)]$ with the same duration. Each gap is the
+maximum absolute difference of sink probabilities at 2001 sample times.
+\begin{center}\small
+\begin{tabular}{@{}r@{\hspace{2em}}rrrrr@{}}
+\toprule
+$\kappa$ & $h$ & tuned $J(2T)$ & tuned $Y_{\rm back/through}$ & tuned gap & control gap\\
+\midrule
+1.0 & 0.488573 & 0.352517 & $\pm 0.543107$ & $2.4\times 10^{-14}$ & 0.038730\\
+0.3 & 0.531851 & 0.149235 & $\pm 0.837573$ & $4.8\times 10^{-14}$ & 0.083977\\
+0.0 & 0.554732 & 0 & $\pm1$ & 0 & 0\\
+\bottomrule
+\end{tabular}
+
+\includegraphics[width=.94\linewidth]{loss.pdf}
+
+\small Sink population at $\kappa=0.3$. Each pair follows equal speed
+magnitudes. The right pair overlaps. The two panels use different pulses.
+\end{center}
+For the $\kappa=0.3$ design a common damping error of $\pm1\%$
+at fixed pulse gives a maximum gap of about $2\times 10^{-4}$.
+These are model sensitivities. Measurement resolution requires a
+separate experimental noise budget.
+
+\textbf{Symmetry and deformation.}
+A fixed rephasing of a ground level rotates the entire family by a
+constant unitary and preserves the holonomy spectrum. To test a
+symmetry-breaking perturbation in the original laser basis take
+$n=(A e^{i\varphi},B e^{-i\varphi},0)$ with
+$A^2=(1+\epsilon)/2$, $B^2=(1-\epsilon)/2$ and $A,B>0$.
+Its active dark vector $m=(B e^{i\varphi},-A e^{-i\varphi},0)$
+has $i\langle m|\partial_\varphi m\rangle=\epsilon$ and changes
+sign after a half turn. Thus $\det U_{\rm through}=-e^{i\pi\epsilon}$.
+The real determinant sign is protected for deformations within a
+fixed real family. In $\mathbb{CP}^2$ the loops are contractible.
+For $\epsilon=0$, the midpoint criterion in Section 3 determines whether
+the loss records agree, independently of the determinant. We make no
+claim of equal records for $\epsilon\ne0$.
+
+The through drive can be closed by advancing its common phase by
+$\pi$ at fixed projector after the reset, with a matching hold on
+the return path. Full process reconstruction requires further
+measurements [2]. The code checks the stated ideal model.
+
+\newpage
+\section*{References and reproduction}
+[1] J. Ahn et al., \emph{Stiefel--Whitney classes and topological phases
+in band theory}, Chin. Phys. B 28, 117101 (2019).
+
+[2] S. Sugawa et al., \emph{Wilson loop and Wilczek--Zee phase from a
+non-Abelian gauge field}, npj Quantum Inf. 7, 144 (2021).
+
+[3] H. S. Rentschler, \emph{Entropic Clocks Bound Non-Abelian Gauge
+Curvature. A Lindblad Derivation and a Falsifiable Cold-Atom Protocol}, \href{https://ssrn.com/abstract=7154998}{SSRN 7154998}
+(2026).
+
+[4] R. Unanyan, M. Fleischhauer, B. W. Shore and K. Bergmann,
+Opt. Commun. 155, 144--154 (1998).
+
+[5] J. Ruseckas et al., Phys. Rev. Lett. 95, 010404 (2005).
+
+[6] H. C. Longuet-Higgins, Proc. R. Soc. Lond. A 344, 147 (1975).
+
+[7] M. V. Berry, Proc. R. Soc. Lond. A 392, 45--57 (1984).
+
+[8] X. Chen, E. Torrontegui and J. G. Muga,
+Phys. Rev. A 83, 062116 (2011).
+
+[9] E. Sj\"oqvist et al., \emph{Non-adiabatic holonomic quantum
+computation}, New J. Phys. 14, 103035 (2012).
+
+Run \texttt{python check.py} with NumPy and SciPy (including
+\texttt{cumulative\_simpson}). The program computes both geometric
+transports, solves the inverse-design equations, checks the density
+evolution against the analytic record, and tests damping and imbalance.
+The file \texttt{curves.csv} contains the plotted records.
+This AI-assisted theoretical supplement awaits independent review.
+\end{document}

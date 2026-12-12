@@ -1,0 +1,1052 @@
+% Standalone source. Compile twice with pdflatex. No bibliography processor required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143458}
+\definecolor{accent}{HTML}{006964}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Two Photons from the Klein Bottle III},pdfauthor={Steffen Rentschler}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two Photons from the Klein Bottle III}
+\fancyhead[R]{\small\color{accent}Version 1.0 \quad 12 December 2026}
+\fancyfoot[L]{\small Steffen Rentschler}\fancyfoot[R]{\thepage}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\Pin}{\mathrm{Pin}}
+\newcommand{\cA}{\mathcal A}\newcommand{\cL}{\mathcal L}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{accent}\small VERSION 1.0 \quad / \quad 12 DECEMBER 2026 \quad / \quad FOR INDEPENDENT REVIEW\par}
+\vspace{1.1em}
+{\sffamily\color{ink}\huge\bfseries Two Photons from the Klein Bottle III\par}
+\vspace{.55em}
+{\sffamily\Large Detecting the half-translation at zero Maxwell flux\par}
+\vspace{.9em}
+{\large Steffen Rentschler\par}
+\vspace{1em}\hrule
+\begin{abstract}
+The free half-translation $S$ of the Klein bottle fixes the harmonic
+two-form photon and its local mass term. Can finite holonomy detect
+$S$ when the integral Maxwell flux vanishes? In a six-dimensional
+effective model we add a compact twisted one-form trivializing the
+$N$th power of the two-form field. Factoring the bundle into two
+circle bundles gives an exact extension test for a marked rotation
+class $q$. On $\RP^3\times S^1$ with conjugation fixed, the section
+condition $q\smile\beta_{2,0}(B)=0$ already distinguishes the two
+actions. For even $N$, turning on the half-translation background $B$
+excludes all three nonzero classes, including one at zero Maxwell flux.
+A closed surface detects the difference on the spatial manifolds.
+A cellular computation checks its normalized trace and the factor
+of four between the finite state counts. On a second spin manifold
+with the suspension's own marking, every projected flux from a
+finite rotation class passes. An extra circle holonomy extends
+at levels divisible by four but fails at levels congruent to two
+modulo four, even allowing internal surface flux.
+\end{abstract}
+
+\section{The distinction to be tested}
+Part I \cite{I} gives a vector from the metric and another from a
+compact, nonchiral, orientation-twisted two-form $\mathcal B$.
+Part II \cite{II} tests which integral fluxes of the second vector
+extend to the full space. Imposing $NF=0$ on such a flux is a
+well-defined restriction. It forgets a choice of trivialization.
+We ask whether retaining that choice in six dimensions changes the
+answer seen by a four-dimensional observer.
+
+We specify the additional field, derive the local mass, and compare
+two operations. One can first reduce and then introduce a periodic
+phase for the surviving vector. Alternatively one can trivialize
+$N\mathcal B$ on the whole space and then reduce. We exhibit a
+finite holonomy allowed by the former prescription and forbidden
+by the latter. The comparison uses a fixed background and fixed
+coefficient frames throughout. We do not sum over conjugation bundles.
+
+\paragraph{Scope.}
+The compact one-form, its sign and the integer level are additional
+inputs. Part I does not derive this field content. The tensor
+Stueckelberg coupling is familiar, for example from
+massive IIA gauge transformations \cite{Lozano}. The resemblance does not specify a string vacuum. The issue here is the global reduction of this coupling.
+
+
+\paragraph{Guide to the paper.}
+Sections 2 and 3 derive the local coupling and the global extension
+test. Section 4 applies the test to two marked backgrounds.
+Section 5 studies the projective example through a spatial state count
+and a surface insertion. Appendices~\ref{app:embedding}
+and~\ref{app:einstein} describe a kinematic embedding and
+give the constraints imposed by eleven-dimensional gravity.
+
+\section{A charged phase from a compact one-form}
+\subsection{Geometry and gauge data}
+Take unit coordinates $(y,z)$ on the covering torus with physical
+lengths $L_y,2L_z$. The Klein bottle $K$ has deck generators
+$b(y,z)=(y+1,z)$ and $a(y,z)=(-y,z+1/2)$. The flat bundle
+$\pi:E\to M$ over an oriented four-manifold has transitions
+$c_0^A S^B$ with
+\[
+ c_0(y,z)=(y,-z),\quad S(y,z)=(y+1/2,z),\quad c_1=c_0S .
+\]
+Here $A,B$ are binary one-cocycles. Write $o_v$ for the vertical
+orientation system, $\Z_A$ for the sign system and $R=\Z/N$ for
+$N>0$. Subscripts on $R$ specify signs. Forms on the cover include
+a local orientation generator $\varepsilon$ when appropriate.
+The twisted form $\eta=dy\otimes\varepsilon$ has period one on
+the horizontal circle $J$ at $z=0$. Both $\eta$ and the ordinary
+$dz$ are odd under $c_0$ and even under $S$.
+
+Use angular gauge fields with period $2\pi$. Add local one-forms
+$C$ with the transition data of a trivialization of the $N$th power
+of the gerbe, allowing a nonzero global curving \cite{Gerbe}.
+In local notation
+\begin{align}
+ H=d\mathcal B,\quad G=dC-N\mathcal B,\qquad
+ \mathcal B&\mapsto\mathcal B+d\Lambda, &
+ C&\mapsto C+N\Lambda+d\chi .\label{law3}
+\end{align}
+Both curvatures have coefficients in $o_v$ and $dG=-NH$.
+Requiring the map of compact gauge groups to be well defined
+quantizes $N$. Treating $C$ as an unrelated global differential
+form would lose the compact theory.
+
+\subsection{Which mode acquires a mass?}
+With $\|X\|^2=\int X\wedge *X$ in Euclidean signature take
+\begin{equation}
+ I=\frac{\|H\|^2}{2e_B^2}+\frac{\|G\|^2}{2e_C^2}.
+\end{equation}
+On a flat patch retain $\mathcal B=\cA\wedge\eta+\cdots$,
+$C=\theta\eta+\cdots$ and $\Lambda=\lambda\eta$.
+The angle $\theta$ is locally the $C$ holonomy on $J$.
+A unit-period large transformation along $J$ shifts it by $2\pi$.
+Equation \eqref{law3} gives $\delta\theta=N\lambda$ and
+$\delta\cA=d\lambda$. Both coefficients are odd under conjugation
+and even under the half-shift at the harmonic level. With
+$h=\int_K\eta\wedge *\eta=L_z/L_y$, orthogonality yields
+\begin{equation}\label{mass3}
+ I_4\supset\frac{h}{2e_B^2}\|d\cA\|^2+
+ \frac{h}{2e_C^2}\|d\theta-N\cA\|^2,
+ \qquad m_B=|N|e_B/e_C .
+\end{equation}
+In six dimensions $e_B$ is dimensionless and $e_C$ is a length in
+these conventions. No background curvature was used. The metric
+photon has no quadratic mass from this action around the zero field.
+The internal twisted top form gives a scalar with the same mass,
+since $dC$ has no harmonic internal top component. There is no
+twisted harmonic zero-form supplying a four-dimensional $C_\mu$.
+For $N=0$ the two gauge systems decouple and the vector is massless.
+The finite description below applies only for $N>0$.
+
+\paragraph{Scale check.}
+For a nonzero internal Laplacian eigenvalue $\lambda_j$ the free
+massive two-form in unitary gauge has squared mass $m_B^2+\lambda_j$
+on its physical polarizations. This follows by taking the divergence
+of its equation of motion and separating the product Laplacian.
+The covering torus bounds positive eigenvalues below by
+$\mu^2=\min(2\pi/L_y,\pi/L_z)^2$. Choose $e_B/e_C=\epsilon\mu/N$
+at fixed lengths. Then $m_B/\mu=\epsilon$ while $H=G=0$ remains
+a zero-stress solution. For instance $L_y=2L_z=L$, $N=4$,
+$e_C=L$, $e_B=0.01$ give $m_B/\mu=0.04/(2\pi)$.
+This separation uses a free coupling and assumes a cutoff above
+$\mu$. The geometry alone fixes neither that coupling nor a UV cutoff.
+
+\section{The global extension problem}\label{sec:extension}
+\subsection{What the compact theory retains}
+In the flat sector $H=G=0$, gauge classes of pairs are
+\begin{equation}\label{finite3}
+ Q\in H^2(E;R_{o_v}).
+\end{equation}
+One derivation uses the complex of angular groups with the one-form
+gauge group mapping by multiplication by $N$ to the ordinary gauge
+group. Locally the map is onto, with kernel $R$ in two-form degree.
+Equivalently, on contractible patches set $C=0$ using $\Lambda$.
+Then $G=0$ forces $\mathcal B=0$ and the residual flat descent data
+reduce to a degree-two cocycle in the kernel, with the inherited sign.
+This is the untwisted-in-action finite two-form theory, with no
+additional topological weight \cite{KT,Liu}. The integral gerbe
+class is $\beta_{N,o_v}(Q)$, using the connecting map for
+multiplication by $N$ on the integral system. A choice of sign of
+the connecting map fixes our flux conventions.
+
+We define the observed rotation class by restricting to the bundle
+of circles $J$ and integrating over $y$. This is the finite version
+of the wrapped surface measurement of $\mathcal B$. It records
+$ q\in H^1(M;R_A)$ up to coboundary. Its integral Maxwell class is
+$F=\beta_{N,A}(q)$ up to the conventional sign of fiber integration.
+In lift formulas below that sign has no effect. Reduction to $F$
+can forget nontrivial $q$.
+
+\paragraph{Inputs from Part II.}
+We derive the projected test of \cite[Theorem 4.1]{II} here.
+Let $o$ be the orientation system of $K$. A crossed homomorphism
+on $\langle a,b\mid aba^{-1}=b^{-1}\rangle$ with signs $-,+$
+takes arbitrary integral values on $a,b$. Coboundaries change only
+the first value by an even integer. Thus $H^1(K;o)$ has coordinates
+$(n,d)$ given by the value on $b$ and the parity on $a$.
+The lifts of $c_0,S$ send $a$ to $a^{-1},ba$, respectively, and
+fix $b$. Including the orientation sign of $c_0$ gives the system
+\[
+ 0\longrightarrow\F\longrightarrow\mathcal L_{A,B}
+ \longrightarrow\Z_A\longrightarrow0,\qquad
+ (n,d)\longmapsto((-1)^A n,d+B\bar n).
+\]
+Here the maps include the second coordinate and project onto the first.
+On an ordered simplex only the first face needs transport to vertex zero.
+Thus a lift $(F,D)$ of an integral two-cocycle has differential
+$(0,\delta D+B\smile\bar F)$. The projected flux lifts to
+$H^2(M;\mathcal L_{A,B})$ exactly when $B\smile\bar F=0$.
+
+For a binary one-cocycle $z$ and sign $s$, the Bockstein for
+multiplication by two on $\Z_s$ satisfies
+\[
+ \overline{\beta_{2,s}(z)}=z^2+s\smile z .
+\]
+Indeed the zero-one lift has ordinary differential $2z_{01}z_{12}$
+on a triangle. Twisting the first face adds $-2s_{01}z_{12}$.
+Division by two and reduction give the formula. For $N=2m$,
+using the same integral lift for $q$ and its binary reduction gives
+$\overline{\beta_{2,A}(\bar q)}=(m\bmod2)\bar F$.
+
+\subsection{Factoring the fibration}
+Use $v=2z\bmod1$ as a circle coordinate. Then
+\[
+ E\xrightarrow{r} Z\xrightarrow{p}M,\qquad
+ Z=S(\mathbf1\oplus\ell_A),\qquad w_1(\ell_A)=A .
+\]
+The section $j$ at $v=0$ fixes the observed circle bundle
+$P=j^*E$. Let $U$ record reversal of the $y$ circle under transport
+on $Z$. It is one on a turn of $v$ and $j^*U=0$. The vertical
+orientation of $\pi$ is pulled back from $U+p^*A$.
+The $y$ coordinate transforms by reflection and a translation by
+half a period on $B$ edges. In turns its affine translation cocycle
+is $p^*B/2$ with sign $U$. Taking the twisted coboundary of a real
+lift yields the Euler class
+\begin{equation}\label{Euler3}
+ e=\beta_{2,U}(p^*B)\in H^2(Z;\Z_U),\qquad
+ j^*e=\beta_{2,0}(B)=e_B^{\rm top}.
+\end{equation}
+The superscript distinguishes the Euler class from the kinetic coupling.
+
+\begin{thm}\label{test3}
+A prescribed $q$ occurs exactly when there exists
+$u\in H^1(Z;R_{p^*A})$ such that
+\begin{equation}\label{testeq3}
+ j^*u=q,\qquad u\smile e=0\quad\text{in }H^3(Z;R_{U+p^*A}).
+\end{equation}
+In the sector with zero finite surface flux on each $K$ the criterion
+is simply $p^*q\smile e=0$. In all sectors a necessary test is
+$q\smile e_B^{\rm top}=0$. For odd $N$ every $q$ occurs.
+\end{thm}
+\begin{proof}
+The Gysin sequence of $r$ with the indicated coefficient system
+has the exact segment
+\[
+ H^2(E;R_{o_v})\xrightarrow{r_!}H^1(Z;R_{p^*A})
+ \xrightarrow{\smile e}H^3(Z;R_{U+p^*A}).
+\]
+Indeed the disk-bundle pair has Thom shift two and orientation
+$U$, so the boundary map integrates over the circle and the
+zero-section map multiplies by $e$ \cite{MS}. Base change gives
+$q=j^*r_!Q$. Restricting $u=r_!Q$ to the $v$ fiber measures the
+finite surface flux on $K$. Its vanishing places $u$ in the image
+of $p^*$ by the circle sequence for $p$, and $j^*p^*=1$ fixes the
+preimage. Pullback by $j$ gives the necessary test. Finally $2e=0$,
+so odd $N$ kills the product.
+\end{proof}
+For zero finite surface flux, reduction of the product modulo two
+when $N$ is even gives $p^*\bar q\,(p^*B^2+U p^*B)$.
+This follows from the carry identity in Section 3.1.
+Integration over $v$ therefore requires $B\bar q=0$.
+This degree-two condition on holonomy differs from the degree-three
+condition $B\bar F=0$ on integral flux. In the zero surface sector
+the latter also follows by applying the integral Bockstein to
+$p^*q\smile e=0$, reducing modulo two and integrating over $v$.
+
+\subsection{Comparing the two obstructions}
+For $N=2m$ write $\iota:\F\to R$ for $1\mapsto m$, and
+$\rho_N$ for reduction of integral classes. Fix the convention
+$F=\beta_{N,A}(q)$. The exact comparison in $H^3(M;R_A)$ is
+\begin{equation}\label{comparison}
+ q\smile e_B^{\rm top}-\iota_*(B\smile\bar F)
+ =\rho_N\beta_{2,A}(B\smile\bar q).
+\end{equation}
+Indeed, choose integral cochain lifts $b_1,Q_1$ of $B,q$ with
+$\delta b_1=2b_2$ and $\delta_A Q_1=NF_2$.
+The twisted differential of $b_1\smile Q_1$, divided by two,
+is $b_2\smile Q_1-m b_1\smile F_2$. Reduction modulo $N$ proves
+\eqref{comparison}. Graded commutativity is used only in cohomology.
+In particular, $\iota_*$ need not be injective. For $4\mid N$
+even the composite of $\iota$ with binary reduction is zero.
+The section condition is necessary in general. Sufficiency requires
+an argument such as the one below.
+
+\section{Same Maxwell flux, different finite holonomy}
+Let $X=\RP^3$, $M=X\times S^1$, $t$ the binary generator on $X$,
+and $s$ the integral generator on the external circle. Fix
+$A=t$, $B=kt$. The spin manifold $M$ is parallelizable.
+Set $g=\gcd(2,N)$.
+\begin{thm}\label{ex3}
+For $k=0$ every class of $H^1(M;R_t)$ occurs. For $k=1$ the
+observed class is always zero, even allowing arbitrary internal
+surface flux. When $N$ is even the two images have orders four and
+one. The difference is visible already at $F=0$.
+\end{thm}
+\begin{proof}
+For $B=0$ the Euler class in \eqref{Euler3} vanishes. For the other
+case let $b=\beta_{2,0}(t)$. The cellular cochain complex on $X$
+with sign coefficients has alternating maps $-2,0,-2$ up to sign.
+Thus
+\[
+ H^1(M;R_t)=(R/2R)\oplus R[2]s,
+ \qquad R[2]=\{z\in R:2z=0\}.
+\]
+Multiplication by $b$ carries these summands isomorphically to
+$H^3(X;R_t)$ and $H^2(X;R_t)s$, respectively. To see the first
+claim for even $N$, the odd representative in degree one reduces
+to $t$ and $b$ reduces to $t^2$. The product reduces to $t^3$,
+which generates the top binary group, and the source and target
+have order two. For the second claim the integral cellular
+representative of $b$ in degree two is one. Sending one to $N/2$
+by the invariant coefficient map $\Z\to R_t$ gives the nonzero
+degree-two sign class, with no incoming cellular boundary.
+For odd $N$ both summands are zero. The section test of
+Theorem~\ref{test3} now forces $q=0$, realized by $Q=0$.
+
+For even $N$ the generator of the first summand lifts to an integral
+sign cocycle (value one on the projective loop), hence $F=0$.
+It is allowed at $k=0$ and excluded at $k=1$. The zero class at
+the same $F$ is allowed in both cases.
+\end{proof}
+The second summand has $F=\beta_{2,t}(1)s$ and gives the familiar
+nonzero diagonal obstruction $t^2\bar s$ of Part II. The first
+summand isolates the extra information contributed by the compact
+trivialization. This comparison uses conjugation in both experiments.
+It requires no identification of rotation holonomy with a spin lift.
+
+\paragraph{Two checks at level four.}
+Set $B=A=t$ and let $q_1$ be the odd projective class and
+$q_2=2s$. Write $b=\beta_{2,0}(t)$ as above. The entries in the last
+column have coefficients in $(\Z_4)_t$, while the preceding two
+columns are binary.
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Class & Integral $F$ & $B\bar q$ & $B\bar F$ & $q b$\\\midrule
+$q_1$ & $0$ & $t^2$ & $0$ & nonzero, reduces to $t^3$\\
+$q_2$ & $\beta_{2,t}(1)s$ & $0$ & $t^2\bar s$ &
+nonzero, reduces to zero\\\bottomrule
+\end{tabular}
+\end{center}
+Thus the full test excludes $q_1$ even though it has the same
+Maxwell flux as zero. Conversely $q_2$ passes the binary
+degree-two check alone. Its section product is the order-two
+element of $H^2(X;R_t)s$ and would be missed by reducing that
+product modulo two. Neither binary test alone replaces the full
+extension problem.
+
+\subsection{The natural suspension marking}
+The projective example detects a class at zero Maxwell flux.
+We next keep the suspension's own marking. In this example the
+section test vanishes identically since $B$ lifts integrally.
+The full extension test still detects a distinction.
+
+Let $Y_1$ be the suspension of $c_1$ on $K$ and put
+$M=M_1=S(\mathbf1\oplus\det TY_1)$. Write $T$ for the integral
+suspension class, $t$ for its binary reduction, $w=w_1(TY_1)$
+and $\alpha=w+t$, omitting pullbacks. Fix $A=B=t$. The suspension group has generators $a,b,d$ with
+\[
+ aba^{-1}=b^{-1},\qquad dad^{-1}=ba^{-1},\qquad dbd^{-1}=b,
+\]
+where $d$ lifts the suspension loop. Thus $t$ detects $d$ and
+$\alpha$ detects $a$. The circle bundle has a section, so its
+fundamental group adds a generator $f$ with
+$gfg^{-1}=f^{(-1)^{w(g)}}$. The fiber exponent is an integral
+$w$-crossed homomorphism. Its binary reduction $x$ satisfies
+$x^2=wx$ by Section 3.1. Integration over the circle sends $tx$
+to $t$ and $\alpha x$ to $\alpha$, proving both products nonzero.
+
+Since $t$ comes from the suspension circle, $t^2=0$. To see why
+$t\alpha=0$, let $\alpha_K,\beta_K$ be dual to $a,b$ over $\F$.
+The displayed relations give $(1-c_1^*)\beta_K=\alpha_K$.
+Cutting the mapping torus at one fiber gives the exact Wang segment
+\[
+ H^1(K;\F)\xrightarrow{1-c_1^*}H^1(K;\F)
+ \xrightarrow{\partial_W}H^2(Y_1;\F).
+\]
+The second map is the Gysin map of that fiber by excision.
+Since $\alpha$ restricts to $\alpha_K$ and the fiber is dual to $t$,
+the projection formula gives $t\alpha=\partial_W(\alpha_K)=0$.
+
+For even $N$ put $q_f=(N/2)x\in H^1(M;R_t)$ using the
+sign-invariant coefficient inclusion. Multiplying an integral lift
+of $x$ by $N/2$ gives $\beta_{N,t}(q_f)=\beta_{2,t}(x)$.
+Hence $\bar F=x^2+tx=\alpha x\ne0$, while $t\bar F=0$.
+
+\begin{thm}
+Every marked rotation class passes the projected flux test of Part II.
+In the compact theory of this paper the extendible classes on $M$ are
+exactly those in the following table, even when arbitrary internal
+surface flux is allowed.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Level & Extendible rotation classes & $q_f$\\\midrule
+Odd & all & absent\\
+$N\equiv2\pmod4$ & classes trivial on the extra circle & excluded\\
+$4\mid N$ & all & admitted\\\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+\begin{proof}
+Represent a rotation class by a crossed homomorphism $u$ with
+sign $t$. Since $a$ acts trivially on the coefficients and inverts
+$f$, we have $2u(f)=0$. Subtracting $q_f$ if $u(f)\ne0$ leaves
+a pullback from $Y_1$. On the base the relation $dad^{-1}=ba^{-1}$
+gives $-u(a)=u(b)-u(a)$, so $u(b)=0$. Arbitrary integral lifts
+of $u(a),u(d)$ together with zero on $b$ satisfy all three relations.
+Thus the pullback has zero Bockstein. Together with the calculation
+for $q_f$ this proves the projected assertion.
+The reduction of any such integral lift $L$
+lies in the span of $\alpha,t$. Thus $T L$ reduces to zero and
+is divisible by two in $H^2(M;\Z_t)$ by exactness.
+
+Use the circle factorization of Theorem~\ref{test3}, with
+$p:Z=S(\mathbf1\oplus\ell_t)\to M$, section $j$ and binary
+fiber exponent $U$. Put $h=\beta_{2,U}(1)$.
+The Euler class of the second circle is
+\[
+ e=\beta_{2,U}(p^*t)=h\,p^*T .
+\]
+Indeed lift the degree-zero unit to the integral twisted cochain
+one and multiply by the integral cocycle $p^*T$ before taking the
+coboundary. This proves the formula including its coefficient sign.
+Since $2h=0$, the divisibility of $TL$ gives
+$p^*L\,e=0$. All classes from $Y_1$ therefore extend with zero
+internal flux. It remains to test $q_f$.
+
+\medskip
+\noindent\emph{Necessity for $N\equiv2\pmod4$.}
+Any candidate $u$ on $Z$ restricting to $q_f$ has binary reduction
+$p^*x+cU$ for $c\in\F$ by the section and the circle sequence.
+We suppress $p^*$ from now on. Since the integral fiber exponent
+is a crossed homomorphism for $t$, $U^2=tU$. Also $\bar e=Ut$.
+Hence
+\[
+ \overline{u e}=(x+cU)Ut=xtU .
+\]
+Integration over the $U$ circle gives $xt\ne0$. No value of $c$
+can remove this obstruction.
+
+\medskip
+\noindent\emph{Sufficiency for $4\mid N$.}
+The class $tx$ lifts to $H^2(M;(\Z_4)_t)$. To see this, compute
+the obstruction to that lift, namely the reduction of the integral
+twisted Bockstein. Since $t$ lifts to $T$, the cochain product rule gives
+\[
+ \overline{\beta_{2,t}(tx)}
+ =t\,\overline{\beta_{2,t}(x)}=t\alpha x=0 .
+\]
+The first assertion follows from the sequence
+$0\to\F\to(\Z_4)_t\to\F\to0$.
+Send such a lift to $H^2(M;(\Z_N)_t)$ by $1\mapsto N/4$.
+Twice the result is $T q_f$. Thus $q_f e=0$ since $2h=0$,
+and the pullback itself supplies $u$.
+\end{proof}
+
+\paragraph{Explicit check of the fourfold lift.}
+In group cochains take the integer fiber exponent $X$ and suspension
+exponent $T$. Then $\delta_t X/2\bmod2=\alpha x$ directly from
+the semidirect product. Let $R_b$ record the parity of $i$ in the base normal form
+$b^ia^jd^\ell$. Moving $d^\ell$ past $a^{j'}$ changes this parity
+by $\ell j'$ modulo two, so $\delta R_b=t\smile\alpha$.
+Consequently
+$T\smile X+2R_b\smile x$ modulo four is a twisted cocycle reducing
+to $tx$. The accompanying script \texttt{marked.py} checks this representative on
+a finite sample of group triples. The proof above holds without
+a bound on group elements.
+
+
+\paragraph{Diagnostic.}
+At levels two and four the extra-circle classes have the same
+nonzero projected flux $\beta_{2,t}(x)$. At both levels
+$e_B^{\rm top}=0$. Only level four admits the marked class.
+In particular, checking the horizontal section cannot replace
+the full circle factorization on a general base.
+
+\section{State counts and a surface observable}
+\subsection{Counting the full finite sector}
+Take time along the external circle and use spatial manifolds
+$W_k=(S^3\times K)/\langle(-1,c_k)\rangle$.
+The antipodal action is free. In the finite theory with unit weight
+and fixed background, wave functions are functions on gauge classes
+of flat spatial two-cochains. This follows by imposing flatness on
+faces of each three-cell and averaging over one-cochain gauge shifts.
+Reducible transformations act trivially on these functions. Thus the
+state count is $|H^2(W_k;R_{o_v})|$. This is a count in the finite
+sector, excluding propagating oscillators and dynamical defects.
+
+\begin{thm}\label{count3}
+The finite state counts and the group orders in adjacent degrees are
+\begin{equation}\label{states3}
+ |H^0|=g,\qquad |H^1|=g^{3-k},\qquad
+ \dim\mathcal H_k=|H^2|=N g^{3-2k}.
+\end{equation}
+All groups here are on $W_k$ with coefficients $R_{o_v}$.
+\end{thm}
+\begin{proof}
+First work integrally. The only fiber rows are
+$L=\Z\oplus\Z_2$ in degree one and $\Z$ in degree two, with
+monodromies $T(n,d)=(-n,d+k\bar n)$ and identity.
+The only differential needed is $d_2^{0,2}$. It vanishes because
+a fixed point of $c_k$ gives a section $s$ of $p:W_k\to X$.
+With vertical orientation coefficients, $p_!s_!(1)=1$ since
+$p\circ s=\mathrm{id}_X$. Thus $s_!(1)$ restricts to the fiber's
+top generator, which survives. Explicitly, $c_0$ fixes $(0,0)$
+and $c_1$ fixes $(1/4,1/4)$ modulo the glide.
+The projective cellular maps on $L$ alternate $T-1,1+T,T-1$.
+Consequently
+\[
+ H^0(X;L)=\Z_2,\quad
+ H^1(X;L)=\Z_2^{\,2-k},\quad
+ H^2(X;L)=\ker(T-1)/(1+T)L=\Z_2^{\,1-k}.
+\]
+For $k=1$ the norm has image the torsion summand, its kernel has
+even first entry and $(T-1)L$ is generated by $(-2,1)$.
+For $k=0$ the norm is zero and the image is generated by $(-2,0)$.
+Since $H^1(X;\Z)=0$ and the free top contribution splits, the
+integral groups in degrees zero through three on $W_k$ are
+\[
+ 0,\qquad \Z_2,\qquad \Z\oplus\Z_2^{\,2-k},\qquad
+ \Z_2^{\,1-k}.
+\]
+In the coefficient sequence, each finite order is the product of
+the order of the integral cokernel of $N$ in that degree and the
+order of the integral kernel one degree higher. This gives
+\eqref{states3} without choosing a splitting.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$N$ & $\dim\mathcal H_0$ & $\dim\mathcal H_1$ &
+ratio & orders of observed spatial images $(k=0,1)$\\\midrule
+1 &1&1&1& $(1,1)$\\
+2 &16&4&4& $(2,1)$\\
+3 &3&3&1& $(1,1)$\\
+4 &32&8&4& $(2,1)$\\
+6 &48&12&4& $(2,1)$\\\bottomrule
+\end{tabular}
+\end{center}
+The common factor $N$ counts the internal surface flux. A section
+Thom class realizes every such value, so fixing it to zero divides
+both counts by $N$. The spatial image uses $X$ alone, in contrast
+with the spacetime image of Theorem~\ref{ex3}. As a normalization
+check, on $W_k\times S^1$ each finite cohomology group splits into
+the spatial group and its predecessor. The finite homotopy weight
+$|H^2||H^0|/|H^1|$ on spacetime thus equals the spatial $|H^2|$
+\cite{Liu}.
+
+\subsection{A diagnostic independent of the total count}
+For even $N$ let $\gamma$ generate $H_1(X;\F)$ and take the closed
+surface $\Sigma=P|_\gamma\subset W_k$. Its circle transitions are
+translations. Although the coefficient system reverses around the
+base loop, the order-two character of $R$ is invariant. Define
+\begin{equation}
+ \mathcal W(Q)=(-1)^{\langle\bar Q,[\Sigma]_2\rangle}
+             =(-1)^{\langle\bar q,\gamma\rangle}.
+\end{equation}
+The equality is fiber integration modulo two. Equivalently a change of
+rotation frame shifts the sign-twisted loop label by an even residue.
+On $X$ the first summand of Theorem~\ref{ex3} is the entire spatial
+image for $k=0$. A surjective homomorphism to a two-element group
+has equal fibers. For $k=1$ only zero occurs. Therefore the normalized
+trace on the finite state space is
+\begin{equation}\label{trace3}
+ (\dim\mathcal H_k)^{-1}\operatorname{Tr}\mathcal W=
+ \begin{cases}0&k=0,\\1&k=1.\end{cases}
+\end{equation}
+This trace uses uniform weights. It is not the expectation in every
+pure state. Both values refer to the same local mass and the same
+nontrivial sign background. At $N=2$ inversion acts trivially on
+rotation labels and the surface still distinguishes the bundles.
+
+\subsection{Independent cellular check}
+Use cells of width $1/2$ in $y$ and $1/4$ in $z$ with two cells
+in each direction on a glide domain. On a cell with horizontal
+dimension $h'$ the glide contributes $(-1)^{h'+1}$, including the
+orientation coefficient. Before returning to the domain the
+$c_k$ operation contributes $(-1)^{v'+1}$ for vertical dimension
+$v'$. Denote the resulting signed cell map by $T_k$.
+The antipodal sphere has a pair of free cells in each degree
+zero through three. After quotienting, the two boundary blocks on
+bidegree $(p,j)$ are $1+(-1)^pT_k$ for $p>0$ and
+$(-1)^p\partial_K$ for $j>0$. The script constructs these integer
+matrices without the preceding spectral sequence.
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+& $\partial_1$ & $\partial_2$ & $\partial_3$\\\midrule
+$W_0$ nonunit nonzero Smith entries & $2$ & $2,2$ & $2$\\
+$W_1$ nonunit nonzero Smith entries & $2$ & $2$ & none\\\bottomrule
+\end{tabular}
+\end{center}
+The degree-two free rank is one in both cases. Each Smith entry
+$d\ne0$ contributes $N/\gcd(N,d)$ to the image order modulo $N$.
+This also checks the normalization of the degree-one gauge data.
+
+\paragraph{Independent test of the surface trace.}
+In the cellular model let $D$ be the degree-two coboundary and
+$z_\Sigma$ the evaluation row on the two horizontal edges at $z=0$
+crossed with the projective one-cell. Use the row $L=(N/2)z_\Sigma$ modulo
+even $N$. It vanishes on gauge shifts. The ratio
+\[
+ |\operatorname{im}(D,L)|/|\operatorname{im}D|=|L(\ker D)|
+\]
+is one for a constant positive sign and two for equal numbers of both
+types. Computing the Smith forms of these two maps tests
+\eqref{trace3} without using the circle extension criterion.
+
+\section{Conclusion}
+The difference between $c_0$ and $c_0S$ is visible in the ability
+to extend a finite rotation class at $F=0$. The harmonic local
+fields see the same conjugation, whereas the Euler class of the
+horizontal circle bundle records the translation. On the projective
+example the section test decides the entire image. On the naturally marked suspension the section alone misses the
+level dependence of the extra circle. In the projective example
+the factor of four in the state counts and the surface trace probe different
+aspects of this image and its fibers. Both statements concern
+the specified finite theory at fixed background.
+
+\paragraph{Geometric realization and its scope.}
+The finite extension test depends on the total-space trivialization.
+Appendix~\ref{app:embedding} realizes the compact pair with an
+auxiliary circle of Euler number $N$. It supplies a new three-form
+component for the massive vector. Appendix~\ref{app:einstein}
+shows that this internal topology excludes a smooth compact
+source-free warped vacuum with maximally symmetric spacetime
+in classical eleven-dimensional supergravity.
+
+\paragraph{Status and replication.}
+ChatGPT assisted with derivations, writing and code. Gemini proposed
+the original question. In a non-blind AI review of R3, Claude reported
+checking the extension criterion, the projective example and the
+counts, and suggested comparing the two Bockstein products.
+Claude later reported checking the R4 comparison identity and
+level-four table and suggested including the suspension test.
+Claude subsequently reported checking the integrated R5 examples. No independent human peer review has taken place.
+Run \texttt{cellular.py} and \texttt{checks.py} for the state counts
+and surface insertion, and \texttt{product.py} for cochain checks.
+
+\appendix
+\section{Kinematic embedding of the compact pair}\label{app:embedding}
+The local reduction uses the massive-form mechanism of a twisted
+three-torus \cite{AT,CMZ}. The reflected circle bundles below let
+the construction descend with the sign system of the Klein bottle.
+The integral calculation identifies the same finite block as in the
+main text.
+
+\subsection{A circle over two reflected circles}
+On $E$ write $u,v$ for the signs of the $y,z$ tangent directions.
+These are the pullbacks of $U$ and $A$ from Section~\ref{sec:extension}, and
+$w=u+v$. For a binary class $s$ let $L_s$ be its real sign line and
+$D_s=S(\mathbf1\oplus L_s)$ its unit circle bundle. Define
+\[
+ D=D_u\times_E D_v\xrightarrow{p}E,
+ \qquad i:E\longrightarrow D
+\]
+with $i$ the pair of half-period sections. Its normal bundle is
+$L_u\oplus L_v$ with sign $w$. Set $\Omega=i_!(1)\in H^2(D;\Z_w)$,
+suppressing pullbacks of signs. Its integral on every torus fiber
+is one in compatible local frames.
+
+Choose an $O(2)$ circle bundle $\pi:P_N\to D$ with orientation
+character $w$ and twisted Euler class $N\Omega$. Such bundles exist
+by the classification with fixed sign, or by the exponential sequence
+for the sheaf of twisted circle-valued functions. On a torus fiber
+this is the usual circle bundle of degree $N$. The choice of the
+full class $N\Omega$, including its torsion part, matters.
+
+Write $r,s$ for unit-period coordinates on the two auxiliary circles.
+The form $\omega=dr\wedge ds$ represents $\Omega$ over the reals.
+Indeed, on a finite cover trivializing both signs the section is a
+constant point in the torus and the pullback of its Thom class is
+the area generator. Transfer is injective on real cohomology.
+A connection in turns can therefore be chosen with
+\begin{equation}\label{curv}
+ \int_{\rm circle}\eta=1,\qquad d\eta=N\omega .
+\end{equation}
+Both $\eta$ and $\omega$ carry sign $w$. Locally one can use
+$\eta=dh+Nr\,ds$. Translation $r\mapsto r+1$ entails
+$h\mapsto h-Ns$. The construction by Euler class fixes the global
+choice beyond this local description.
+
+\paragraph{Dependence on the sections.}
+On $D_s$ let $z_s$ be the twisted Thom dual of the half-period
+section. The dual of the zero section differs from it by the pullback
+of $h_s=\beta_{2,s}(1)$. Indeed their fiber integrals agree, so the
+difference comes from the base. Restricting to the zero section
+gives the Euler class of its normal sign line, while the disjoint
+section contributes zero. On $D$ write $\Omega=z_u z_v$.
+Switching both sections changes this class by
+$h_u z_v+z_u h_v+h_u h_v$, with pullbacks understood.
+Each term is killed by two. For even $N$ the marked Euler class
+is unchanged. For odd $N$ it can change over the fixed base $D$,
+although translation by a half-period identifies the descriptions
+if the marking is allowed to move. The argument of Theorem~\ref{parent} works
+for either choice, using its corresponding section throughout.
+
+\subsection{Reduction of the gauge field}
+On $P_N$ take an ordinary compact three-form gauge field with local
+potential $\mathcal C$ and ordinary
+unshifted quantization. In the indicated sector its potential and
+gauge parameter are
+\[
+ \mathcal C=\mathcal B\wedge\eta-C\wedge\omega,
+ \qquad \Xi=\Lambda\wedge\eta-\chi\omega .
+\]
+There is no sign left in either expression. With angular external
+fields and the internal forms in turns,
+\begin{align}
+ d\mathcal C &=d\mathcal B\wedge\eta
+                  -(dC-N\mathcal B)\wedge\omega,\\
+ d\Xi &=d\Lambda\wedge\eta-(N\Lambda+d\chi)\wedge\omega .
+\end{align}
+This gives \eqref{law3}, including the transformation of $C$.
+The integer is now a winding of the circle transition function.
+It is still a choice of geometry. It is not inferred from the
+order-two torsion of the original Klein bottle.
+
+On the horizontal Klein-bottle cycle the massive vector has component
+$\mathcal C_{\mu y h}$, and the phase is supplied by the
+$\mathcal C_{y r s}$ coefficient in this frame. In particular
+$\mathcal C_{\mu y h}$ is not the $\mathcal C_{\mu y z}$ component
+of the original product frame. The half-translation has no derivative
+sign and conjugation reverses the twisted harmonic mode. The choice
+of signs and Euler class is natural under pullback of the marked
+bundle. No fermionic lift of a residual symmetry is assumed.
+
+\subsubsection{The mass and the scale of curvature}
+Use the fiber metric $L_r^2dr^2+L_s^2ds^2+L_h^2\eta^2$.
+The kinetic norms of $\eta$ and $\omega$ are respectively
+$V/L_h^2$ and $V/(L_r^2L_s^2)$ with $V=L_rL_sL_h$.
+Their fiber Hodge stars exchange the two forms up to constants,
+so the free kinetic equations close locally on this pair in a
+locally product metric with the standard invariant connection.
+One obtains
+\begin{equation}\label{mass}
+ m_B^2=N^2\frac{\|\omega\|^2}{\|\eta\|^2}
+       =\left(\frac{N L_h}{L_r L_s}\right)^2 .
+\end{equation}
+There is a compatible locally product choice. The two sign flips
+act on a local nilmanifold model by reflecting the corresponding
+base coordinate and reversing the central circle. One may center
+the base coordinates at the section opposite the Thom representative.
+For an explicit justification, on the universal product of the
+two reflected circles the unit Euler class is the product of their
+twisted degree-one winding classes. Each vanishes on the zero
+section, restricts to the fiber generator and is dual to the
+half-period section. The integer central extension has multiplication
+cocycle $N n_r(g)(-1)^{v(g)}n_s(g')$, with $n_r,n_s$ the two crossed
+winding exponents. This is precisely their cup product times $N$,
+up to the convention for the central generator. Thus the usual
+invariant connection can be used without choosing extra base flux.
+
+For $L_r=L_s=L$ the ratio to $2\pi/L$ is $N L_h/(2\pi L)$.
+This compares to the first base Fourier scale. Other harmonic
+fields remain and the entire compactification includes further
+lengths. For $N=4$ and $L/L_h=100$ the ratio is about $0.00637$.
+At fixed $N$, one may also take all lengths large while keeping
+$L_h/L$ small. The dimensionless ratio alone does not stabilize
+any modulus.
+
+In the orthonormal fiber frame the sole bracket has magnitude
+$\nu=N L_h/(L_rL_s)$. The sectional curvatures in the base plane
+and the two mixed planes are $-3\nu^2/4,\nu^2/4,\nu^2/4$,
+respectively, from the Koszul formula. Hence
+\[
+ \operatorname{Ric}_{\rm fiber}=\tfrac12\nu^2
+ \operatorname{diag}(-1,-1,1),\qquad
+ \mathcal R_{\rm fiber}=-m_B^2/2 .
+\]
+Thus a locally product background with vanishing four-form curvature
+fails the vacuum Einstein equation for $N\ne0$. Taking the scale
+ratio small does not remove this failure at the order of the mass.
+
+\subsection{Integral test of the proposed parent}
+Differential forms would not suffice here since $\omega$ is real
+exact upstairs. We use singular cochains with local coefficients.
+With any constant abelian coefficient group $D_0$ write
+$C^*(X;D_0)$ for its cochain complex. A shift $[-j]$ raises
+cohomological degree by $j$ in these formulas.
+\begin{thm}\label{parent}
+For $N>0$, the integral degree-four classes on $P_N$ have a direct
+summand isomorphic to $H^2(E;(\Z/N)_w)$. The flat degree-three
+holonomies with coefficients $\T$ have a corresponding summand
+isomorphic to the same group. These are two descriptions of a
+single finite contribution.
+\end{thm}
+\begin{proof}
+The disk and sphere bundle sequence and the twisted Thom isomorphism
+present the cochains of $P_N$ as the mapping cone, up to
+quasi-isomorphism, of
+\begin{equation}\label{cone}
+ C^*(D;(D_0)_w)[-2]\xrightarrow{\ \smile N\Omega\ }C^*(D;D_0).
+\end{equation}
+The cup product uses integral Euler class and the given sign action.
+In the derived category the map is $N i_! i^*$ by the projection
+formula. Indeed restrict to a tubular neighborhood, retract onto the
+section, multiply by its Thom cocycle, and forget supports. The
+retraction homotopy identifies restriction there with $i^*$.
+This also gives the factorization at complex level, not just on
+cohomology groups.
+
+The source restriction splits via $p^*$ since $p i=1$.
+The target injection $i_!$ splits via integration $p_!$ because
+$p_!i_!=1$, with the torus orientation system $w$ included.
+Consequently the only nonzero block of the map in these splittings is
+\[
+ N:C^*(E;(D_0)_w)[-2]\longrightarrow C^*(E;(D_0)_w)[-2] .
+\]
+The other source and target summands contribute separate complexes.
+For $D_0=\Z$ the cone of this block is quasi-isomorphic to
+$C^*(E;(\Z/N)_w)[-2]$ by injectivity of multiplication on integral
+cochains. For $D_0=\T$ multiplication is surjective on cochains
+with kernel the finite cochains, so the cone is instead
+$C^*(E;(\Z/N)_w)[-1]$. Taking degrees four and three gives the
+claim. The coefficient connecting map identifies the two finite
+summands up to sign, since multiplication by $N$ is invertible
+on real cochains.
+\end{proof}
+The construction is compatible with restriction to the horizontal
+circle family of Section 3 by pulling back the auxiliary bundles
+and the chosen section. In this block the marked class is obtained
+by the same restriction and fiber integration as there. This does
+not count the extra massless sectors of the parent. Nor does an
+additive splitting alone imply that a Chern--Simons action assigns
+equal weights to all flat sectors.
+
+\paragraph{The projective examples.}
+For a spatial slice replace $E$ by the five-manifold
+$W_k=(S^3\times K)/\langle(-1,c_k)\rangle$ of Section 5.
+The finite block then has an abstract decomposition
+\begin{equation}
+ H^2(W_k;(\Z/N)_w)\cong
+ \Z/N\oplus(\Z/g)^{3-2k},\qquad g=\gcd(2,N).
+\end{equation}
+Indeed, the integral groups in degrees two and three are
+$\Z\oplus(\Z/2)^{2-k}$ and $(\Z/2)^{1-k}$, respectively.
+The additive coefficient sequence splits noncanonically here:
+the cellular cochain groups are finite free abelian, and Smith
+reduction splits their complex into one-term and two-term complexes.
+At level four this gives $\Z/4\oplus(\Z/2)^3$ and
+$\Z/4\oplus\Z/2$. Thus the difference in this block is two binary
+factors. The common cyclic factor comes from the chosen level.
+
+
+\subsection{An eleven-dimensional spin test}
+So far $P_N$ has dimension nine. Add two spectator circles, one
+reflected by $w$ and one ordinary, to form
+$X^{11}=P_N\times_E D_w\times S^1$. The projection onto $P_N$
+has a section and hence preserves the displayed cohomology summand.
+With pullbacks understood the tangent splitting is
+\[
+ TX\cong TM\oplus 2L_u\oplus 2L_v\oplus 2L_w\oplus\mathbf1 .
+\]
+Indeed $TE$ contributes $TM,L_u,L_v$, the auxiliary torus contributes
+$L_u,L_v$, and the central circle contributes $L_w$. Thus
+$w_1(TX)=0$ and
+\[
+ w_2(TX)=w_2(TM)+u^2+v^2+w^2=0
+\]
+since $w=u+v$ and $M$ is spin. This is a check on the total space.
+The six-dimensional test space itself need not be orientable.
+
+\subsubsection{The integral spin class in the projective example}
+The two choices of $k$ use $M=\RP^3\times S^1$, $A=t$, $B=kt$.
+Here $TM$ is trivial, $v$ is pulled back from $t$, and $u$ is pulled
+back from the fiber exponent on the intermediate reflected circle
+of Section~\ref{sec:extension}. In particular
+\begin{equation}\label{rels}
+ v^4=0,\qquad u^2=vu.
+\end{equation}
+For the second identity, the integral fiber exponent is a crossed
+homomorphism with sign $v$. Its binary reduction $u$ has zero
+$v$-twisted Bockstein, whose binary reduction is $u^2+vu$.
+Thus $w_4(TX)=u^4+u^2v^2+v^4=0$. We can go further.
+
+\begin{prop}
+For either projective background the integral spin class
+$\lambda(TX)$ vanishes, including its torsion component.
+\end{prop}
+\begin{proof}
+Write $a=\beta(u)$ and $b=\beta(v)$ for the ordinary integral
+Bocksteins for multiplication by two. Each pair $2L_s$ underlies
+a complex line of Chern class $\beta(s)$. The three lines have
+trivial determinant since their sign characters multiply to one.
+They define an $SU(3)$ bundle $V$ with Chern roots $a,b,a+b$.
+For its realification $\lambda=-c_2(V)$ \cite{Spin}.
+This identity holds integrally by pullback from $BSU(3)$, where
+degree-four cohomology is torsion-free and $p_1=-2c_2$.
+The other tangent summands are trivial. Hence
+\[
+ \lambda(TX)=-(a^2+ab+b^2).
+\]
+Here $2a=2b=0$ and $b^2=0$ by pullback from $\RP^3$.
+With $\rho$ denoting binary reduction, $\rho a=u^2$ and
+$\rho b=v^2$. The integral Bockstein commutes with multiplication
+on the right by a reduced integral class. Applying it to
+$u^3=uv^2$, which follows from \eqref{rels}, gives
+\[
+ a^2=\beta(u\,\rho a)=\beta(u\,\rho b)=ab.
+\]
+The remaining terms cancel. No division in a torsion group was used.
+\end{proof}
+
+\section{Einstein equations for the embedded geometry}\label{app:einstein}
+Consider source-free two-derivative eleven-dimensional supergravity,
+a smooth compact connected internal seven-manifold $J$ without
+boundary and a maximally symmetric Lorentzian external space.
+Require the flux to respect that symmetry. Use a smooth positive
+warp factor and the physical external volume form:
+\[
+ ds^2=e^{2A(y)}ds_4^2+g_7,\qquad
+ F_4=f(y)\operatorname{vol}_{4,\rm phys}+H_4(y).
+\]
+Take $J$ to be the internal fiber of Appendix~\ref{app:embedding} over a point of $M$.
+
+\begin{thm}
+There is no solution of this type on the embedded internal
+topology at $N\ne0$, for any sign of the external curvature.
+\end{thm}
+\begin{proof}
+With mostly positive signature use the trace-reversed equation
+\cite{CJS}
+\[
+ R_{MN}=\tfrac1{12}F_{MPQR}F_N{}^{PQR}
+ -\tfrac1{144}g_{MN}F_{PQRS}F^{PQRS}.
+\]
+Write $|H|^2=H_{mnpq}H^{mnpq}/24$ and $\Delta=\operatorname{div}\nabla$.
+The internal trace of the warped Ricci tensor is
+$R_7-4\Delta A-4|dA|^2$. The flux trace is
+$2|H|^2-(7/6)(|H|^2-f^2)$. The conformal metric
+$\tilde g=e^{2A/3}g_7$ consequently satisfies
+\begin{equation}\label{scalar}
+ \tilde R=e^{-2A/3}\left(
+ \tfrac56|H|^2+\tfrac76 f^2+\tfrac23|dA|^2\right).
+\end{equation}
+The Laplacian cancels and all terms are nonnegative.
+
+The orientation double cover of the Klein fiber kills the signs
+on the auxiliary circles. The Euler class upstairs is the pullback
+of $N$ times the torus area generator by the marked product
+construction. Hence $J$ has a finite cover
+$T^4\times\mathrm{Nil}_3(N)$, with the latter factor the
+Heisenberg circle bundle. This is a compact parallelizable
+enlargeable manifold. Explicitly the integral Heisenberg dilations
+$(r,s,h)\mapsto(mr,ms,m^2h)$ preserve the lattice in the sense
+of inducing finite self-covers, and scale the invariant coframe
+by $m,m,m^2$. Use multiplication by $m$ on the torus. Composing
+the identification of the cover with the original manifold with
+a fixed degree-one collapse onto $S^7$ gives maps of Lipschitz
+constant $O(1/m)$ in the lifted metric. Uniform equivalence on
+the compact quotient handles arbitrary smooth metrics.
+
+Positive scalar curvature is excluded on that cover
+\cite{GL,CS}. Nonnegative scalar curvature positive somewhere
+would give a positive metric via the first eigenfunction of the
+conformal Laplacian. Therefore \eqref{scalar} forces $H=f=dA=0$.
+The internal Einstein equation now requires Ricci flatness.
+By the splitting theorem a compact Ricci-flat manifold has
+virtually abelian fundamental group \cite{CG}. The two horizontal
+Heisenberg generators have commutator a nonzero central power.
+Taking positive powers of both cannot kill that commutator.
+This contradicts virtual abelianity even on the finite cover.
+\end{proof}
+Flat torsion shifts have no classical stress tensor and cannot
+change this result. The argument does not treat singular sources,
+higher-derivative corrections, boundaries or time-dependent metrics.
+It also does not rule out backgrounds with less external symmetry.
+
+
+\subsection{A local time-dependent solution}
+Take $F_4=0$ and the proper-time metric
+\[
+ -dt^2+R^2 g_{S^3,1}+a^2(dr^2+ds^2)+c^2\eta^2+g_{\mathrm{flat},4},
+ \qquad d\eta=N\,dr\wedge ds.
+\]
+The four flat directions are the two Klein-bottle directions and
+the two spectators. The glide, the antipodal action combined with
+$c_k$ and the auxiliary sign flips are spatial isometries at each
+$t$, so the metric descends to the spatial quotient for both $k$.
+Write $(H_a,H_c,H_R)=(\dot a/a,\dot c/c,\dot R/R)$,
+$\theta=2H_a+H_c+3H_R$ and $\nu=|N|c/a^2$. The spatial Ricci
+eigenvalues in the varying directions are $-\nu^2/2,\nu^2/2,2/R^2$
+with multiplicities $2,1,3$. Using these eigenvalues in
+$R^{(11)}_{ii}=\mathrm{Ric}^{\mathrm{sp}}_{ii}+\dot H_i+\theta H_i$
+in an orthonormal frame gives
+\begin{equation}\label{evolve}
+ \dot H_a=\nu^2/2-\theta H_a,\qquad
+ \dot H_c=-\nu^2/2-\theta H_c,\qquad
+ \dot H_R=-2/R^2-\theta H_R.
+\end{equation}
+The diagonal expansion tensor has zero spatial divergence in the
+product frame (in the invariant nil frame $\nabla_{e_i}e_i=0$).
+Thus the mixed constraints vanish. The Hamiltonian constraint is
+\[
+ \mathcal H=6/R^2-\nu^2/2+\theta^2-(2H_a^2+H_c^2+3H_R^2)=0.
+\]
+Equation~\eqref{evolve} implies $\dot{\mathcal H}=-2\theta\mathcal H$
+and $R_{tt}^{(11)}=\mathcal H$. The flat directions satisfy
+their equations identically. Setting all three initial rates to
+zero and $R_0=\sqrt{12}/\nu_0$ therefore gives smooth local
+time-symmetric Ricci-flat evolution by ODE existence.
+
+For $V=a^2cR^3$ one has $\dot V=\theta V$, and
+\[
+ \frac{d}{dt}\left(V\frac{d}{dt}\log\nu\right)
+ =-\frac32 V\nu^2 .
+\]
+Since the first derivative of $\log\nu$ starts at zero, $\nu$
+strictly decreases at every positive time of the regular branch.
+This is the instantaneous coefficient of the geometric reduction.
+A stationary particle mass would require a stationary background.
+Its decrease describes the evolution of the geometry within this
+vacuum ansatz.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{I} S. Rentschler, \emph{Two Photons from the Klein Bottle},
+\href{https://ssrn.com/abstract=7114138}{SSRN 7114138} (2026).
+\bibitem{II} S. Rentschler, \emph{Two Photons from the Klein Bottle II},
+version 1.0, Sections 2 and 4 (2026).
+\bibitem{Lozano} Y. Lozano, \emph{Eleven Dimensions from the Massive
+D-2-brane}, \arx{hep-th/9707011}.
+\bibitem{Gerbe} U. Schreiber, C. Schweigert and K. Waldorf,
+\emph{Unoriented WZW Models and Holonomy of Bundle Gerbes},
+\arx{hep-th/0512283}.
+\bibitem{KT} A. Kapustin and R. Thorngren,
+\emph{Higher symmetry and gapped phases of gauge theories},
+\arx{1309.4721}.
+\bibitem{Liu} Y. L. Liu, \emph{Abelian duality in topological field theory},
+\arx{2112.02199}.
+\bibitem{MS} J. Milnor and J. Stasheff, \emph{Characteristic Classes},
+Princeton (1974).
+\bibitem{AT} D. Andriot and D. Tsimpis,
+\emph{Laplacian spectrum on a nilmanifold, truncations and effective theories},
+\arx{1806.05156}.
+\bibitem{CMZ} G. F. Casas, F. Marchesano and M. Zatti,
+\emph{Torsion in cohomology and dimensional reduction}, \arx{2306.14959}, Section 5.
+\bibitem{Spin} M. \v{C}adek, M. C. Crabb and J. Van\v{z}ura,
+\emph{Obstruction theory on 8-manifolds}, \arx{0710.0734}, Section 2.
+\bibitem{CJS} E. Cremmer, B. Julia and J. Scherk, \emph{Supergravity
+theory in eleven dimensions}, Phys. Lett. B 76 (1978), 409--412.
+\bibitem{GL} M. Gromov and H. B. Lawson, Jr., \emph{Spin and scalar
+curvature in the presence of a fundamental group. I}, Ann. of Math.
+111 (1980), 209--230.
+\bibitem{CS} S. Cecchini and T. Schick, \emph{Enlargeable metrics on
+nonspin manifolds}, \arx{1810.02116}.
+\bibitem{CG} J. Cheeger and D. Gromoll, \emph{The splitting theorem
+for manifolds of nonnegative Ricci curvature}, J. Differential Geom.
+6 (1971), 119--128.
+\end{thebibliography}
+\end{document}

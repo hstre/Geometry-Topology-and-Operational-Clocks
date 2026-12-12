@@ -1,0 +1,17 @@
+twist 0 0 free rank 2 torsion (2,)
+twist 0 1 free rank 2 torsion ()
+twist 1 0 free rank 1 torsion (2, 2)
+twist 1 1 free rank 1 torsion (4,)
+N 2 A=0 B=t pairings [1, 0]
+N 2 A=t B=t pairings [0, 1]
+N 4 A=0 B=t pairings [1, 0]
+N 4 A=t B=t pairings [0, 1]
+N 6 A=0 B=t pairings [1, 0]
+N 6 A=t B=t pairings [0, 1]
+N 8 A=0 B=t pairings [1, 0]
+N 8 A=t B=t pairings [0, 1]
+Passed 178880 signed triangle tests. Both cycles checked for even N through 64.
+k = 0 signed integral fiber carry and shear identity passed
+k = 1 signed integral fiber carry and shear identity passed
+k = 0 Klein-bottle bar cycle pairs to one with t alpha
+M1 twisted crossed homomorphisms enumerated for N=1..16
