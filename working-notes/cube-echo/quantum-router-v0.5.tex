@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{Resonant quantum interconnects}\rhead{Research sketch 0.5}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\LARGE\bfseries An Addressable Hypercube Router\\ for Resonant Quantum Modes\par}
+Steffen Rentschler\hfill 13 December 2026
+
+\textbf{Question.} Can a processor send an unknown resonator state from a memory port to a selected processing or readout port, using the same exchange network for every destination? The relevant observable is the quantum channel from memory to target, including loss and relative phase. The sketch treats transport within the resonator fabric. Loading a stationary matter qubit into the input and unloading it at the destination incur additional time and errors.
+
+\textbf{Abstract.} Two balanced exchange pulses separated by a binary phase mask implement a global, classically addressed XOR permutation of resonant modes. We derive the address-dependent quantum phase, give a four-port entanglement test, and compare the pulse sequence with both serial and parallel exchange. Parallel exchange on selectable axes matches the echo time and avoids its mask error. The echo merits a hardware comparison where global exchange and local phases are inexpensive and axis selection is costly; no platform-specific advantage has been established. A two-bin calibration predicts the Bell overlap recovered by a frozen phase correction. A coherent address requires a separate controlled interaction.
+
+\section{Port map and quantum data}
+Place one harmonic mode at each vertex $x\in\{0,1\}^d$, with equal real exchange $g$ on each edge. In a rotating frame the number-conserving one-particle Hamiltonian is $H/\hbar=g\sum_{j=1}^d X_j$, where $X_j$ flips address bit $j$. Its bosonic extension is $\sum_{xy}H_{xy}a_x^\dagger a_y$. Assume negligible detunings, negligible interactions during transport, and an isolated network. Set
+\[
+ U=\exp[-i(\pi/4)\textstyle\sum_j X_j],\quad
+ D_k|x\rangle=(-1)^{k\cdot x}|x\rangle,\quad R_k=U^\dagger D_k U .
+\]
+The dot product is binary. Each set bit in $k$ applies a $\pi$ phase on the half-cube with that bit set. Since $e^{i\pi X/4} Z e^{-i\pi X/4}=Y$ and the axes commute,
+\[
+ R_k|1_x\rangle=i^{|k|}(-1)^{k\cdot x}|1_{x\oplus k}\rangle .
+\]
+The mask $k=0$ gives identity. Reversing the exchange can be achieved by reversing its sign, or by conjugating a forward pulse with the bipartite parity mask, which changes the sign of every edge. Each option has its own pulse overhead.
+
+For transfer $x\to y$, choose $k=x\oplus y$. The vacuum is invariant; an $m$-photon amplitude acquires the $m$th power of the displayed one-photon phase. A known output number rotation corrects the complete mode state. The same mask translates all ports simultaneously, so unrelated source--destination demands may require scheduling. This is a permutation fabric for resonator modes, also usable on ports already carrying data when the desired permutation agrees globally.
+\newpage
+\section{Four ports and a fair exchange benchmark}
+For the square, a state loaded at 00 has the following uncorrected one-photon destinations. A superposition with vacuum makes each listed phase observable.
+\begin{center}\begin{tabular}{ccc}\toprule
+Address & Destination & One-photon phase\\\midrule
+00 & 00 & $1$\\ 01 & 01 & $i$\\ 10 & 10 & $i$\\ 11 & 11 & $-1$\\\bottomrule
+\end{tabular}\end{center}
+For example, the same $k=11$ sends 01 to 10 with phase $+1$. A single global phase correction for every input would give incorrect relative phases. A controller can precompute the required corrections port by port.
+
+\textbf{Competing implementations.} Let $h=|k|>0$. At the same maximum edge rate, and excluding phase pulses, tuning, and settling,
+\begin{center}\begin{tabular}{ll}\toprule
+Control available & Exchange time\\\midrule
+One enabled axis at a time, $h$ full exchanges & $h\pi/(2g)$\\
+All selected axes enabled concurrently & $\pi/(2g)$\\
+All edges enabled for spread and refocus & $\pi/(2g)$\\\bottomrule
+\end{tabular}\end{center}
+A full exchange on an axis swaps a disjoint matching of ports. The selected-axis terms commute, so concurrent exchange implements $(-i)^h X^k$ on the one-particle space. For the idle address a controller can bypass the sequence. Equal edge rate permits greater aggregate coupling when more axes are active. A hardware comparison should also fix the available total drive power, wiring, cross-talk, dwell time during phase programming, and the memory-to-port interface. The graph has $2^d$ modes and $d2^{d-1}$ edges. A $d$-bit command presumes calibrated half-cube addressing or a compiled bank of local phase operations.
+
+\textbf{Verification plan.} First measure the full complex transfer matrix for every mask using weak coherent inputs. Next entangle an independent reference with the source in $(|0_R0_x\rangle+|1_R1_x\rangle)/\sqrt2$, initialize the other ports in vacuum, and reconstruct the reference--target state after the prescribed phase correction. Report target population for a separately prepared one-photon input, wrong-port population, and unconditional Bell overlap. For uniform vacuum loss with number decay rate $\kappa$ and duration $t$, the target transmissivity is $T=e^{-\kappa t}$. The ideal phase-corrected Bell overlap is $(1+\sqrt T)^2/4$; pure dephasing can reduce it even when the target population is perfect. For this single-rail test a Bell overlap above $1/2$ witnesses entanglement. Repeat with matched direct exchange and with an intentionally dephased input as controls. Simultaneous traffic requires an additional multiport interference test and checks for nonlinear shifts at the intended occupation.
+\newpage
+\section{Sensitivity to exchange and mask calibration}
+Consider two systematic control errors. Both exchange pulses use the same actual edge rate $g(1+e)$ for their nominal durations; the second pulse reverses the sign exactly. Each selected address bit applies $\pi+\delta$ on its half-cube, with phases adding at their intersections. A controller that compiles a single parity mask per vertex has a different error model. Assume a static mask, uniform couplings and vacuum in unused ports.
+
+For one active bit write $U_\theta=\exp(-i\theta X)$, $\theta=\pi(1+e)/4$. The off-diagonal matrix element of $U_\theta^\dagger\operatorname{diag}(1,-e^{i\delta})U_\theta$, divided by the ideal transfer phase, is $\sin(2\theta)(1+e^{i\delta})/2$ for either input. For an inactive bit the two pulses cancel. Thus the corrected target amplitude for address weight $h$ is
+\[
+ z_h=\big[\cos(\pi e/2)\cos(\delta/2)e^{i\delta/2}\big]^h .
+\]
+Here only the nominal, known routing phase has been corrected. At fixed uniform survival $T$ the target population and unconditional single-rail Bell overlap are
+\[
+ P_{\rm target}=T|z_h|^2,\qquad F_{\rm Bell}=|1+\sqrt T\,z_h|^2/4.
+\]
+Tracing out the other ports gives a vacuum-loss channel with complex transfer amplitude $\sqrt T z_h$. A stable residual phase can be estimated interferometrically and removed, giving $(1+\sqrt{P_{\rm target}})^2/4$ at fixed population. The overlap exceeds the separable bound $1/2$ for a phase-corrected pure-loss channel precisely when $T>(\sqrt2-1)^2$ for ideal routing.
+
+\begin{center}\begin{tabular}{rrrrr}\toprule
+$h$ & $e$ & $\delta$ per active bit & $P_{\rm target}$ & $F_{\rm Bell}$\\\midrule
+2 & 1\% & $0^\circ$ & 0.99951 & 0.99975\\
+2 & 0 & $5^\circ$ & 0.99620 & 0.99620\\
+2 & 1\% & $5^\circ$ & 0.99571 & 0.99595\\
+4 & 1\% & $0^\circ$ & 0.99901 & 0.99951\\
+4 & 0 & $5^\circ$ & 0.99241 & 0.98863\\
+4 & 1\% & $5^\circ$ & 0.99143 & 0.98815\\\bottomrule
+\end{tabular}\end{center}
+These illustrative values set $T=1$ to isolate coherent errors. At $h=4$ a $5^\circ$ overrotation leaves a $10^\circ$ residual target phase. Measuring port populations alone misses this phase. A fair direct-exchange control uses the same $e$ on each simultaneously selected axis: after its nominal phase correction its amplitude is $\cos^h(\pi e/2)$. It matches the echo at $\delta=0$ and requires no half-cube phase mask. A hardware comparison should also measure noise from axis selection, edge-to-edge disorder, inversion mismatch and detuning. The example error levels are test settings, not measured tolerances.
+
+\newpage
+\section{Time-bin calibration and a blind Bell-state check}
+Use the two-bin interferometer of \emph{Time-Bin Records of a Phase Kick with Resonant Ancillas}, working sketch 0.6, Sec.~7, to compare the same coherent test pulse before and after routing. Store a small input tap as the reference; release it when a second tap from the addressed output arrives. Remove the nominal transfer phase for this input and address. Both taps are used during calibration only. For the Bell test disconnect the taps and retain the same router settings. The coherent probe should stay within the linear operating range validated for the quantum payload.
+
+Let $r,b$ be the complex reference and output samples. Impose a known phase $\theta$ on the reference. A balanced coupler has output energies proportional to $|e^{i\theta}r\pm b|^2/2$. Their normalized difference is
+\[
+ C_\theta=\mathcal V\cos(\phi-\theta),\quad
+ \mathcal V=\frac{2|r||b|}{|r|^2+|b|^2},\quad \phi=\arg(b/r).
+\]
+Measure $C_0$ and $C_{\pi/2}$ on interleaved repetitions. The argument of $C_0+i C_{\pi/2}$ gives the signed phase even with unequal, stable sample amplitudes. Both contrasts require calibrated output gains and a nonzero fringe visibility. For balanced samples a $10^\circ$ residual sends $0.760\%$ of their combined energy to the nominal dark port; at quadrature the signed contrast is $+0.17365$.
+
+\textbf{Protocol.} Interleave a known-phase reference route (or calibrated mask) and the mask with an intentional $+5^\circ$ or $-5^\circ$ per-bit offset. Keep storage time, nominal pulse envelopes, and analyzer settings matched. Subtract the reference fringe phase modulo $2\pi$; this removes a common static path offset. Drift between shots and route-dependent reference offsets require independent checks. Two taps downstream of the router would share the very phase being measured. First estimate $\widehat\phi$ using only the coherent records. Freeze the resulting output rotation $e^{-i\widehat\phi\hat n}$ before collecting Bell data. Calibrating the underlying mask itself would be a separate intervention which could also change routing probabilities.
+
+\begin{center}\begin{tabular}{rrrrr}\toprule
+Active bits & Residual & Target population & Bell before & Bell after trim\\\midrule
+2 & $5^\circ$ & 0.99620 & 0.99620 & 0.99810\\
+4 & $10^\circ$ & 0.99241 & 0.98863 & 0.99620\\\bottomrule
+\end{tabular}\end{center}
+Section~3 settings: $T=1$, $e=0$, $\delta=5^\circ$. For measured amplitude $z$ including attenuation, the predicted gain at exact trim is $|z|(1-\cos\phi)/2$. The population $|z|^2$ is invariant under the trim. Compare corrected and uncorrected runs by unconditional reference--target Bell tomography, counting all preparations. A population change would indicate an additional amplitude effect. A residual Bell deficit beyond that predicted by $|z|$ would motivate checks for dephasing, drift or state-dependent transport. The numerical script \texttt{time\_bin\_calibration.py} verifies both phase signs, a common reference offset and the two Bell predictions.
+\newpage
+\section{Coherent address and an optional diagnostic}
+An independently prepared address register defines a stronger device. The ideal controlled operation takes the form $\sum_k |k\rangle\langle k|_C\otimes R_k$. With a fixed source, a superposed address can entangle the register with the output path. For example, an address selecting either 00 or 11 routes one excitation initially at 00 into
+\[
+ (|0_C\rangle|1_{00}\rangle-|1_C\rangle|1_{11}\rangle)/\sqrt2 .
+\]
+Here the minus sign is the known two-axis phase. For an unknown payload containing both vacuum and excitation, removing data-dependent phases may require joint address--mode corrections. A possible abstract resource is a controlled half-cube phase $\exp[i\pi |1\rangle\langle1|_{C_j}\sum_{x:x_j=1}\hat n_x]$ per address bit. A physical synthesis, decoherence budget, and control disentanglement during payload transfer remain open. Testing a coherent address requires interference or entanglement measurements on the control and path in addition to the classical-address benchmark.
+
+\textbf{Echo calibration.} For input 0 and general vertex phases $\phi_j$, port $k$ reads the Walsh amplitude $i^{|k|}2^{-d}\sum_j(-1)^{k\cdot j}e^{i\phi_j}$. A square supplies a control for two calibrated axes: fixed additive phase profiles factorize, hence $P_0P_{xy}=P_xP_y$ in the lossless model. A pair-pattern phase $\pm15^\circ$ sends $6.70\%$ to the pair port, whereas two additive axis phases of $\pm15^\circ$ each send $0.45\%$ there. Unequal attenuation or drift can also break the product test. The Walsh measurement checks the control fabric; classical interference suffices for this calibration.
+
+\textbf{Prior work.} Perfect hypercube transfer [1] has a close hardware precedent: Strauch and Williams [4] tune superconducting qubits to select resonant subcubes for arbitrary endpoint pairs and analyze disorder and decoherence. Pemberton-Ross and Kay [5] route states on regular spin networks using controlled phase operations. Kay [6] establishes restrictions on perfect multi-recipient routing under fixed free evolution. Here the inserted address mask changes the evolution between pulses. Optical Hadamard receivers [2] and controlled photonic routing [3] provide precedents for the interference and coherent-address ingredients.
+
+\textbf{Engineering contribution.} For a bosonic XOR permutation, Sections 2--4 connect an equal-edge-rate exchange benchmark to an explicit target-channel error amplitude. The two-bin measurement estimates its signed phase on coherent probes; the output correction is frozen before unconditional Bell tomography on independent quantum preparations. This sequence gives a falsifiable prediction for the recoverable Bell overlap at fixed target population. The relevant hardware comparison includes control overhead, latency and the unconditional channel.
+
+\textbf{Status.} Ideal passive-network derivation and numerical checks. The accompanying \texttt{router\_check.py} verifies all input phases for dimensions 2 through 4 and the parallel-exchange identity; \texttt{cube\_echo.py} checks the calibration masks and a differential attenuation example. The script \texttt{router\_errors.py} independently exponentiates the perturbed transfer matrices for every input and mask in dimensions 2 through 4. The uniform-loss Bell model is a baseline. No measured router fidelity or processor-level speedup is asserted.
+
+\small
+[1] M. Christandl et al., \href{https://doi.org/10.1103/PhysRevLett.92.187902}{Perfect State Transfer in Quantum Spin Networks} (2004).\par
+[2] C. Cui, J. Postlewaite, B. N. Saif, L. Fan and S. Guha, \href{https://doi.org/10.1038/s41467-025-59107-4}{Superadditive communication with the green machine as a practical demonstration of nonlocality without entanglement}, Nat. Commun. 16, 3760 (2025).\par
+[3] X. X. Yuan, J.-J. Ma, P.-Y. Hou, X.-Y. Chang, C. Zu and L.-M. Duan, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4510497/}{Experimental demonstration of a quantum router}, Sci. Rep. 5, 12452 (2015).
+\par
+[4] F. W. Strauch and C. J. Williams, \href{https://doi.org/10.1103/PhysRevB.78.094516}{Theoretical analysis of perfect quantum state transfer with superconducting qubits}, Phys. Rev. B 78, 094516 (2008).\par
+[5] P. J. Pemberton-Ross and A. Kay, \href{https://doi.org/10.1103/PhysRevLett.106.020503}{Perfect Quantum Routing in Regular Spin Networks}, Phys. Rev. Lett. 106, 020503 (2011).\par
+[6] A. Kay, \href{https://doi.org/10.1103/PhysRevA.84.022337}{Basics of perfect communication through quantum networks}, Phys. Rev. A 84, 022337 (2011).
+\end{document}

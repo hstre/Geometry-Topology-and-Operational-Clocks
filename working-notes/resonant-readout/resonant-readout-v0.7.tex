@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,graphicx}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{Geometry and operational clocks}\rhead{Working sketch 0.7}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\av}[1]{\langle #1\rangle}
+\begin{document}
+{\LARGE\bfseries Time-Bin Records of a Phase Kick\\[3pt] with Resonant Ancillas\par}
+{\large Identical system endpoints, distinguishable environmental records}\par
+Steffen Rentschler\hfill 13 December 2026
+
+\textbf{Research question.} Two preparations of a field mode can agree in instantaneous frequency, and even in their entire number distribution. Extending the operational-clock question in [5], can released time bins distinguish an early phase kick from a late one when the complete final system states agree?
+
+\textbf{Abstract.} Four sequential vacuum taps extract a total of five percent from a single squeezed mode. A uniformly random phase kick after the first or the third tap gives the same final system density matrix. Two intermediate bins distinguish the timings: their combined quadrature variance in vacuum units is $1.00305$ or $0.99034$, respectively. Under ideal sampling, 221,438 preparations per arm give an expected separation of three standard errors. A complementary two-bin interferometer converts an intervening relative phase into a mean dark-port population. As a worked input, an Einstein-frame evolution supplies a squeezed state with mean occupation $0.06091$. The spatial quotient selects an odd transverse mode. From Section 4 onward the readout depends only on the prepared state and applied operations: any source producing that state gives the same predictions. The recorded history is the timing of the imposed kick.
+
+\section{The geometric input}
+Use the source-free, zero-four-form solution ansatz of Part III, Appendix B.1 [1], on its smooth time-symmetric branch. On the spatial cover the metric is
+\[
+ -\dd t^2+R^2g_{S^3,1}+a^2(\dd r^2+\dd s^2)+c^2\sigma^2+g_{\rm flat,4},
+ \qquad \dd\sigma=N\,\dd r\wedge\dd s,\qquad \nu=|N|c/a^2 .
+\]
+Here $N\ne0$, all initial expansion rates vanish and $R_0=\sqrt{12}/\nu_0$. With $H_i=\dot i/i$ for $i=a,c,R$, $V=a^2cR^3$ and $\Theta=\dot V/V$, the three evolution equations are $(\partial_t+\Theta)(H_a,H_c,H_R)=(\nu^2/2,-\nu^2/2,-2/R^2)$. In particular $V(H_a+H_c)=0$. Write $x=a/a_0$. Then $c/c_0=x^{-1}$, the internal volume ratio is $x$, and $\nu/\nu_0=x^{-3}$. Reduction to constant four-dimensional Planck mass gives
+\[
+ \dd\tau=\sqrt{x}\,\dd t,\qquad a_E=\sqrt{x}R,\qquad m_E=\nu_0x^{-7/2}.
+\]
+At the symmetry point $a_E^{-1}\dd^2 a_E/\dd\tau^2=\nu_0^2/12>0$, although $\ddot R/R=-\nu_0^2/6$. On either side of the bounce the same $\nu$ labels two events. A reading of this geometric variable alone leaves the branch undetermined.
+\newpage
+\section{Collapse and the surviving oscillator}
+Set $X=\log x$, $Y=\log(R/R_0)$ and $\nu_0\dd t=e^{X+3Y}\dd h$. In harmonic time $h$, both logarithms and their initial derivatives vanish at zero, and
+\[
+ X''=\tfrac12e^{-4X+6Y},\qquad Y''=-\tfrac16e^{2X+4Y}.
+\]
+For $h>0$, $X'$ increases and $Y'$ decreases. After any fixed positive time, $Y$ falls at least linearly, so $X''$ is integrable and $X'\to p>0$. If $Y'$ were unbounded below, $2X+4Y$ would eventually decrease at least linearly, making $|Y''|$ integrable, a contradiction. These bounds also give continuation to all finite $h$. Write $Y'\to-rp$. Since $Y''$ is integrable and $2X'+4Y'$ is bounded, $e^{2X+4Y}\to0$. The volume-rescaled Hamiltonian constraint now reduces to $6r^2-6r-2=0$, so $r=(3+\sqrt{21})/6$. Both forces subsequently decay exponentially. In particular $a_E\to0$ and $\dd\tau/\dd h=(a_E/R_0)^3/\nu_0$ is integrable. With $\partial_h\log a_E\to-(r-1/2)p$ one obtains
+\[
+ a_E(\tau)\sim C(\tau_*-\tau)^{1/3}.
+\]
+The power $1/3$ is independent of $r$: the remaining proper time scales as $a_E^3$ for any negative finite limiting logarithmic slope in $h$. This is the familiar four-dimensional scaling for collapse dominated by scalar kinetic energy. Numerically $a_E$ reaches $1.01705\,a_E(0)$ at $\nu_0\tau=0.99719$, and $\nu_0\tau_*\simeq3.24385$. These conclusions concern the specified initial data and ansatz. Stability under more general data remains open.
+
+\textbf{Mode selection.} The internal form of $C_{\mu yh}$ carries sign $v=t$ along the projective loop of [1]. A descending outer one-form must therefore be odd under the antipodal pullback for either marking $k$. The Killing one-forms of the unit three-sphere ($\lambda=4$) are even. For $\lambda=9$, one admissible real transverse form is $\operatorname{Re}[z_1(z_1\dd z_2-z_2\dd z_1)]|_{S^3}$. Its radial contraction vanishes. The ambient holomorphic polynomial one-form is harmonic and co-closed, and its pullback by dilation has degree three. The tangential co-closed cone equation in four dimensions gives spherical Hodge eigenvalue $3^2$.
+
+\textbf{Preparation.} For conformal time $\dd\eta=\dd t/R$, the free transverse amplitude $v_\lambda=I A_\lambda$, $I/I_0=x^{3/2}$, obeys
+\[
+ v_\lambda''+[\lambda+a_E^2m_E^2-I''/I]v_\lambda=0 .
+\]
+Primes hereafter denote conformal derivatives. At the bounce the last two contributions are $12$ and $-9$. Specify a positive-frequency instantaneous oscillator vacuum at $\eta=-0.30$ using $v=1/\sqrt{2\omega}$ and $v'=-i\omega v$. At $+0.30$ the frequency agrees by symmetry. Relative to the identically defined fresh vacuum there, evolution gives a pure squeezed state with $n=|\beta|^2=0.06090736$ for $\lambda=9$. Shortening the symmetric window to $\pm0.15$ gives $0.00354754$. Occupation is preparation- and basis-dependent. This local oscillator is common to both markings; their discrimination in Part III uses global observables.
+\newpage
+\section{Electric probe and the price of a click}
+A comoving two-level probe couples to the orthonormal electric component of the selected real mode. Suppress the common local polarization factor and set $I_0=\nu_0=1$. The positive-frequency amplitude sampled in this normalization is
+\[
+ {\cal E}=(v'-I'v/I)/(I a_E^2).
+\]
+Use a fixed gap $\Delta=0.73464887$ and a $\sin^2$ switching envelope $\chi$ in Einstein proper time between $\eta=0.30$ and $0.45$. For fresh-vacuum mode functions define $C=\int\dd\tau\,\chi e^{i\Delta\tau}{\cal E}^*$ and $D=\int\dd\tau\,\chi e^{i\Delta\tau}{\cal E}$. The comparison keeps the switch and geometry identical. Finite switching contributes to the reference signal [2]. The probabilities below are leading coefficients per squared coupling and local profile.
+\begin{center}\begin{tabular}{lr}\toprule
+Preparation & Electric-probe excitation coefficient\\\midrule
+Fresh vacuum at $+0.30$ & $0.0003498253$\\
+Squeezed by the symmetric evolution & $0.0003362092$\\
+Same state, uniformly randomized squeezing phase & $0.0003928852$\\\bottomrule
+\end{tabular}\end{center}
+For the coherent state the amplitude is $\alpha^*C+\beta^*D$ in the convention $v_{\rm in}=\alpha v_{\rm ref}+\beta v_{\rm ref}^*$. Interference lowers the click rate by $3.89\%$. Uniform phase averaging removes the cross term and leaves an excess $n(|C|^2+|D|^2)$, or $12.31\%$ of the reference. These percentages refer to the contribution of the chosen mode. Independently prepared spectator modes may contribute to the total rate of a point detector.
+
+\textbf{Backaction check.} Evolve the mode and a ground-state qubit jointly with the switched electric interaction. Couple a second ground-state qubit over $0.45<\eta<0.60$ with the same gap and a new $\sin^2$ window. At unit normalized coupling, the first qubit clicks with probability $3.36094\times10^{-4}$ in the bounce preparation. The interaction flips field parity when the qubit flips, making the clicked branch orthogonal to the unmeasured field state. Conditional on no click the projection loss is $5.81\times10^{-8}$; averaged over outcomes it is $3.36\times10^{-4}$. The second qubit's click probability changes from $1.34432\times10^{-4}$ to $1.34478\times10^{-4}$ when the first probe is enabled. Thus a small effect on this particular next probe can coexist with a large disturbance in the rare clicked branch.
+
+\textbf{Choice of readout.} An ideal resonant number-exchange qubit has $P_e=\sum_j p_j\sin^2(gT\sqrt j)$. It detects excitations against a dark vacuum, but phase randomization leaves every $p_j$ fixed. The following comparison therefore uses a second oscillator and a phase reference. Its lab implementation assumes that the prepared mode can be held in a calibrated rotating frame during exchange.
+\newpage
+\section{Resonant quadrature readout and experimental test}
+Let $A$ hold the prepared state, $B$ start in vacuum, and couple them with $H/\hbar=g(A^\dagger B+B^\dagger A)$ on resonance for time $T$. After a known phase rotation, $B_{\rm out}=\sqrt{\epsilon}A_{\rm in}+\sqrt{1-\epsilon}B_{\rm in}$, with $\epsilon=\sin^2(gT)$. Disconnect $B$ and measure one quadrature relative to the preparation reference. With vacuum variance $1/2$ and $M=\sqrt{n(1+n)}$, the two arms predict [3]
+\[
+ V_{\rm aligned}=\tfrac12+\epsilon(n-M),\qquad
+ V_{\rm random}=\tfrac12+\epsilon n .
+\]
+Write $V_\pm=1/2+n\pm M$. In the aligned arm the unconditional retained-mode overlap with its original pure state is $F=[\prod_{\pm}((2-\epsilon)V_\pm+\epsilon/2)]^{-1/2}$. The mean extraction is $\epsilon n$. Both arms have the same number distribution.
+\begin{center}\begin{tabular}{rrrrr}\toprule
+Tap & $2V_{\rm aligned}$ & $2V_{\rm random}$ & $1-F$ & Runs per arm\\\midrule
+1\% & 0.99613 & 1.00122 & 0.0006055 & 1,389,159\\
+5\% & 0.98067 & 1.00609 & 0.0029561 & 55,001\\
+10\% & 0.96134 & 1.01218 & 0.0057365 & 13,585\\\bottomrule
+\end{tabular}\end{center}
+The run counts put the expected difference of sample second moments at three standard errors for independent preparations, known zero means and unit detection efficiency. For the random arm $\mathrm{Var}(Q^2)=2V_{\rm random}^2+3(\epsilon M)^2/2$; the extra term accounts for its mixture of Gaussians. At 5\% transfer the mean extraction is $0.00305$ quanta. For a subsequent weak linear probe, the excess over its vacuum response is multiplied by $1-\epsilon$, since all excess second moments undergo the same attenuation.
+
+\textbf{Decisive control.} Interleave aligned and phase-randomized preparations and rotate the homodyne phase by $\pi/2$. At 5\% transfer the aligned variance should switch from $0.98067$ to $1.03151$ in vacuum units; the random arm should stay at $1.00609$. Vacuum calibration, independent gain checks, phase jitter, thermal occupation and collection efficiency set the experimental error budget. Squeezed microwave fields coupled to artificial atoms provide relevant platform precedent [4]. A generic squeezed source tests the readout; testing the entire chain additionally requires implementing the calculated mode evolution and independently verifying its output phase. No laboratory data or hardware-specific sensitivity estimate is included.
+
+\newpage
+\section{Efficiency, phase jitter and a warm ancilla}
+Model the collection efficiency $d$ as vacuum loss after the tap. Let $n_b$ be the initial thermal occupation of the independent ancilla. In each aligned shot the quadrature angle has independent zero-mean Gaussian error of standard deviation $s$ in radians. A thermal ancilla both raises the observed variance and injects noise into the retained state. With vacuum variance $1/2$, set
+\[
+ v=\tfrac12+d[\epsilon n+(1-\epsilon)n_b],\qquad b=d\epsilon M,\qquad m=e^{-2s^2}.
+\]
+Then $V_{\rm random}=v$, $V_{\rm aligned}=v-bm$, and the orthogonal aligned-axis variance is $v+bm$. For zero-mean Gaussian data at fixed angle the fourth moment is three times the squared conditional variance. Averaging over angles gives the variances of the single-shot statistic $Q^2$:
+\begin{align*}
+ S_{\rm aligned}&=2(v-bm)^2+3b^2[(1+e^{-8s^2})/2-m^2],\\
+ S_{\rm random}&=2v^2+3b^2/2.
+\end{align*}
+The illustrative per-arm budget is $\lceil9(S_{\rm aligned}+S_{\rm random})/(bm)^2\rceil$. This criterion concerns an expected difference of three standard errors. Correlated gain drift and formal power at a specified false-positive rate require separate treatment.
+\begin{center}\begin{tabular}{rrrrrr}\toprule
+$d$ & $n_b$ & $s$ & $2V_{\rm aligned}$ & $2V_{\rm random}$ & Runs at 5\%\\\midrule
+1.00 & 0.00 & $0^\circ$ & 0.98067 & 1.00609 & 55,001\\
+0.80 & 0.01 & $5^\circ$ & 1.00004 & 1.02007 & 91,582\\
+0.36 & 0.01 & $5^\circ$ & 1.00002 & 1.00903 & 447,224\\\bottomrule
+\end{tabular}\end{center}
+The last efficiency is anchored to microwave homodyne tomography [6]; $n_b$ and $s$ are illustrative. In the middle row rotating the measurement axis changes $2V$ from $1.00004$ to $1.04010$ while the random control stays fixed. Interleaving the two axes therefore remains informative at the vacuum crossing. For the retained pure-state overlap, replace $\epsilon/2$ in the denominator of $F$ by $\epsilon(1/2+n_b)$. At 5\% the resulting projection loss rises from $0.296\%$ to $0.351\%$.
+\begin{center}\includegraphics[width=.94\linewidth]{tap-budget.pdf}\end{center}
+{\small Figure 1. Expected measurement cost and unconditional projection loss for the same tap. An admissible loss budget determines the operating point.}
+\newpage
+\section{Four time bins with identical final system states}
+In the rotating frame hold the prepared mode between four vacuum taps. Each tap extracts $q=1-0.95^{1/4}$ of the remaining excitation. Bin $j$ receives $w_j=q(1-q)^{j-1}$ of the input. The system retains $95\%$. Apply one uniformly random phase rotation to the system immediately after tap 1 (early arm) or tap 3 (late arm); disconnected bins retain their phases. If $\mathcal L_T$ is pure loss of transmissivity $T$, then $\mathcal L_T\mathcal R_\phi=\mathcal R_\phi\mathcal L_T$. Tracing out the bins therefore yields exactly the same main-system density matrix in both arms, even for a specified common value of $\phi$.
+
+Calibrate the known transfer phases and measure the same aligned quadrature of each bin. Before the event the vacuum-normalized variance is $1+2w_j(n-M)$; after averaging the phase it is $1+2w_jn$.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Event after & $B_1$ & $B_2$ & $B_3$ & $B_4$\\\midrule
+Tap 1 & 0.99507 & 1.00153 & 1.00151 & 1.00149\\
+Tap 3 & 0.99507 & 0.99514 & 0.99520 & 1.00149\\\bottomrule
+\end{tabular}\end{center}
+Measure the quadrature of $(\sqrt{w_2}B_2+\sqrt{w_3}B_3)/\sqrt{w_2+w_3}$, equivalently a weighted sum of the two homodyne outcomes from the same shot. Both bins sample the same phase in either arm. The effective fraction $w_2+w_3$ gives variance $1.00305$ for an early event and $0.99034$ for a late event. The fourth-moment calculation gives 221,438 runs per arm, versus 877,322 using bin 2 alone. If the mode stays fixed throughout the taps, a passive rotation collects all extracted signal in one mode. Temporal resolution here comes from the intervening event.
+
+\subsection*{Two-path control for differential phase drift}
+For this separate control, extract $\epsilon=0.05$ of the original mode in one tap, split that sample equally between two paths, apply a relative phase $\delta$, then recombine. The dark port receives fraction $T=\epsilon\sin^2(\delta/2)$ of the original mode. From the squeezed-vacuum number generating function its ideal on/off click probability is $1-[1+nT(2-T)]^{-1/2}$. At $10^\circ$ this is $2.31\times10^{-5}$ per preparation, or 129,529 preparations for a 95\% chance of at least one click with zero background. At $30^\circ$ the corresponding count is 14,713. A common phase before the splitter preserves the null. Differential loss or coupler imbalance can also populate the port.
+
+\newpage
+\section{Combining the cascade and interferometer}
+Store $B_1$ until $B_2$ is available. After compensating the deterministic storage and transfer phases, combine the two bins at a coupler weighted for their slightly different intensities. The dark output is
+\[
+ D_{12}=\frac{\sqrt{w_2}B_1-\sqrt{w_1}B_2}{\sqrt{w_1+w_2}} .
+\]
+If the intervening phase rotation is $\phi$, the input-mode coefficient in $D_{12}$ equals $\sqrt{w_1w_2/(w_1+w_2)}(1-e^{i\phi})$, up to a common phase. All unused inputs are in vacuum, so
+\[
+ \boxed{\av{D_{12}^\dagger D_{12}}=
+ n\frac{2w_1w_2}{w_1+w_2}(1-\cos\phi).}
+\]
+A phase common to both samples cancels, even when it varies uniformly between preparations. For a kick between taps 1 and 2 with phase uniformly distributed on $[0,2\pi)$, the predicted mean is $0.00077107$ photons per preparation. An event before both taps or after both gives zero in the ideal device. This is a mean occupation; a click probability additionally requires the number statistics and a detector model. The relative-phase test needs a populated input and does not rely on squeezing. The quadrature test does rely on its phase-sensitive second moment.
+
+\textbf{Compatible readouts.} Count photons in $D_{12}$ and perform homodyne detection on $B_3,B_4$ against the drive reference. These are different output modes. With isolated memories and no feedback, operations on the released bins leave the unconditional main-system state unchanged beyond the prescribed taps. Conditioning on their records can change the inferred main-system state. Counting $D_{12}$ and reading the separate original quadratures of bins 1 and 2 are alternative analyses. The 221,438-shot budget uses $B_2,B_3$ in the quadrature protocol; it is not a sensitivity estimate for the combined count/homodyne apparatus.
+
+\textbf{Discriminating control.} Interleave an intentional phase-kick run and a no-kick run with identical storage delays and coupler settings. Independently calibrate storage phase and path imbalance. A storage-phase error in bin 1 enters the relative angle in precisely the same way as a system phase kick. A null record from one preparation is inconclusive; a robust timing claim requires a measured dark-count baseline, memory stability and repeated trials.
+
+\textbf{Processor calibration.} Placing the first tap before a router and the second at its selected output measures the signed transfer-phase error against a stored reference. The companion \emph{An Addressable Hypercube Router for Resonant Quantum Modes}, sketch 0.5, Sec.~4, specifies the reference run and an independent Bell test of the predicted correction.\par
+\textbf{Reproduction.} Six Python scripts accompany the sketch. They test background evolution, finite-time mode response, sequential-probe backaction, resonant tapping, network transfer and the error budget. The network checks propagate the unitary tap matrices and integrate the phase ensemble. Figure 1 can be regenerated with \texttt{python network\_budget.py tap-budget.pdf}. All numerical readouts are model predictions; hardware calibration and independent validation remain open.
+
+{\footnotesize
+[1] S. Rentschler, \href{https://github.com/hstre/Geometry-Topology-and-Operational-Clocks/tree/main/Two-Photons-III}{\emph{Two Photons from the Klein Bottle III}}, v1.0, Apps. A--B.\par
+[2] J. Louko and A. Satz, \href{https://arxiv.org/abs/0710.5671}{\emph{Transition rate of the Unruh--DeWitt detector in curved spacetime}}, Class. Quantum Grav. 25, 055012 (2008).\par
+[3] C. Weedbrook et al., \href{https://arxiv.org/abs/1110.3234}{\emph{Gaussian Quantum Information}}, Rev. Mod. Phys. 84, 621 (2012).\par
+[4] K. W. Murch et al., \href{https://arxiv.org/abs/1301.6276}{arXiv:1301.6276} (2013).\quad
+[5] S. Rentschler, \href{https://ssrn.com/abstract=7154998}{operational-clock proposal, SSRN 7154998}.\par [6] F. Mallet et al., \href{https://arxiv.org/abs/1012.0007}{Quantum state tomography of an itinerant squeezed microwave field}, Phys. Rev. Lett. 106, 220502 (2011).}
+\end{document}

@@ -18,6 +18,10 @@ What can a local measurement miss? In the Klein-bottle papers, a half-translatio
 
 For **algebraic topology**, start with Part II, Section 4. It distinguishes existence of a flux lift from identification of different lifts. For **finite holonomy**, start with Part III, Sections 3–5. Its geometric embedding is kinematic. Appendix B specifies the assumptions behind the obstruction to a static vacuum.
 
+## Exploratory working notes
+
+A side project on [time-bin records and resonant-mode routing](working-notes/) grew out of the oscillator example in Part III. The notes document idealized models, their limits, and reproducible checks.
+
 ## A numerical example
 
 ![Loss records for a smooth control and a midpoint reset](Entropic-Clocks/tripod-supplement/loss.png)
