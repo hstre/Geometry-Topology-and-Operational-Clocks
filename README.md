@@ -22,6 +22,9 @@ For **algebraic topology**, start with Part II, Section 4. It distinguishes exis
 
 A side project on [time-bin records and resonant-mode routing](working-notes/) grew out of the oscillator example in Part III. The notes document idealized models, their limits, and reproducible checks.
 
+- [Time-Bin Records of a Phase Kick with Resonant Ancillas](working-notes/resonant-readout/resonant-readout-v0.7.pdf) · Steffen Rentschler. Sequential resonator taps distinguish early and late phase kicks that leave identical final system states.
+- [An Addressable Hypercube Router for Resonant Quantum Modes](working-notes/cube-echo/quantum-router-v0.5.pdf) · Steffen Rentschler. A quantum routing model compares phase-mask control with parallel exchange and tests a time-bin phase calibration through Bell-state fidelity.
+
 ## A numerical example
 
 ![Loss records for a smooth control and a midpoint reset](Entropic-Clocks/tripod-supplement/loss.png)
