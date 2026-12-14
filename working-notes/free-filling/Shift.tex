@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{sea}{HTML}{006963}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\color{sea}TWO PHOTONS\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small Draft 0.1 \quad 14 December 2026}
+\fancyfoot[L]{\small Steffen Rentschler}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+{\LARGE\bfseries A free filling with two photon sign reversals\par}
+{\large What a spectator half-period changes at the boundary\par}
+Steffen Rentschler \hfill Exploratory calculation
+
+\textbf{Result.} Compactifying one spectator direction and shifting it by half a period removes both fixed strata of the Part I construction. For periodic translations the resulting flat eleven-dimensional vacuum has eight parallel spinors and admits the zero topological flux lift. Both original photon signs survive. The exterior carries an additional flat circle holonomy. This answers a modified boundary problem.
+
+\section{Free action and field content}
+In units of coordinate periods one, take a rectangular product
+\[
+ \mathbb R^{1,1}\times\mathbb C_w\times T^5_{y,z,u,v,t}
+ \times T^2_{r,s}.
+\]
+Thus $v$ is one of four spectator circles. The same count is obtained from the six worldvolume directions of the erratum by compactifying four. Let $a$ and $h$ act by
+\begin{align*}
+ a:(w,y,z,u,v)&\longmapsto(w,-y,z+1/2,u,v),\\
+ h:(w,y,z,u,v)&\longmapsto(-w,y+k/2,-z,-u,v+1/2),\quad k=0,1 .
+\end{align*}
+The other coordinates are fixed. On the torus the group is the Klein four group. The unchanged linear $z$ direction of $a$ shifts by half a period. Both $h$ and $ah$ shift the unchanged linear $v$ direction by half a period. Thus no nonidentity element fixes a point, including at $w=0$. Without the $v$ shift, $ah$ has fixed points for both values of $k$.
+
+The full quotient is smooth, geodesically complete and locally flat. With zero four-form it solves the source-free classical two-derivative equations. No resolution, link charges or compensating branes enter this solution. The projected transverse plane is a cone of angle $\pi$ with an exceptional fibre at the apex. A projected cone is not a singularity of the total space.
+
+Away from the apex, follow the regular internal fibre around the cone once. The $z$ index of $g_{\mu z}$ changes sign. The internal linear part of $h$ has determinant $+1$, so for the parity-twisted three-form the $yz$ indices of $C_{\mu yz}$ also give $-1$. Both survive $a$, whose determinant is $-1$. Thus on the two zero modes
+\[
+ U_h\big|_{\{g_{\mu z},C_{\mu yz}\}}=-I_2 .
+\]
+This realizes simultaneous charge inversion on the two Abelian generators. It does not sort the pair. The two signs are identical, unlike the selective spectator reflection in the passive sorter.
+
+\newpage
+\section{Deck relations and spinor descent}
+Upstairs write $b,U,V$ for unit translations along $y,u,v$. Translation along $z$ is $a^2$. Direct composition gives
+\[
+ h^2=b^k V,\qquad hah^{-1}=b^k a^{-1},\qquad
+ hbh^{-1}=b,\quad hUh^{-1}=U^{-1},\quad hVh^{-1}=V.
+\]
+Also $aba^{-1}=b^{-1}$ and $a$ commutes with $U,V$. All remaining spectator translations are central. For spacelike Clifford generators squaring to $+1$, take
+\[
+ P_a=\pm\Gamma_y,\qquad
+ P_h=\pm\Gamma_{w_1}\Gamma_{w_2}\Gamma_z\Gamma_u.
+\]
+These commute and square to $+1$. The translation signs consequently satisfy
+\[
+ \epsilon_z=+1,\qquad \epsilon_y^k=1,\qquad
+ \epsilon_y^k\epsilon_v=1.
+\]
+Thus $v$ must be periodic. Either $y$ sign works for $k=0$, whereas $k=1$ requires periodic $y$. This distinction matters if one imports antiperiodic data from a different branch of the series. Inverting any translation preserves its sign.
+
+With all translations periodic the common invariant projector
+$(1+P_a)(1+P_h)/4$ has trace eight in the 32-dimensional spinor module. All three nonidentity Clifford monomials have zero trace. The flat zero-flux Killing equation is parallel transport, so there are eight real parallel spinors for either sign of each lift. An antiperiodic translation excludes parallel spinors.
+
+\section{Topological flux check}
+Let $\alpha,\beta$ be the mod-two characters dual to the finite generators $a,h$. Write $L_\gamma$ for the corresponding real line. The derivative representation gives
+\[
+ TM=6\mathbf1\oplus L_\alpha\oplus4L_\beta,\qquad
+ w(TM)=(1+\alpha)(1+\beta)^4.
+\]
+In particular $w_2=0$ and $w_4=\beta^4$. The map $[p]\mapsto \exp(4\pi i v(p))$ is globally defined. Its integral winding class reduces to $\beta$, since a lifted loop ends at a half-integral $v$ displacement precisely when its $h$ bit is one. Hence $\beta^2=0$ by pullback from the circle. This proves $w_4=0$ and allows $\widetilde c=0\in H^4(M;o_M)$ in the $m_c$ condition $\rho_2\widetilde c=w_4$ [1]. This is an existence statement. No classification of flat differential fields, quantum phases or prescribed nonzero boundary data is implied.
+
+\newpage
+\section{The boundary comparison}
+Truncate at $|w|=R>0$ and temporarily suppress the unchanged circles and worldsheet. On the boundary set $\theta=\arg w$ upstairs and use the physical angular coordinate $\varphi=2\theta$ of period $2\pi$. A generator of the boundary circuit acts as
+\[
+ (\theta,y,z,u,v)\mapsto(\theta+\pi,y+k/2,-z,-u,v+1/2).
+\]
+The transformation $v'=v-\theta/(2\pi)$ unwinds the translation on this mapping torus. It gives a diffeomorphism to the unshifted boundary with an extra product circle. It does not remove the metric datum. If $L_v$ is the physical circumference, the angular and circle block becomes
+\[
+ \frac{R^2}{4}\,d\varphi^2+
+ L_v^2\left(dv'+\frac{d\varphi}{4\pi}\right)^2 .
+\]
+The connection integral is $1/2$ modulo integers. A single-valued circle gauge transformation changes it only by an integer. The coordinate redefinition also uses an angular variable undefined at the apex.
+
+There is also a flat obstruction for the exact old exterior. On its Euclidean spatial cover the developed holonomy of the loop $ah$ has a fixed point: $w=0$, $y=-k/4$, $z=1/4$, $u=0$, with spectators arbitrary. Its linear part is nontrivial. In a complete smooth flat spatial filling this loop could neither be contractible (its holonomy would be trivial) nor act freely as a Euclidean deck transformation. This excludes complete flat product fillings retaining that exact affine exterior, not curved fillings.
+
+A mode with circle momentum number $n$ therefore acquires the relative factor $\exp(i\pi n)=(-1)^n$. For the two photon towers at zero other internal momentum the total sign is
+\[
+ \chi_n=-(-1)^n,\qquad
+ \chi_{2j}=-1,\quad\chi_{2j+1}=+1 .
+\]
+The odd tower carries nonzero Kaluza--Klein mass $2\pi|n|/L_v$ in natural units. The sign comparison concerns transport, not identical dynamics at fixed frequency. The $v$ action has half-period stabilizers at the old internal fixed loci over the apex. Thus the exterior circle connection need not extend as a principal circle over a smooth disk in the reduced base.
+
+\textbf{Scope for Part I.} The large-radius metric block has the same projected deficit $\pi$. Under the pure-tension four-dimensional Einstein interpretation it gives the same formal $1/(8G_4)$ at fixed $G_4$. This is not a microscopic tension calculation. No original OM5 link has been capped. Neither the old core, the old exterior with trivial marked circle holonomy, nor claims about relics are established here. Shrinking $L_v$ collapses a dimension and is not a smooth interpolation at fixed boundary data.
+
+\textbf{Reproduction.} Run \texttt{python3 shift.py} with NumPy. It checks affine relations, free shifts, signs, projector ranks and Fourier phases. The characteristic-class and metric arguments are analytic. This draft awaits independent review.
+
+[1] D. S. Freed and M. J. Hopkins, \emph{Consistency of M-Theory on nonorientable manifolds}, arXiv:1908.09916. Conventions for the unshifted action follow the Part I Correction and Addendum, sections on fixed sets and flux.
+\end{document}
