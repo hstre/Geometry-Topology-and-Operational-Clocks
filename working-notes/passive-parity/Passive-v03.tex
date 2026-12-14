@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{sea}{HTML}{006963}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\color{sea}TWO PHOTONS\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small Draft 0.3 \quad 14 December 2026}
+\fancyfoot[L]{\small Steffen Rentschler}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+{\LARGE\bfseries A passive parity sorter for two photons\par}
+{\large Pin-compatible path holonomy on the Klein bottle times a five-torus\par}
+Steffen Rentschler \hfill Exploratory calculation
+
+\textbf{Question.} Can a fixed path identification route the two original vector modes to different ports? We find a conditional yes. A spectator reflection separates the modes, but changes the chosen Pin structure. The half-translation repairs this mismatch for antiperiodic $y$. The junctions are prescribed in a free wave model. A smooth classical core realizes selected path holonomies. The junctions remain open.
+
+\section{A reflection that preserves the boundary conditions}
+Use unit periods on a rectangular cover with coordinates $(y,z,a_1,\ldots,a_5)$. The Klein-bottle deck transformations are
+\[
+ a:(y,z)\mapsto(-y,z+1/2),\qquad b:(y,z)\mapsto(y+1,z).
+\]
+Write $S:y\mapsto y+1/2$ and let $R_D$ reverse the spectator coordinates indexed by $D$. With $m=|D|$ and $p=m\bmod 2$, define $F_D=S^p R_D$. Upstairs,
+\[
+ F_D a F_D^{-1}=b^p a,\qquad F_D^2=b^p.
+\]
+Take Euclidean Clifford generators with $\Gamma_i^2=1$. Fix a Pin$^+$ lift $\widehat a=\pm\Gamma_y$, $\widehat b=\epsilon_y=\pm1$. Thus $a^2$ has periodic lift. The ordered product $U_D=\prod_{j\in D}\Gamma_{a_j}$ gives
+\[
+ U_D\widehat a U_D^{-1}=(-1)^m\widehat a .
+\]
+Inverted translations retain their spin signs. For odd $m$ the bare reflection fails the glide condition for either lift of $a$. Adding $S$ restores it exactly when $\epsilon_y=-1$, which we choose below. The shift alone would also fail for this choice.
+
+The square on quotient spinors is $(-1)^{m(m-1)/2}\epsilon_y^{-p}$. A single reflected axis gives order four on spinors, three give square $+1$. A path cycle can carry either lift because its generator has infinite order. We impose no order-two relation on the spinor transport.
+
+\section{What the two arms transport}
+At zero internal momentum the metric vectors transform by the internal matrix $A$, and the three-form vectors by $(\det A)\Lambda^2 A$. The glide therefore retains precisely
+\[
+ G_z=g_{\mu z},\quad G_i=g_{\mu a_i},\qquad
+ C_z=C_{\mu yz},\quad C_i=C_{\mu y a_i}\quad(1\le i\le5).
+\]
+For $s_i=(-1)^{\mathbf1_{i\in D}}$, $F_D$ acts on these four entries by $1,s_i,(-1)^m,(-1)^m s_i$, respectively. The shift has no direct action on these constants. Every odd test separates $G_z$ from $C_z$ if only this pair is populated.
+
+\newpage
+\section{Static interference and its cost}
+Give one arm the product fibre identification and the other the endpoint identification $F_D$ on an interval times the internal space. Their relative transport around the cycle is $U$, the bosonic sign operator above. Assume identical, flux-normalized free transverse channels. At each end use a reciprocal four-port junction
+\[
+ H=2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&H\\H&0\end{pmatrix}.
+\]
+Indeed $B=B^T=B^{-1}$. On equal free leads the conditions $(I-B)\Psi=0$ and $(I+B)\partial_{\rm out}\Psi=0$ give scattering matrix $B$ by inserting incoming and outgoing plane waves. They introduce no reflection into the incident pair of leads. For input $\psi$ on port one, the two outputs up to common phase are
+\[
+ \psi_\pm=\tfrac12(I\pm e^{i\delta}U)\psi,\qquad
+ P_{\rm wrong}=\sin^2(\delta/2)
+\]
+for a parity eigenstate in the probability formula. Matched arms give exact projectors. For wave number $q$ and length mismatch $\Delta L$, $\delta=q\Delta L$ in the absence of other phase errors. Errors of $1^\circ,5^\circ,10^\circ$ give wrong-port probabilities of $0.0076\%,0.1903\%,0.7596\%$. A superposition remains coherent across the outputs until a port is measured.
+
+\section{Three tests separate the two families}
+Use $D_1=\{1,2,3\},D_2=\{4\},D_3=\{5\}$. Encode the minus port by one. The tests commute on the bosonic modes.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Index & Metric code & Three-form code & Multiplicity per family\\
+\midrule
+$z$ & 000 & 111 & 1\\
+$1,2,3$ & 100 & 011 & 3\\
+$4$ & 010 & 101 & 1\\
+$5$ & 001 & 110 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Majority identifies the family. The two extreme ports isolate the original pair. A full binary tree uses seven two-path modules at three depths. Distinct states sharing a port retain their internal channels.
+
+\textbf{Minimality within diagonal spectator tests.} For $k$ tests let $c_i\in\mathbb F_2^k$ record reversals of spectator $i$ and $d=\sum_i c_i$. The metric codes form $M=\{0,c_1,\ldots,c_5\}$ and the form codes are $M+d$. Disjointness requires $d\ne0$ and at most one member of each pair $\{x,x+d\}$ in $M$. For $k\le2$ this permits at most one nonzero code $x\ne d$. The sum of the columns is then zero or $x$, a contradiction. This bound concerns fixed simultaneous sign labels. It does not cover arbitrary junctions.
+
+\textbf{Checks.} The supplied script projects all 28 candidate vectors, tests Clifford and deck identities, and exhausts 32 single and 1,024 double test choices. The model assumes balanced junctions and a nontrivial fibre identification. It supplies no dynamical mechanism for creating either.
+\newpage
+\section{Which tests admit a smooth flat core?}
+Let $X=K\times T^5$ with the lifts above. For odd $m$ take the eleven-dimensional space
+\[
+ \mathbb R^{1,1}\times(\mathbb C\times X)/\langle g\rangle,\qquad
+ g(w,x)=(-w,F_Dx).
+\]
+The action is free. Matching the unchanged $z$ upstairs requires zero glide exponent, after which an integral $y$ translation cannot cancel the half shift. The product metric descends smoothly and solves the classical bosonic vacuum equations with zero four-form. The projected transverse cone has angle $\pi$. Its tip has fibre $X/\langle F_D\rangle$. This construction does not resolve a different quotient with fixed points.
+
+The lift of the transverse half-turn commutes with $U_D$ and squares to $-1$. Upstairs $g^2=b$, so descent requires
+\[
+ -( -1)^{m(m-1)/2}=\epsilon_y=-1.
+\]
+Thus $m=1,5$ work, while $m=3$ fails for this filling. The smooth bosonic quotient exists in all three cases. No quantum flux or stability claim follows.
+
+Choose $D_1=\{1\},D_2=\{2\},D_3=\{1,2,3,4,5\}$. Metric codes for $z,1,2,\{3,4,5\}$ are respectively $000,101,011,001$. The form codes are their complements. They are disjoint and the extreme ports are singletons. Decode by lookup. These are separate local fillings, with no common multi-defect solution assumed.
+
+\section{An interference zero without junctions}
+Let $s$ run along the string. Take a monochromatic line source uniform in $s$, with only $A_s$ excited, in the linear massless sector. This is a transverse polarization for propagation in the cone plane. In Lorenz gauge the free equation reduces to scalar Helmholtz for $A_s$. For a source at $(a,0)$, $a>0$, the outgoing image solution up to source strength is
+\[
+ A_s=G(r_1)+\chi G(r_2),\quad G(r)=\tfrac i4 H_0^{(1)}(kr),\quad
+ r_{1,2}^2=(x\mp a)^2+y_\perp^2,
+\]
+where $x,y_\perp$ are external coordinates and $\chi=+1,-1$ for $G_z,C_z$. The two images enforce the quotient sign. At $x=0$ set $r^2=a^2+y_\perp^2$. For time dependence $e^{-ikt}$,
+\[
+ E_s=ik(1+\chi)G(r),\qquad F_{xs}=(\chi-1)\frac{a}{r}G'(r).
+\]
+The electric node for the odd channel coexists with a magnetic response. The even channel has the reverse selection in these components. Equal distances hold along a ray on the quotient. This gives a polarization-sensitive null test, with no general energy null or guaranteed intensity maximum. A detector coupling and a source must still be specified. The two signs are Abelian characters. No noncommuting transport is required.
+
+\small\textit{Context.} See A. S. Schwarz, Nucl. Phys. B 208 (1982) 141, and M. G. Alford and F. Wilczek, Phys. Rev. Lett. 62 (1989) 1071, for Alice strings and discrete gauge interference. The core proposal arose in a Claude review of draft 0.1.
+\newpage
+\section{A common gravitational diagnostic}
+Work locally away from the tip and source in a four-dimensional Einstein frame. Assume canonical, diagonal Maxwell kinetic terms at the background moduli, zero background fields and constant background scalars. Keep the leading, quadratic wave stress. Any other Ricci sources must be negligible or independently subtracted. This is a weak-field calculation, without a backreacted eleven-dimensional solution.
+
+Write $Y=y_\perp>0$ and use the local orthonormal axes $(x,Y,s)$. For the preceding phasor $B_x=\partial_Y A_s$, $B_Y=-\partial_x A_s$. In particular, the even field has a magnetic component omitted by an electric-only comparison. With cycle averages,
+\[
+ u=\frac{|E|^2+|B|^2}{4},\qquad
+ p_Y=T_{YY}=u-\frac{|E_Y|^2+|B_Y|^2}{2}.
+\]
+On $x=0$ the even field has only $E_s,B_x$, whereas the odd field has only $B_Y$. Hence, exactly in the free image model,
+\[
+ \boxed{p_Y=\chi u.}
+\]
+The dual polarization $(B,-E)$ has the same transverse versus longitudinal support. Any complex linear combination with its dual therefore obeys the same identity for matched image sources. Arbitrary illumination need not. The odd field has longitudinal tension and zero mean energy flux here. The pressure sign is not a propagation direction.
+
+\textbf{Three local tidal traces.} Take signature $(-+++)$ and define $D(V)=\langle R_{\mu\nu}V^\mu V^\nu\rangle$ for a unit timelike observer. This is the trace of the tidal tensor in the observer frame, up to the conventional sign of relative acceleration. Compare the same local wave average for $V_0=e_t$ and $V_\pm=\gamma(e_t\pm v e_Y)$. Traceless Maxwell stress and Einstein's equation give
+\[
+ D_0=8\pi G_4 u,\qquad
+ \frac{D_++D_-}{2}=8\pi G_4\gamma^2(u+v^2 p_Y).
+\]
+The flux term cancels under opposite boosts. Thus for $u>0$ and $0<v<1$,
+\[
+ \frac{(1-v^2)(D_++D_-)/(2D_0)-1}{v^2}
+ =\frac{p_Y}{u}=\frac{u_+-u_-}{u_++u_-}.
+\]
+Here $u_\pm$ are local energy densities of independent parity channels. At $v=1/2$ the mean boosted trace divided by $D_0$ is $5/3$ or $1$. These are frame comparisons at one event, not time averages along three widely separated paths.
+
+\textbf{Tolerance and limits.} At $ka=2$, $Y=a$ and $x=0.1a$, the pressure ratios are $0.9870$ and $-0.8769$. The first deviations are quadratic in offset by reflection symmetry. See \texttt{probe.py}. The absolute signal scales with $G_4 u$. No sensitivity estimate, single-quantum discrimination or nondemolition measurement follows. This diagnoses the local parity pattern in a prepared field, not the global geometry uniquely.
+\end{document}
