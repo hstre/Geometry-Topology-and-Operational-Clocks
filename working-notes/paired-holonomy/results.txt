@@ -21,3 +21,7 @@ three {'+++': 1, '++-': 1, '+-+': 1, '+--': 3, '-++': 3, '-+-': 1, '--+': 1, '--
 16 odd subsets: lift square checked
 core-compatible {'+++': 1, '++-': 3, '+-+': 1, '+--': 1, '-++': 1, '-+-': 1, '--+': 3, '---': 1}
 36 image field and derivative checks passed
+32 triangles: aa ab ba bb [0, 1, 1, 1] w2 for m=1,3,5 [0, 1, 0]
+50 triangles: aa ab ba bb [0, 1, 1, 1] w2 for m=1,3,5 [0, 1, 0]
+128 triangles: aa ab ba bb [0, 1, 1, 1] w2 for m=1,3,5 [0, 1, 0]
+242 triangles: aa ab ba bb [0, 1, 1, 1] w2 for m=1,3,5 [0, 1, 0]
