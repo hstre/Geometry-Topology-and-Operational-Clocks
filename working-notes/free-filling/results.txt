@@ -1,0 +1,4 @@
+four lift choices: invariant real dimension 8 (complexified rank)
+k 0 allowed (y,v) [(1, 1), (-1, 1)]
+k 1 allowed (y,v) [(1, 1)]
+21 Fourier phases passed
