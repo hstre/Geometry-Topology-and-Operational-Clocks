@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,microtype}
+\definecolor{sea}{HTML}{006963}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\begin{document}
+{\color{sea}\small TWO PHOTONS \quad / \quad RESEARCH NOTE 29 R3 \quad / \quad 14 DEC 2026}
+
+{\LARGE\bfseries Instability of a closed Einstein static model}
+
+{\color{sea}Steffen Rentschler \quad / \quad Flux, internal Casimir energy and moduli-blind radiation}
+
+\textbf{Conditional theorem.} Suppose a static solution of the reduced equations below exists, with positive moduli-independent radiation density $r$, fixed conserved momenta and any diagonal positive internal lengths. There is a real growing homogeneous mode $e^{\sigma t}$ in proper time satisfying
+\[
+ \boxed{\sigma^2>21\,k/a_*^2.}
+\]
+Here $R,S$ are nonnegative stiff energy contributions. The external scale and all seven log lengths are allowed to fluctuate. This test neither assumes the existence of a critical point nor determines the full eleven-dimensional fluctuation spectrum.
+
+\section*{1 \quad Constrained equations}
+Set the reduced Planck mass to one. Write $n=\log(a/a_*)$, $x=(y,A_1,A_2,A_3,B_1,B_2,B_3)$ for internal log lengths and $\kappa=k/a_*^2$. With $dt=e^{3n}d\tau$ define
+\[
+ G=I+\tfrac12\mathbf1\mathbf1^t,\quad M=\operatorname{diag}(-6,G),\quad
+ V=e^{6n}(F-D)+Q+r e^{2n}-3\kappa e^{4n}.
+\]
+In this gauge $M X''=-\nabla V$ for $X=(n,x)$ and the Friedmann constraint is $\mathcal E=X'^t M X'/2+V=0$. Radiation is minimally coupled with density $r e^{-4n}$. This follows also by multiplying the Friedmann equation by $e^{6n}$ and using the acceleration equation. No temperature-dependent moduli force is included.
+
+Assume fixed coefficients and the following scaling laws. At $n=0$, $Q=R+S$ where $R$ has no $y$ dependence and $S$ scales as $e^{2y}$. All terms of $F$ scale as $e^{-3y}$. Under a common internal log shift their respective weights are $12,6,-15$ and that of $D$ is $-18$. The static conditions $V=0$, $V_n=0$, $\nabla_x V=0$ imply
+\[
+ \kappa=R+S+2r/3,\quad F=8R+10S+6r,\quad D=6R+8S+5r,
+ \qquad D_y=-3F+2S .
+\]
+In particular $\kappa>0$ forces closed spatial sections in the FLRW ansatz. Here $F-D=2Q+r$ and $-15F+18D+12R+6S=0$. All unmarked values below are taken at this putative static point.
+\newpage
+\section*{2 \quad A one-axis bound from the winding sum}
+The needed estimate is
+\[
+ \boxed{D_{yy}+8D_y+12D\ge0.}
+\]
+Here $Y=Y_0 e^y$ is the reflected circumference, not a simultaneous volume rescaling. With the other lengths held fixed the instantaneous integrated kernel used here has the form
+\[
+ D=\frac{c}{Y}\sum_{(-1)^m\chi(v)=-1}
+ (Y^2m^2+v^t Bv)^{-11/2},\quad
+ m\in\mathbb Z,\ v\in\mathbb Z^6,\quad c>0 .
+\]
+$B$ is the positive spectator metric and $\chi(v)=(-1)^{\ell^t v}$ is the spectator translation character. For Part V it is odd on each $A$ axis. If the $y$ sign is periodic, only the first term of the following decomposition is needed.
+
+\textbf{Split before differentiating.} The indicator equals
+\[
+ {\bf1}_{\chi(v)=-1}+{\bf1}_{m\ {\rm odd}}\chi(v).
+\]
+The first term includes all $m$ and excludes $v=0$. Insert the Mellin integral with measure $s^{11/2-1}ds/\Gamma(11/2)$ and Poisson sum the $m$ Gaussian. The resulting terms have positive weights independent of $Y$ multiplying
+\[
+ Y^{-2}\exp(-b/Y^2),\qquad b=\pi^2 j^2/s\ge0 .
+\]
+For the second term instead Poisson sum the six spectator directions:
+\[
+ \sum_v\chi(v)e^{-s v^tBv}
+ =\frac{\pi^3}{s^3\sqrt{\det B}}
+ \sum_j\exp[-\pi^2(j-\ell/2)^tB^{-1}(j-\ell/2)/s].
+\]
+Every dual term is positive. Put $s=u/Y^2$. The prefactor $Y^{-1}$ and the remaining Mellin measure $s^{5/2-1}ds$ give $Y^{-6}$. The factor $e^{-u m^2}$ is independent of $Y$. Thus the second family has the form $Y^{-6}\exp(-bY^2)$ with $b\ge0$ independent of $Y$.
+
+For $f=Y^{-2}e^{-b/Y^2}$ and $z=2b/Y^2$, $(\partial_y^2+8\partial_y+12)f=(z^2+2z)f$. For $f=Y^{-6}e^{-bY^2}$ and $z=2bY^2$ the factor is $z^2+2z$. Both are nonnegative. Differentiation is legitimate locally: polynomial factors in the exponential argument are dominated by a constant times the same kernel at a slightly enlarged or reduced length, whose integral converges. The initial split is absolutely summable since $11>7$ and both pieces omit the origin.
+\textbf{Optimality for separate kernels.} The periodic small-$Y$ limit tests only the $Y^{-2}$ power. For a monic operator $\partial_y^2+\alpha\partial_y+\beta$, nonnegativity on both families separately at $z=0$ requires
+$\beta\ge\max(2\alpha-4,6\alpha-36)$.
+The resulting upper estimate $9F+4S+\alpha D_y+\beta D$ increases with $\beta$. Along the lower envelope its slopes in $\alpha$ are $D_y+2D=-12R-12S-8r$ below $8$ and $D_y+6D=12R+20S+12r$ above $8$. The unique optimum is $(8,12)$, feasible by the two polynomial identities above.
+\newpage
+\section*{3 \quad The full eight-variable pencil}
+Let $H=\nabla_x^2(F-D+Q)$, $q=\nabla Q$, and $A=4(R+S)+4r/3$. The one-axis estimate and the stationary relations give
+\begin{align*}
+ H_{yy}&=9F-D_{yy}+4S\\
+ &\le 9F+8D_y+12D+4S=-48R-34S-30r.
+\end{align*}
+Linearizing the constrained equations gives $V_{nn}=6A$, $V_{nx}=-6q^t$. For a mode with $\lambda=\sigma^2$ the full symmetric pencil is
+\[
+ \begin{pmatrix}
+ 6(A-\lambda)&-6q^t\\
+ -6q&H+\lambda G
+ \end{pmatrix}
+ \binom{\delta n}{\delta x}=0 .
+\]
+The two times agree to linear order at a static solution. For $\lambda>A$ eliminate the external variable. The remaining matrix is
+\[
+ P(\lambda)=H+\lambda G+\frac{6qq^t}{\lambda-A}.
+\]
+The last term is positive and cannot simply be dropped. Set $\lambda_0=21\kappa$, so $\lambda_0-A=17(R+S)+38r/3>0$. Since $q_y=2S$ and $G_{yy}=3/2$, its contribution on the unit coordinate vector $e_y$ is $24S^2/(\lambda_0-A)\le24S/17$. Consequently
+\[
+ e_y^tP(\lambda_0)e_y\le-33R/2-37S/34-9r<0.
+\]
+\textbf{Range of the axis test.} At $\lambda=c\kappa$ with $c>4$, the same estimate bounds the correction by $24S/(c-4)$. As $R/S,r/S\to0$, negativity of its limiting coefficient requires $3c/2+24/(c-4)<34$. The upper root is $c_*=(40+8\sqrt{10})/3\simeq21.7661$. At this root the coefficients of $R$ and $r$ remain strictly negative ($3c_*/2-48$ and $c_*-30$), so $r>0$ permits the endpoint itself. This ceiling applies only to the estimate using unrestricted energy ratios. No static solution realizing the limiting ratios is assumed.
+
+As $\lambda\to+\infty$, $P(\lambda)$ becomes positive definite. Its least eigenvalue is continuous above $A$ and vanishes somewhere strictly above $\lambda_0$. Lifting the null vector by $\delta n=-q^t\delta x/(\lambda-A)$ proves the claimed mode. This argument allows arbitrary mixing among the seven length fluctuations. It need not make $e_y$ an eigenvector.
+
+\textbf{Constraint.} At rest and at a critical point the linear variation of $\mathcal E$ vanishes identically. For the growing eigenvector $v$, the quadratic variation also vanishes since $v^t(\sigma^2M+\nabla^2V)v=0$. More strongly, the smooth unconstrained first-order flow has a nontrivial local strong unstable manifold by the unstable manifold theorem. Every trajectory on it tends to the equilibrium backwards in time. Conservation and continuity force $\mathcal E=0$ there. Thus the instability survives restriction to the physical energy surface even though that surface is singular at the equilibrium.
+\newpage
+\section*{4 \quad Meaning and verification}
+If $L_{\rm curv}=a_*/\sqrt{k}$ is the external curvature radius in units with light speed one, at least one perturbation has an e-folding time
+\[
+ \sigma^{-1}<L_{\rm curv}/\sqrt{21}\simeq0.21822\,L_{\rm curv}.
+\]
+An e-folding time is not a bound on the duration of a finely tuned pause. A trajectory with very small initial projection onto the unstable directions may stay close for much longer. The theorem excludes a stable static attractor under the stated assumptions. It does not show that the unstable eigenvector always has nonzero external component.
+
+\textbf{Model boundary.} The result uses the diagonal seven-length truncation, homogeneous conserved flux and momentum parameters, the instantaneous zero-temperature odd-winding term and an external radiation fluid with no direct moduli dependence. It does not combine the antiperiodic kernel with the protected BPS gas with moduli-dependent masses. No inference about general time-dependent backgrounds, extra stresses, or the full quantum compactification follows. An exactly periodic free spatial spin choice has $D=0$, already inconsistent with the static conditions for $r>0$.
+
+\textbf{Classical context.} Eddington [1] studied the homogeneous instability of Einstein's static world. Barrow et al. [2] distinguish perturbation sectors. Ellis and Maartens [3] consider evolution out of an asymptotically static past. The present bound tests the coupled length and scale variables using the reflected axis, without requiring the growing eigenvector to align with it. Radiation has no direct moduli force here. A gas whose masses vary with the moduli changes the Hessian and falls outside the theorem.
+
+\textbf{Checks for review.}
+\begin{enumerate}
+\item Check the winding indicator and which variables are Poisson summed in each term. The signs in the shifted dual Gaussian are important.
+\item Check the negative kinetic coefficient of $n$ and the positive rank-one term after elimination. These terms distinguish the argument from the fixed-scale test at fixed external scale.
+\item Check the constraint at the nonlinear level using the backwards limit of the unstable manifold.
+\end{enumerate}
+Run \texttt{python3 check.py} with SymPy and NumPy. The script checks the two differential polynomials, stationary substitutions, the relevant Hessian entries and the negative margin. A separate numerical stress test uses 256 synthetic eight-variable matrices satisfying the tested bounds. These are not examples of static solutions. The scripts do not prove the Poisson decomposition or the unstable manifold theorem.
+
+{\small This working note uses the reduced model of Parts IV and V as an assumption. Its algebraic and numerical checks do not constitute peer review.}
+
+\small
+[1] A. S. Eddington, On the Instability of Einstein's Spherical World, MNRAS 90 (1930), 668--678.
+
+[2] J. D. Barrow, G. F. R. Ellis, R. Maartens and C. G. Tsagas, On the Stability of the Einstein Static Universe, arXiv:gr-qc/0302094.
+
+[3] G. F. R. Ellis and R. Maartens, The Emergent Universe: Inflationary Cosmology with No Singularity, arXiv:gr-qc/0211082.
+\end{document}

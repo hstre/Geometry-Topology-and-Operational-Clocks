@@ -1,0 +1,9 @@
+Translation choices: 64 periodic: 1
+static requirements {D: 6*R + 8*S + 5*r, F: 8*R + 10*S + 6*r} volume curvature -306*S - 270*r
+Exponent and kinetic checks OK
+Poisson mode -2 -2 t**2 + 2*t
+Poisson mode -6 2 t**2 + 2*t
+Hyy upper -48*R - 34*S - 30*r Schur margin 33*R/2 + 37*S/34 + 9*r
+Quadratic energy and harmonic-time signs OK
+256 synthetic eight-variable pencils passed
+Kernel slopes and axis ceiling OK 21.76607376044901

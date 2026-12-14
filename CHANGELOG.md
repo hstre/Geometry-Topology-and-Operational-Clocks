@@ -1,5 +1,9 @@
 # Version history
 
+## 14 December 2026
+
+Added Research Note 29 R3 on homogeneous instability in a closed Einstein static model, with source, checks and reference output.
+
 ## 12 December 2026
 
 | Repository edition | Working draft | Scope |
