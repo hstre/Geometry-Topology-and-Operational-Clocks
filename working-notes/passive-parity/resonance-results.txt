@@ -1,0 +1,18 @@
+1000 linear inversion and drift checks passed
+equal rings: [0.08333333 0.16666667 0.16666667] T,P: [ 1. -1.] [1. 1.]
+estimator weights [[ -4.          -4.          -4.           4.           4.
+    4.        ]
+ [  4.66666667   4.66666667 -13.33333333  -6.66666667   5.33333333
+    5.33333333]]
+unit noise gains [ 9.79795897 17.96292478]
+L 0.08 square shifts/L^2 [ 0.08347128 -0.25003999 -0.16668455] curved axial shift/L^2 -0.16675567223846735
+L 0.04 square shifts/L^2 [ 0.08336779 -0.25001    -0.16667112] curved axial shift/L^2 -0.16668889617238447
+L 0.02 square shifts/L^2 [ 0.08334195 -0.2500025  -0.16666778] curved axial shift/L^2 -0.16667222267729986
+L 0.01 square shifts/L^2 [ 0.08333549 -0.25000062 -0.16666694] curved axial shift/L^2 -0.16666805558562814
+N, fractional sd, 3 sigma density, equivalent differential length for full signal 1 1.0000000000000001e-21 2.5949890785218323e+17 6.736096792653741e-18
+N, fractional sd, 3 sigma density, equivalent differential length for full signal 100 1.0000000000000001e-23 2594989078521832.5 6.736096792653741e-20
+N, fractional sd, 3 sigma density, equivalent differential length for full signal 10000 1e-25 25949890785218.316 6.736096792653739e-22
+N, fractional sd, 3 sigma density, equivalent differential length for full signal 1000000 1e-27 259498907852.1832 6.736096792653741e-24
+1000 nested-array checks passed
+nested noise gains [ 9.79795897 24.49489743]
+nested threshold at 1e-27, 1km 353862147071.1589
