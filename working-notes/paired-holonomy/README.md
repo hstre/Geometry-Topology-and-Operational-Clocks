@@ -1,3 +1,13 @@
 # Two photons and a determinant character
-Exploratory draft 0.1. Compile Paired.tex with pdflatex twice. Run python3 pair.py, python3 shift.py, python3 selective.py in that order. Compare combined stdout to results.txt. Requires NumPy and SciPy.
-Review targets: check the normalizer assumption and the ordinary Clifford adjoint on page 2, the two distinct affine relations on page 3, and the pullback of the four-sheet cover on page 4. The selective script includes extra checks on an earlier interferometer design. The theorem concerns free vector zero modes, not the full quantum theory.
+Review freeze 0.2, 14 December 2026. Research draft awaiting independent human review.
+
+The new section 4 calculation rules out every Pin+ structure for the smooth three-spectator quotient. Section 2 identifies the geometric pairing. Section 5 records the open question for larger linear holonomy groups. The scope excludes both radar and resonator proposals.
+
+Compile Paired.tex twice with pdflatex. With Python 3, NumPy and SciPy, run in order:
+
+    python3 pair.py
+    python3 shift.py
+    python3 selective.py
+    python3 cup.py
+
+Compare combined stdout with results.txt. The last check computes cup products from ordered triangles on the base Klein bottle. The section and pullback argument in the text transfers this calculation to the full space. The selective script includes extra checks on an earlier interferometer design.
