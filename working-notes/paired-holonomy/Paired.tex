@@ -5,16 +5,16 @@
 \definecolor{sea}{HTML}{006963}
 \pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}
 \fancyhead[L]{\small\color{sea}TWO PHOTONS\quad / \quad RESEARCH NOTE}
-\fancyhead[R]{\small Draft 0.1 \quad 14 December 2026}
+\fancyhead[R]{\small Review freeze 0.2 \quad 14 December 2026}
 \fancyfoot[L]{\small Steffen Rentschler}\fancyfoot[R]{\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \newcommand{\Z}{\mathbb Z}
 \begin{document}
 {\LARGE\bfseries Two photons and a determinant character\par}
 {\large Smooth Klein-bottle defects and the obstruction to selective transport\par}
-Steffen Rentschler \hfill Working draft for independent review
+Steffen Rentschler \hfill Frozen draft for independent review
 
-\textbf{Abstract.} For a flat seven-dimensional compactification with a single glide reflection as linear holonomy, the six metric and six parity-twisted three-form vector zero modes transform by the same orthogonal matrix up to its determinant. A lift preserving a periodic translation structure forces this determinant to be positive. In particular a parallel spinor excludes selective transport of paired vectors, even when the vectors mix. We give two smooth flat defect models. One reverses both original photons and preserves eight parallel spinors for periodic translations. The other reverses just one and requires an antiperiodic translation. Both admit a zero topological flux lift. The first changes the marked exterior of the original defect.
+\textbf{Abstract.} For a flat seven-dimensional compactification with a single glide reflection as linear holonomy, the six metric and six parity-twisted three-form vector zero modes transform by the same orthogonal matrix up to its determinant. A lift preserving a periodic translation structure forces this determinant to be positive. In particular a parallel spinor excludes selective transport of paired vectors, even when the vectors mix. We give two smooth flat defect models. One reverses both original photons and preserves eight parallel spinors for periodic translations. The other reverses just one and requires an antiperiodic translation. Both admissible models admit a zero topological flux lift. The three-spectator variant has no $\mathrm{Pin}^+$ structure. The first changes the marked exterior of the original defect.
 
 \section{The flat problem}
 Work with the free zero modes of eleven-dimensional supergravity at zero background four-form. The four external coordinates are a string worldsheet and a transverse plane. A monodromy may include an orientation-preserving transverse rotation. We compare internal indices after factoring out this common external transport. No internal-external mixing, duality transformation or independent twist of the three-form is included.
@@ -51,6 +51,8 @@ A transverse spin rotation commutes with $\Gamma_y$. Comparing with the lift of 
 
 One must also preserve the translation character under $R$ and check any additional group relations for a core. The displayed condition alone does not ensure a filling. Conversely positive determinant does not guarantee supersymmetry. Antiperiodicity on an arbitrary translation does not by itself give selective transport.
 
+\textbf{Geometric interpretation.} Fix a unit orientation symbol on the cover. The parallel form $\eta=e_y^*\otimes o$ descends with values in the orientation line of $X$ because the glide reverses both factors. Its existence uses no spinor. Wedging with $\eta$ identifies the metric covectors with the twisted two-form block. Under $f$ the form acquires precisely $\det B$. The lift condition selects when this identification is preserved.
+
 \textbf{Consequences.} For periodic translations the pairing intertwines every permitted monodromy and hence any product of them. Even a sequence of noncommuting mixers acts identically on paired inputs when all other operations also respect the pairing. In the general case the relative sign is a character. A single overall sign needs a reference path to be observable. No constraint is imposed here on probes coupling differently to the two fields.
 
 \textbf{Mixing test.} In a cubic $W$ lattice take $2q=(1,1,1,0,0,0)$ and cyclically permute the first three axes, then negate the first two. The new $2Rq$ differs by an even vector but is not parallel to $2q$. The glide normalizes correctly and both multiplets undergo identical mixing. This example changes the glide lattice from the rectangular example.
@@ -77,7 +79,7 @@ Here $h$ shifts $y$, and $a,ah$ shift $z$ along an invariant axis. We have $h^2=
 \[
  \widehat h^2=-(-1)^{m(m-1)/2}=\epsilon_y,
 \]
-so precisely $m=1,5$ descend for this filling. The $m=3$ bosonic quotient is smooth but fails this lift test. No choice of central lift sign changes the square.
+so precisely $m=1,5$ descend for this filling. The $m=3$ bosonic quotient is smooth but admits no $\mathrm{Pin}^+$ structure, as Section 4 confirms independently.
 
 \newpage
 \section{Topological flux and boundary data}
@@ -87,7 +89,14 @@ For joint reversal, $w(TM)=(1+\alpha)(1+\beta)^4$. The global circle map $\exp(4
 \[
  w(TM)=(1+\alpha)(1+\beta)^{m+2}.
 \]
-Both characters pull back from the two-dimensional quotient of the $(y,z)$ torus by the glide and $y$ half-shift. Indeed the action there is already free and projection is equivariant. The finite cover upstairs is the pullback of this torus cover, as is seen by matching the four sheets. Thus every degree-four polynomial in the two classes vanishes. For the allowed lifts in both examples the zero twisted integral class is available. This does not classify flat differential fields or quantum phases.
+The characters pull back from the Klein bottle $Q=T^2_{y,z}/\langle a,S\rangle$, where $S$ shifts $y$ by half a period. The action there is free, so equivariant projection identifies the four-sheet cover with the pullback. The projection $M\to Q$ has a section at $w=0$ and zero spectator and worldsheet coordinates. Thus pullback is injective and $w_4=0$ by dimension.
+
+\textbf{An intrinsic obstruction.} On $Q$, $\alpha=w_1(TQ)$ and $\alpha,\beta$ are independent by connectedness of the cover. The surface Wu formula [5] gives $u^2=\alpha u$ for degree-one classes, and $\alpha^2=0$ since $\chi(Q)=0$. Nondegeneracy of the mod-two pairing then gives $\beta^2=\alpha\beta\ne0$. Hence on $M$
+\[
+ w_2=\binom{m+2}{2}\beta^2+(m+2)\alpha\beta
+ =\begin{cases}0&m=1,5,\\ \alpha\beta\ne0&m=3.\end{cases}
+\]
+This excludes every $\mathrm{Pin}^+$ structure for $m=3$. For the allowed lifts the zero twisted integral class is available. Quantum phases remain open.
 
 \textbf{Why the old boundary matters.} Remove the $v$ shift in the joint construction. On the developed spatial cover the old $ah$ has a fixed point at $w=0$, $y=-k/4$, $z=1/4$, $u=0$ and has nontrivial linear part. A loop with this developed holonomy in the exact exterior could not become contractible in a flat filling. Nor could its Euclidean isometry act freely on the universal cover of a complete smooth flat spatial filling. This excludes that class of fillings. It does not exclude curvature or resolve the old source links.
 
@@ -114,7 +123,9 @@ Thus the selective core gives complementary zeros for paired inputs, whereas joi
 
 \textbf{Relation to previous work.} Freely acting quotient constructions have a long history in string compactification [2]. The comparison here concerns the determinant character, its affine compatibility with a glide lift and two explicit realizations. No priority claim is made for the shift mechanism or the Alice effect. The result is confined to flat geometric transport. A flux background can change the Killing equation, and a duality twist need not act by the tensor representations assumed here.
 
-\textbf{Checks and review status.} Run \texttt{pair.py}, \texttt{shift.py} and \texttt{selective.py} with NumPy and SciPy. The last two scripts are inherited from the working notes and include supplementary checks. Random orthogonal matrices test the representation identity, not crystallographic realizability. The proof covers arbitrary affine normalizers in the stated class. This AI-assisted synthesis awaits independent review.
+\textbf{Open question.} The theorem assumes that the internal linear holonomy is generated by a single reflection. For larger groups, when is there an equivariant pairing of the surviving vector spaces, and does a parallel spinor force its preservation? Even equality of their dimensions needs checking.
+
+\textbf{Checks and review status.} Run \texttt{pair.py}, \texttt{shift.py}, \texttt{selective.py} and \texttt{cup.py} with NumPy and SciPy. The cup test evaluates the pairing on four triangulations of $Q$. Random orthogonal matrices test the representation identity, not crystallographic realizability. The proof covers arbitrary affine normalizers in the stated class. The earlier draft received AI cross-checks. The revised argument awaits independent human review.
 
 \small
 [1] D. S. Freed and M. J. Hopkins, \emph{Consistency of M-Theory on nonorientable manifolds}, arXiv:1908.09916.
@@ -124,4 +135,5 @@ Thus the selective core gives complementary zeros for paired inputs, whereas joi
 [3] J. A. Harvey and A. B. Royston, JHEP 04 (2008) 018.
 
 [4] T. Okada and Y. Sakatani, \emph{Defect branes as Alice strings}, arXiv:1411.1043.
+[5] J. Milnor and J. Stasheff, \emph{Characteristic Classes}, Theorem 11.14 (1974).
 \end{document}
