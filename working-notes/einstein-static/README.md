@@ -2,7 +2,7 @@
 
 Steffen Rentschler · Research Note 29, revision 3 · 14 December 2026
 
-[Four-page note](Coupled.pdf) · [LaTeX source](Coupled.tex) · [Reference output](results.txt)
+[Zenodo DOI 10.5281/zenodo.25201815](https://doi.org/10.5281/zenodo.25201815) · [Four-page note](Coupled.pdf) · [LaTeX source](Coupled.tex) · [Reference output](results.txt)
 
 If a static solution exists in the stated homogeneous model with positive moduli-blind radiation, at least one mode grows. Its e-folding time is below 0.21822 curvature radii in units with light speed one. This does not bound the lifetime of a finely tuned trajectory.
 

@@ -30,7 +30,7 @@ For **algebraic topology**, start with Part II, Section 4. It distinguishes exis
 
 ## Static cosmology
 
-[Instability of a closed Einstein static model](working-notes/einstein-static/) · Research Note 29, R3. A conditional growth bound for coupled scale and length perturbations with moduli-blind radiation. Includes the derivation, two method-specific optimality results and reproducible checks.
+[Instability of a closed Einstein static model](working-notes/einstein-static/) · [Zenodo DOI 10.5281/zenodo.25201815](https://doi.org/10.5281/zenodo.25201815) · Research Note 29, R3. A conditional growth bound for coupled scale and length perturbations with moduli-blind radiation. Includes the derivation, two method-specific optimality results and reproducible checks.
 
 ## Exploratory working notes
 
