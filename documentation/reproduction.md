@@ -18,9 +18,10 @@ On Windows use `.venv\Scripts\activate` in Command Prompt. The runner uses tempo
 | [Part I](../Two-Photons-I/correction/) | Matrix identities and fixed-set checks. The copy of verify.py in Part II is identical so each can be used separately. |
 | [Part II](../verification/checks-II/) | Mapping tori, transport, finite cochains and marked examples. |
 | [Part III](../verification/checks-III/) | Cellular Smith forms, state counts, surface insertion and cochain examples. Keep cellular.py alongside the other scripts. |
+| [Part IV](../Part-IV-Casimir/) | Reflection traces, holonomy, winding sums and the spinor determinant. Floating-point comparisons use the tripod tolerances. |
 | [Tripod](../Entropic-Clocks/tripod-supplement/) | check.py integrates the model and writes curves.csv. results.txt records the expected output. The loss figure is supplied in PDF and PNG. |
 
-Ten script runs include the shared check twice. They test selected consequences of the arguments. They cannot verify every proof, the choice of physical model or experimental feasibility.
+Fourteen script runs include the shared check twice. They test selected consequences of the arguments. They cannot verify every proof, the choice of physical model or experimental feasibility.
 
 ## Rebuild the papers
 

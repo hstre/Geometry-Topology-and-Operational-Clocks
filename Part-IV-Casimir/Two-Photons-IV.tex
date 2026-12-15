@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=26mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183750}
+\definecolor{sea}{HTML}{006C65}
+\usepackage[colorlinks,allcolors=sea,pdftitle={Two Photons from the Klein Bottle IV},pdfauthor={Steffen Rentschler}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\color{sea}TWO PHOTONS FROM THE KLEIN BOTTLE\quad IV}
+\fancyhead[R]{\small Working draft 0.16}
+\fancyfoot[L]{\small S. Rentschler\quad /\quad 15 December 2026}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newtheorem{prop}{Proposition}
+\begin{document}
+{\Large\color{sea} Two Photons from the Klein Bottle IV\par}
+{\LARGE\bfseries\color{ink} When does a glide disappear from the Casimir energy?\par}
+{\large Free eleven-dimensional supergravity on nonorientable flat seven-manifolds\par}
+\medskip
+{\large Steffen Rentschler}\hfill Research draft for independent review
+\bigskip
+
+\textbf{Abstract.}
+We compare the parity-even free one-loop energy of eleven-dimensional supergravity on a compact nonorientable flat seven-manifold with half the energy on its orientation double cover. For every reversing holonomy, freeness leaves two rotation angles after removing two fixed axes and a reflection. The physical supertrace is $4(\cos\theta-\cos\phi)^2$. Positivity of the scalar image kernel converts this local character identity into an if and only if criterion for equality of the integrated energies. The criterion is independent of the compatible $\mathrm{Pin}^+$ lift. A Klein bottle times a five-torus satisfies it, whereas a single quarter-turn combined with a reflection and a translation need not. For the two-dimensional Klein bottle we find a discrepancy with the polarization weight in Eq.~(4.60) of Bento and Montero. A single reflection and a plane half-turn give different graviton traces even before specifying the intrinsic parity of the three-form.
+
+\section{The comparison}
+A free involution halves the internal volume. It need not halve the integrated vacuum energy: the projector includes a trace with a symmetry insertion. We ask when the entire reversing part of the projection vanishes, including for groups of order greater than two.
+
+Let $X=T^7/H$ be a compact flat manifold with $T^7$ its translation cover and $H$ a finite group acting freely by affine isometries. Write $H^+$ for the orientation-preserving subgroup, and assume $[H:H^+]=2$. Put $X^+=T^7/H^+$. The cover inherits the spin data. We compare energies per unit external four-volume in the same flat product frame, before any Einstein rescaling. The external factor is noncompact. All background field strengths vanish.
+
+We take the physical free multiplet, with intrinsic minus parity on the three-form under orientation reversal, and a compatible spatial $\mathrm{Pin}^+$ lift \cite{akp,fh}. We study the real determinant of the squared kinetic operators, omitting phases and interacting corrections. This is a spectral calculation and does not establish a globally consistent quantum M-theory background.
+
+\textbf{Related work.} Greene et al.~\cite{greene} study six-dimensional fields on a Klein bottle. We compare the example of Bento and Montero~\cite{bm} in Section 5. CasimirRFM~\cite{rfm} provides holonomy-trace tools. We evaluate reversing elements directly, without assuming software support for the parity convention here.
+
+For orientation-preserving actions Aparici, Basile, Bento and Montero~\cite[Sec.~5.1]{abbm} use $\mathrm{Spin}(8)$ characters. When the two chiral spinor traces agree, their product formula reduces to $(\chi_{8_v}-\chi_{8_c})^2$. They use it to establish a nonpositive twisted energy contribution. Our comparison isolates the reversing coset and gives its equality condition. No priority claim is made.
+\newpage
+\section{The orientation-cover criterion}
+Let $\mathcal K_X(s)$ be the internal physical heat supertrace, with positive bosonic sign. The external momentum integral is factored out. For $h\in H$ write $R$ for the linear part on the internal seven-space, and $V=\R^2\oplus\R^7$ for the transverse nine-vector, with the two exterior transverse axes fixed.
+
+\begin{prop}
+Each reversing element has internal spectrum
+\[
+ 1,1,-1,e^{i\theta},e^{-i\theta},e^{i\phi},e^{-i\phi}.
+\]
+Its signed physical character is $C(h)=4(\cos\theta-\cos\phi)^2$.
+For every $s>0$,
+\[
+ \mathcal K_X(s)-\tfrac12\mathcal K_{X^+}(s)
+ =|H|^{-1}\sum_{h\notin H^+} C(h)\,I_h(s)\ge 0,
+\]
+where $I_h(s)$ is the scalar periodic torus heat trace with insertion $h$. Equality for any one $s$ is equivalent to equality of the two cosines for every reversing element. For the energy convention of Section 4 this is also equivalent to $U_X=U_{X^+}/2$. Otherwise $U_X<U_{X^+}/2$ with common local subtraction.
+\end{prop}
+\begin{proof}
+If $1-R$ were invertible, solving $(1-R)x=t_h$ on the covering vector space would give a fixed point of the affine map $Rx+t_h$. Thus $+1$ occurs. The multiplicity of $-1$ is odd, and the multiplicity of $+1$ is even in seven dimensions. Removing two positive axes and one negative axis leaves two rotation planes, allowing angles zero and $\pi$.
+
+\textbf{Fermions.} In the 16-dimensional transverse spin representation the lift $U$ is, up to sign, a reflected-axis gamma matrix times two even rotation factors. A gamma matrix on a fixed axis anticommutes with $U$. Thus $\mathrm{tr}\,U=0$. The gravitino is the kernel of Clifford contraction $V\otimes S\to S$. This map is onto, and for a reversing element it intertwines the action with $-U$ on the image, since $U\Gamma(v)U^{-1}=-\Gamma(Rv)$ with $R$ extended trivially on the exterior axes. Both total and image traces vanish, hence so does the kernel trace. This works even at fixed momenta in the shifted fermionic lattice. The affine phase and either lift sign cannot alter zero.
+\newpage
+\textbf{Bosons.} Let $a=2\cos\theta$, $b=2\cos\phi$, and denote the coefficients of the following polynomial by $e_j$:
+\[
+ \det(1+tR|_V)=(1+t)^4(1-t)(1+at+t^2)(1+bt+t^2).
+\]
+The graviton contributes $e_1^2-e_2-1$ from the traceless symmetric square. The three-form contributes $-e_3$ from the intrinsic parity. Multiplication gives
+\[
+ C(h)=e_1^2-e_2-1-e_3=(a-b)^2=16\sin^2\!\frac{\theta+\phi}{2}\sin^2\!\frac{\theta-\phi}{2}.
+\]
+The sign on the three-form is essential. For a single reflection the two traces are $28$ and $-28$.
+
+\textbf{Projection.} The preserving terms in the group average give exactly half the inherited-cover supertrace. The remaining bosons use the periodic scalar kernel $K_{T^7}$ with
+\[
+ I_h(s)=\int_{T^7} K_{T^7}(s;x,hx)\,dx>0.
+\]
+Strict positivity follows by periodizing the positive Euclidean Gaussian. Thus different reversing elements cannot cancel one another. Each has a strictly positive minimum displacement by compactness and freeness. Its insertion is exponentially suppressed at small $s$, and is bounded at large $s$. Consequently
+\[
+ U_X-\tfrac12 U_{X^+}
+ =-\frac{1}{2(4\pi)^2|H|}
+ \sum_{h\notin H^+} C(h)\int_0^\infty s^{-3}I_h(s)\,ds
+\]
+is finite with the asserted sign and equality criterion. This proves the claim independently of the subtraction of the common local volume term.
+\end{proof}
+
+\newpage
+\textbf{Remark on Proposition 1 (elementwise invariant spinors).}
+For each reversing element let $U$ act on the complexification of the real transverse 16-dimensional $\mathrm{Pin}^+$ module. Then
+\[
+  \det\nolimits_{16}(I-U)=C(h)^2.
+\]
+Thus $C(h)=0$ precisely when this individual linear lift fixes a nonzero spinor. Complexification preserves the nullity of the real system.
+
+Write $U$ up to sign as $\Gamma_r$ times the two commuting spin rotations, with $r$ the reflected axis. Resolve the plane generators simultaneously, even for coincident angles. For $s,t=\pm1$ the rotation product acts by $\exp[i(s\theta+t\phi)/2]$. Each weight has multiplicity four because two of the four spin weight signs of $\mathrm{Spin}(9)$ remain unrestricted. A gamma matrix on a spare fixed axis commutes with both plane generators and exchanges the eigenspaces of $\Gamma_r$. Hence both signs of each phase occur twice for either lift. Pairing opposite weights gives
+\[
+\begin{aligned}
+ \det\nolimits_{16}(I-U)
+ &=\prod_{s,t=\pm1}\big(1-e^{i(s\theta+t\phi)}\big)^2\\
+ &=\left[16\sin^2\!\frac{\theta+\phi}{2}\sin^2\!\frac{\theta-\phi}{2}\right]^2
+ = C(h)^2 .
+\end{aligned}
+\]
+The character squares for preserving actions in \cite[Sec.~5.1, Eqs.~(5.19)--(5.21)]{abbm} provide a useful parallel. Here the odd three-form parity enters the reversing character.
+
+The fixed spinor may depend on the element. A global parallel spinor must satisfy all lifts simultaneously, including the translation signs. A single antiperiodic translation already prevents this. Equality with half the cover energy therefore leaves the absolute vacuum energy undetermined.
+
+\textbf{Arithmetic check.} The residual four-dimensional characteristic polynomial is integral after division by the removed linear factors. Finite order makes it a product of cyclotomic polynomials. Two quadratic rotation factors give $a,b\in\{-2,-1,0,1,2\}$, pairing equal real eigenvalues. The remaining possibility is a quartic of order $5,8,10,12$, giving $(a-b)^2=5,8,5,12$, respectively. The resulting candidate values are
+\[
+ 0,\ 1,\ 4,\ 5,\ 8,\ 9,\ 12,\ 16 .
+\]
+This is a character restriction, not a classification of manifolds.
+\newpage
+\section{Involutions and two free cyclic tests}
+For $r$ reflected internal axes with no other rotations, $r$ is odd. The case $r=7$ has no internal fixed direction and cannot occur in a free affine action. For the allowed involutions the character and the square of the linear lift are
+\begin{center}
+\begin{tabular}{r r r r r}
+\toprule
+$r$ & graviton & odd three-form & total & lift square\\
+\midrule
+1&28&$-28$&0&$+1$\\
+3&8&8&16&$-1$\\
+5&4&$-4$&0&$+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is $(-1)^{r(r-1)/2}$. An affine lift can require a negative translation sign when the linear lift squares to $-1$. Existence of a $\mathrm{Pin}^+$ structure by itself does not imply cancellation.
+
+\textbf{One quarter-turn.} On the unit square product torus in coordinates $(y,z,u,v,w)$ of dimensions $(1,1,2,2,1)$ let $J$ rotate a plane by $\pi/2$. Define
+\[
+ h(y,z,u,v,w)=(-y,z+1/4,Ju,v,w).
+\]
+The generator has order four on the torus. Every nonidentity power shifts $z$ nontrivially. Its spin lift upstairs is a reflection times a quarter-turn lift and has fourth power $-1$. Give $z$ antiperiodic spin sign and all other translations positive sign. This satisfies the fourth-power and conjugation relations. Both reversing elements have $C=4$, so $\mathcal K_X-\mathcal K_{X^+}/2=2I_h>0$, using $I_{h^{-1}}=I_h$. Here the orientation cover is the quotient by $h^2$, not the torus itself.
+
+\textbf{Two quarter-turns.} Replace $v$ by $Jv$ in the image. Now the fourth power of the spin lift is positive, so take periodic $z$. Both reversing insertions vanish. These examples separate freeness from the equal-angle condition.
+
+\textbf{Checks.} The script \texttt{holonomy.py} constructs the gamma-traceless subspace as a numerical null space and uses principal minors for the three-form. It tests 100 seeded angle pairs and 19 lattice pairs, the two lift powers and the shifted circle heat trace in both image and momentum form. The continuous pairs test the algebra only.
+\newpage
+\section{Klein bottle times a five-torus}
+Use unit-period coordinates $(y,A_1,A_2,A_3,B_1,B_2,B_3)$ in a constant metric $g$ with $g_{yi}=0$ for $i\ne y$. The orientation cover is the seven-torus. The glide has $\theta=\phi=0$, so Proposition 1 applies for every compatible translation sign. With periodic $y$ the fixed fermion momenta now exist, but their polarization trace is zero. In the following example we choose antiperiodic $y$.
+
+Write $b$ for unit translation in $y$, $z=B_3$ for the glide axis, and $a_g$ for reflection of $y$ followed by translation by $1/2$ in $z$. Then $a_g^2=T_z$ and $a_g b a_g^{-1}=b^{-1}$. On covering spinors use translation signs
+\[
+ \epsilon(n)=(-1)^{n_y+n_{A_1}+n_{A_2}+n_{A_3}}.
+\]
+Take a spatial $\mathrm{Pin}^+$ lift $\pm\Gamma_y$, with $\Gamma_y^2=1$, and the vector reflection on the vector index of the gravitino. The square agrees with the periodic $z$ sign. Conjugation preserves $\epsilon(b)=-1=\epsilon(b)^{-1}$. The other translations commute with the glide. These are consistent free-field boundary conditions for either lift sign. We use the intrinsic minus sign of the M-theory three-form under reflection~\cite{akp,fh}. The lift forces periodicity on $B_3$ only. Both signs on $y$ satisfy the conjugation relation. We choose antiperiodicity on $y$ and all three $A$ axes. With periodic $y$ the pure $y$ windings are absent from the odd sum, so the winding potential changes. The fermion fixed-mode argument below also uses our chosen sign.
+
+Choose light-cone directions in the noncompact factor. On the transverse nine-vector the reflection $R$ has eight positive and one negative eigenvalue. The physical bosonic polarizations are the traceless symmetric tensor and the intrinsically odd three-form. The gravitino has $9\cdot16-16=128$ real physical polarizations. For the trace with a glide insertion only fixed momenta contribute.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Field & Polarizations & Reflection trace & Momentum condition\\
+\midrule
+Metric &44&$(36+1)-8-1=28$&$m_y=0$\\
+Three-form &84&$-(\binom{8}{3}-\binom{8}{2})=-28$&$m_y=0$\\
+Gravitino &128&---&$m_y+1/2=0$ impossible\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two bosonic terms have the same eigenvalue and the same factor $(-1)^{m_z}$ on each fixed momentum. They cancel before integration. The glide exchanges the fermion labels $m_y$ and $-m_y-1$, giving zero trace. The projector $(1+\widehat a_g)/2$ thus leaves exactly half the covering supertrace for each proper time. An ordinary untwisted three-form would give a net bosonic trace of 56 on the fixed set before the translation phase, a useful wrong-parity control. This cancellation concerns the integrated free energy. It does not imply equality of local correlators.
+\newpage
+\subsection{Coefficient, sign and volume}
+Let $V=\sqrt{\det g}$ and $\alpha=(1,1,1,1,0,0,0)/2$ and let
+\[
+ K_\alpha(s)=\sum_{m\in\mathbb Z^7}\exp[-4\pi^2s(m+\alpha)^Tg^{-1}(m+\alpha)] .
+\]
+The four-dimensional energy density before the Weyl rescaling is
+\[
+ U_J=-\frac{128}{4}\int_0^\infty\frac{ds}{s}(4\pi s)^{-2}
+ [K_0(s)-K_\alpha(s)] .
+\]
+The denominator 4 combines the real determinant factor and the quotient projector. Poisson summation gives
+\[
+ K_0-K_\alpha=\frac{V}{(4\pi s)^{7/2}}\sum_n
+ (1-\epsilon(n))e^{-n^Tgn/(4s)} .
+\]
+The zero winding cancels. Every surviving term has weight two. Integrating gives
+\[
+ U_J=-64\,\frac{\Gamma(11/2)}{\pi^{11/2}}\,V
+ \sum_{\epsilon(n)=-1}(n^Tgn)^{-11/2}.
+\]
+This has length dimension $-4$. The quotient volume is $V/2$, so the four-dimensional Einstein rescaling multiplies $U_J$ by $(V_0/V)^2$ for a reference volume $V_0$ on the cover. Thus
+\[
+ \frac{U_E(g)}{|U_E(g_0)|}
+ =-\frac{V_0}{V}\frac{Z(g)}{Z(g_0)}=-D(x).
+\]
+Here $Z(g)=\sum_{\epsilon(n)=-1}(n^Tgn)^{-11/2}$, and $x$ denotes the log changes of diagonal lengths when the metric is diagonal. The same normalized shape function occurs on the cover for the same translation signs. The absolute integrated energies before rescaling differ by a factor of two. 
+
+\subsection{A second spectral calculation}
+The separate script \texttt{spectrum.py} compares the projected momentum sum with direct odd winding sums using $u=1/(4s)$. It evaluates $Z/V$ by the two representations with the same quadrature. Tests use reference lengths $(0.99588175025,1,1,1,1,1,1)$, a diagonal deformation $x=(.08,-.13,.14,.12,-.20,.03,.17)$ and a reference metric with $g_{A_1 B_3}/\sqrt{g_{A_1 A_1}g_{B_3 B_3}}=0.2$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Metric & $D$ from momenta & $D$ from windings\\
+\midrule
+Reference &1.00000000&1.00000000\\
+Deformed &0.98638584&0.98638584\\
+Sheared &1.03185372&1.03185372\\
+\bottomrule
+\end{tabular}
+\end{center}
+At cutoff 144 the largest observed relative discrepancy in $Z/V$ was below $10^{-8}$. This tests the free kernel at three points. It does not bound corrections from the evolving background.
+\newpage
+\section{A check of the two-dimensional Klein-bottle example}
+\textbf{Supersymmetric check.} Aharony, Komargodski and Patir~\cite[Sec.~2.2, Eq.~(2.7)]{akp} describe the glide with reversal of the three-form. For periodic covering translations the reflection projector preserves 16 of the 32 spacetime supercharges. In this background supersymmetry forbids a dilaton potential. The $64+64$ massless count below checks this interpretation. Other spin structures require the direct character calculation.
+
+Bento and Montero~\cite[Sec.~4.4, Eqs.~(4.54) and (4.60)]{bm} specify a single reflection and a half-shift, then use an angle list with one angle $\pm\pi$ in the $SO(9)$ character prescription of their Appendix F. Their footnote 15 explicitly sets aside details of the Pin lift. The erratum~\cite[p.~1, opening paragraph]{err} identifies a computational mistake in Section~5 and states, “No other part of the paper is affected.” We compare only the illustrative Klein-bottle insertion.
+
+\textbf{Matching the dimensions.} Their internal space is two-dimensional. Here we repeat the polarization count directly for nine noncompact dimensions and $K$, without the spectator five-torus. Seven external transverse axes and two internal axes still give nine physical transverse directions. Equation (4.54) therefore extends to $\mathrm{diag}(-1,1^8)$ when all external coordinates are fixed. The following entries are traces at zero internal momentum, where the translation phase is one.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Action & $44$ & $84$ & $128$ & even bosons\\
+\midrule
+Single reflection, odd three-form & 28 & $-28$ & 0 & 64\\
+Single reflection, ordinary three-form & 28 & 28 & 0 & 92\\
+Plane rotation by $\pi$ & 16 & 0 & 0 & 72\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row the two negative eigenvalues give $\mathrm{tr}_V=5$, hence $(5^2+9)/2-1=16$ on traceless symmetric tensors. The three-form trace is $\binom73-2\binom72+7=0$. The spin lift of a plane half-turn has trace zero. Thus the last row reproduces (4.60), but has determinant $+1$ on $V$. Neither changing the lift sign nor dropping the intrinsic three-form parity converts the first row into the last.
+
+\textbf{Domain of the spin formula.} For the reflection the coefficients of $(1-t)(1+t)^8$ through degree four sum to $1+7+20+28+14=70$. This formal substitution into the truncated exterior sum of Appendix F of~\cite{bm} fails because Hodge duality pairs $\Lambda^{9-j}V$ with $\Lambda^j V\otimes\det V$. The determinant reverses the sign of the paired traces here. The actual lift has trace zero. Independently, the metric trace alone is $(7^2+9)/2-1=28$.
+
+\textbf{Independent massless count.} At zero momentum the metric retains the nine-dimensional graviton, one vector and two scalars, giving $27+7+2=36$. The odd three-form retains components with one reflected index, giving a two-form and a vector, $21+7=28$. The sum is 64. Equivalently the projector gives $(128+28-28)/2=64$ bosons. With periodic translations the 128 fermions also project to 64. The plane rotation is a character control only. Its lift squares to $-1$, so no periodic fermion zero-mode count is implied for that row.
+
+\textbf{Consequence.} With the stated external action and three-form parity we obtain zero weight for the reversing insertion at every proper time, in disagreement with the weight 16 implied by (4.60). The identity contribution, including any dependence on torus spin signs, is separate. This comparison makes no claim about the de Sitter construction in Section 5 of~\cite{bm}.
+\newpage
+\section{Scope and conclusions}
+For the free multiplet the quotient test reduces to the two rotation angles of each reversing element. A single unequal pair produces a strict energy difference from half the orientation-cover result. The fixed-axis argument for the gravitino explains why the test does not require antiperiodicity on the reflected axis. Changing spin signs can still change the inherited cover energy. In particular with all translations periodic the torus supertrace vanishes, and for the simple glide the quotient energy vanishes as well.
+
+The equality concerns an integrated quantity. It does not imply equality of local stress tensors, parity-odd phases, flux-dependent determinants or individual spectra. The physical polarization calculation uses the noncompact light-cone directions and flat free operators with matching momentum weights. On a time-dependent flux background this last condition requires a separate calculation.
+
+\textbf{Dynamical scope.} If the normalized kernel is used as an instantaneous potential, its diagonal force agrees with the corresponding torus force. An anisotropic contraction driven by that term alone cannot identify the glide. The classical expansion problem with fixed flux coefficients is treated separately in Part V.
+
+\textbf{Reproducibility and review.} The package includes explicit polarization matrices, an independent component count and a dual evaluation of the winding sum. The draft and checks were developed with AI assistance. Independent specialist review of the Pin conventions and the comparison in Section 5 remains open.
+
+\begin{thebibliography}{9}\small
+\bibitem{greene} B. Greene, D. Kabat, J. Levin and M. Porrati, \emph{Compactification Without Orientation, or a Topological Scenario for CP Violation}, \href{https://arxiv.org/abs/2510.05270}{arXiv:2510.05270}.
+\bibitem{akp} O. Aharony, Z. Komargodski and A. Patir, \emph{The Moduli Space and M(atrix) Theory of 9d $N=1$ Backgrounds of M/String Theory}, Sec. 2.2, \href{https://arxiv.org/abs/hep-th/0702195}{hep-th/0702195}.
+\bibitem{fh} D. S. Freed and M. J. Hopkins, \emph{Consistency of M-Theory on Nonorientable Manifolds}, \href{https://arxiv.org/abs/1908.09916}{arXiv:1908.09916}.
+\bibitem{bm} B. Valeixo Bento and M. Montero, \emph{An M-theory dS maximum from Casimir energies on Riemann-flat manifolds}, JHEP 01 (2026) 099, \href{https://doi.org/10.1007/JHEP01(2026)099}{doi:10.1007/JHEP01(2026)099}.
+\bibitem{rfm} B. Valeixo Bento, \emph{CasimirRFM: A Mathematica package for Riemann-flat compactifications with Casimir energies}, \href{https://arxiv.org/abs/2607.26140}{arXiv:2607.26140}.
+\bibitem{err} B. Valeixo Bento and M. Montero, Erratum to~\cite{bm}, JHEP 07 (2026) 191, \href{https://doi.org/10.1007/JHEP07(2026)191}{doi:10.1007/JHEP07(2026)191}.
+\bibitem{abbm} M. Aparici, I. Basile, B. Valeixo Bento and M. Montero, \emph{Scale-separated AdS vacua on Riemann-Flat Manifolds}, \href{https://arxiv.org/abs/2610.27058}{arXiv:2610.27058}.
+\end{thebibliography}
+\end{document}

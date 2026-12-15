@@ -1,0 +1,6 @@
+100 continuous pairs and 19 lattice pairs passed. Values: [np.float64(0.0), np.float64(1.0), np.float64(4.0), np.float64(5.0), np.float64(8.0), np.float64(9.0), np.float64(12.0), np.float64(16.0)]
+quarter-turn planes 1 trace 4.0 fourth power -1
+quarter-turn planes 2 trace 0.0 fourth power 1
+shifted unit circle 0.01 0.5913050096987053 0.591305009698705
+shifted unit circle 0.03 0.9824773965275068 0.9824773965275067
+shifted unit circle 0.1 0.9999997227149673 0.9999997227149674

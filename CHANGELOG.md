@@ -1,5 +1,9 @@
 # Version history
 
+## 15 December 2026
+
+Added Part IV, research draft 0.16, including the elementwise spinor criterion and the Klein-bottle comparison. Integrated four checks and refreshed the checksum manifest.
+
 ## 14 December 2026
 
 Added Research Note 29 R3 on homogeneous instability in a closed Einstein static model, with source, checks and reference output.

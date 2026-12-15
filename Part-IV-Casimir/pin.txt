@@ -1,0 +1,1 @@
+328 checks, max determinant error 3.416831400311356e-13

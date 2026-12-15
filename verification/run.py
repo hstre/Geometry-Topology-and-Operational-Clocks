@@ -1,6 +1,7 @@
 """Run numerical and algebraic checks without touching archived outputs."""
 from pathlib import Path
 import math
+import os
 import re
 import subprocess
 import sys
@@ -32,6 +33,24 @@ for folder in [part1/"correction",root/"verification/checks-II",root/"verificati
             if not ok:
                 raise ValueError(f"Output differs from {ref}")
         print("PASS", script.relative_to(root))
+part4 = root/"Part-IV-Casimir"
+for name in ("comparison", "holonomy", "spectrum", "pin"):
+    script = part4 / (name + ".py")
+    ref = script.with_suffix(".txt")
+    with tempfile.TemporaryDirectory() as work:
+        output = subprocess.check_output(
+            [sys.executable, "-B", script], cwd=work, text=True,
+            env=dict(os.environ, OPENBLAS_NUM_THREADS="1"))
+    expected = ref.read_text()
+    if name == "holonomy":
+        # NumPy 2 displays scalar type names inside lists.
+        def normalize(s):
+            return re.sub(r"np[.]float64[(]([-+0-9.eE]+)[)]", r"", s)
+        output, expected = normalize(output), normalize(expected)
+    if not compare(output, expected):
+        raise ValueError(f"Output differs from {ref}")
+    print("PASS", script.relative_to(root))
+
 with fitz.open(part1/"original/ssrn-7114138.pdf") as src, fitz.open(part1/"Two-Photons-I-Reading-Edition-v1.1.pdf") as dst:
     if len(src)!=27 or len(dst)!=34 or any(p.get_pixmap().digest != dst[i+1].get_pixmap().digest for i,p in enumerate(src)):
         raise ValueError("Check original pages in Part I")
