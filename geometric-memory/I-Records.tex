@@ -1,0 +1,145 @@
+\pdfmapfile{+cm.map}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{006963}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\partpage}[2]{\newpage{\color{sea}\small RENTSCHLER \quad / \quad GEOMETRIC MEMORY \hfill #1}\section*{#2}}
+\newcommand{\key}[1]{\par{\color{sea}\bfseries #1}\quad}
+\raggedbottom
+\begin{document}
+{\color{sea}\small RESEARCH SKETCH I \quad / \quad GEOMETRIC MEMORY \hfill 15 DECEMBER 2026}
+
+{\LARGE\bfseries When does a geometric record survive?\par}
+Steffen Rentschler \quad $\cdot$ \quad Working draft for discussion
+
+\section*{1 \quad The difference between relaxation and repair}
+A coordinate can return exactly to equilibrium and still give the wrong answer. This paper isolates the missing hypothesis. A restoring force selects the equilibrium of the populations present after the fault. Only an independent constraint on those populations can make the original word recoverable. We exhibit eight separated records, a reversible write, and a sharp limit on a particular decision rule.
+
+\key{Three backgrounds.} M1--M8 start with a homogeneous expanding system. M9--M18 study alternative spectra and a marked space of shapes. The relaxation theorem below uses that space, not an identification of all its points with the initial scalar. M19--M24 introduce a discrete reference on a separately chosen spatial bundle. Assigning a population to a class is a choice by the controller. No field equation in these calculations enforces the assignment.
+
+\key{What the Klein bottle contributes.} Reciprocal lengths motivate a pair of distinguishable families. The observable is invariant under their exchange, so the alphabet uses only one side of the midpoint. This is a useful consistency check on a proposed record. The same algebra applies to other reciprocal families and cannot identify the topology from the signal.
+
+\key{Resource accounting.} A write imports a prepared port and exports the previous state. A repair consumes prior information and leaves a fault record. Neither operation closes a thermodynamic cycle unless the port, controller and export channel can be restored. The workload numbers below use a proxy observation of the class. The one-bit sensor in Sketch II cannot supply that observation by itself.
+
+\key{Reading guide.} Sections 2--6 adapt the corresponding derivations of the archived review draft. M labels refer to the preserved research notes. All results are conditional on the specified effective dynamics.
+\partpage{M1--M5}{2 \quad Eight preparations and an exchange gate}
+Let $A,B$ be the two positive family weights in the homogeneous expanding model of M1, measured in units $\delta=10^{-9}$. The initial totals are $t,660-t$. Geometry, expansion, initial scalar force and the summed occupation at each momentum agree across preparations. The family assignments and cross moments differ. Under the bounded evolution of the precursor Notes 18--20, $u_\infty=\log(A_\infty/B_\infty)$. Thus
+\[
+ d={660\min(A,B)\over A+B},\quad y=\tfrac12{\rm sech}\,u,\qquad
+ y_\infty={d_\infty(660-d_\infty)\over d_\infty^2+(660-d_\infty)^2}.
+\]
+The right side increases for $d<330$. M1 bounds each family drift from $s$ by $e(s)=0.000714[s+18+\sqrt{650000(s+18)}]$. Inserting opposite extreme errors gives the following outward bounds. The $d$ bounds hold from log expansion $N=4.5$ onward. The $y$ bounds concern the limit.
+\begin{center}\small
+\begin{tabular}{crcc@{\qquad}crcc}\toprule
+Word&$t$&$d$&$y_\infty$&Word&$t$&$d$&$y_\infty$\\\midrule
+000&125&116.78--133.39&.20549--.23803&100&227&216.71--237.40&.39457--.42700\\
+001&149&140.15--158.01&.25133--.28639&101&255&244.39--265.69&.43694--.46341\\
+010&174&164.59--183.56&.29921--.33547&110&284&273.16--294.89&.47119--.48881\\
+011&200&190.11--210.02&.34768--.38324&111&318&307.02--328.99&.49517--.50000\\\bottomrule
+\end{tabular}\end{center}
+For reciprocal masses $e^{\pm u/2}$ the neutral pair gap is $E=2\cosh(u/2)=\sqrt{2+1/y}$. M2 assumes an isolated transition and phase control. Its five independent 12-bit estimates at fixed gap have median failure probability below $0.00088$. This analog channel reads the word. The binary sensor in Section 8 reads a separate observable.
+
+\key{Proposition 1.} In matched normalized canonical coordinates the map
+\[
+ (z_D,z_P)\longmapsto
+ (z_D\cos\theta+z_P\sin\theta,\ z_P\cos\theta-z_D\sin\theta)
+\]
+is an orthogonal rotation acting identically on positions and momenta, hence symplectic. At $\theta=\pi/2$ the data receive the prepared port state, and the port carries the old state up to parity. No inference of the old covariance is required. If both banks retain identical coupling, their summed quadratic force is invariant. To write the geometric record we isolate the port from the scalar after exchange. Its parked energy still enters the expansion law.
+
+M4 bounds the residual population mixture for independent centered inputs. Sufficient transferred fractions $\sin^2\theta$ are 0.96 for a common angle and 0.985 per mode for independently varying angles. These are sufficient margins for this alphabet.
+\partpage{M5--M18}{3 \quad Finite writing and geometric relaxation}
+\key{One finite pulse.} M5 freezes canonical normalization at the initial frequencies and holds the port gaps fixed. It assumes control of both quadratures through
+\[
+ H_{\rm ex}(t)={\pi\over T}\sin^2(\pi t/T)
+ \sum_i(P_{D,i}Q_{P,i}-Q_{D,i}P_{P,i}),\qquad 0\le t\le T .
+\]
+The area is $\pi/2$. The store balances explicit switching work. For $T=100$, $N_i\ge12$, $1\le e^{-u_i/2}\le2.2$ and the specified initial reserve, the M5 bootstrap bounds instantaneous detuning by $9\,10^{-8}$ and eventual label error by $2.005$. This one-write estimate assumes ideal tuning and parking. It does not bound microscopic state fidelity.
+
+\key{Work over a cycle.} In the settled zero-momentum limit let $m=e^{-u/2}$, $F_b(m)=bm+(660-b)/m$ and $f(b)=\min F_b=2\sqrt{b(660-b)}$. At $m_b=\sqrt{(660-b)/b}$ the debit for a sudden exchange to $c$ is $(c-b)f'(b)$. The return after relaxation gives total debit
+\[
+ (c-b)[f'(b)-f'(c)]>0\quad (b\ne c)
+\]
+by strict concavity. The $125\to318\to125$ loop consumes 291.946 of 540 model units. Its first leg alone costs 305.991. A second identical outward leg exceeds the remaining reserve. Preparation of fresh ports is an additional resource.
+
+\key{Changing the effective geometry.} M7--M16 examine tracking, programmed potentials, vacuum spectra and wrapping charges. A common gap can cancel the desired force difference. A small error along the writing path can coexist with a large transverse force. M17 therefore prescribes positive gaps on a marked 38-dimensional product space. Its radius ratio reproduces the scalar gap functions along a line. Identifying that line with the original axion-dilaton trajectory would require an additional argument.
+
+\key{Hold dynamics.} Write $q$ for the scalar configuration, $v$ for scaled velocity, $B_0>0$ for parked energy and $V_b$ for the potential at fixed population. With primes denoting log-expansion derivatives, M18 uses
+\[
+ q'=v/h,\quad \nabla_Nv=-3v/2-\nabla V_b/h,\quad
+ 3h^2=K=B_0+V_b+\|v\|^2/2 .
+\]
+The force terms cancel in $K'=-3\|v\|^2/2$. The next section explains when this identity implies recovery of a particular equilibrium.
+\partpage{M17--M21}{4 \quad What a restoring force can recover}
+Use a positive generalized metric $A^tA$ preserving the exchange form on two six-axis blocks and a positive determinant-one matrix $C^tC$ on the upper plane. Let $K_i,W_i$ be the two sets of column norms of $A$ and $E,D$ the column norms of $C$. Here $E$ denotes a norm, distinct from the pair gap of Section 2. Set
+\[
+ U_-=(EW_1+DK_2)/2,\quad U_+=(EW_2+DK_1)/2,\quad
+ R=(E+D)\sum_{i=3}^6(W_i+K_i)/16 ,
+\]
+\[
+ V_b=bU_-+(660-b)U_++660R,\qquad s=U_-+U_+ .
+\]
+On the write line $(U_-,U_+,R)=(m,1/m,1)$. Away from it $s$ is a specified signal proxy. Its physical measurement remains an assumption.
+
+\key{Proposition 2 (fixed population).} On the complete marked cover with the M17 metric, take $0<b<660$ fixed and the positive equilibrium Hessian of M17. Every finite-energy trajectory of Section 3 converges to the equilibrium at $m_b$.
+
+\textit{Argument.} Along a geodesic each log column norm is of the form $\tfrac12\log\sum_i c_i^2 e^{2\lambda_i t}$. Its second derivative is twice a weighted variance. Products of norms are log-convex and the positive sum is convex. At the stationary point the 37 normal curvatures are positive and the tangent curvature in $u$ is $f(b)/4$. Local strict convexity gives a uniform positive outward slope on a small geodesic sphere. Convexity preserves this lower bound along minimizing rays. Thus sublevels are compact and no other stationary point exists. The largest invariant subset of $K'=0$ has $v=0$ and $\nabla V_b=0$, proving convergence.
+
+Changing $b$ changes the limit. In M18 a shift from 125 to 137 crosses the first decision boundary near 136.696. Perfect relaxation can therefore return a wrong word.
+
+\key{Adding a trusted reference.} M19 allows population conversion and an externally supplied reference $a$. Add $C_a(b)=2[f(a)-f(b)]+f'(a)(b-a)$ to $V_b$. Then
+\[
+ V_b+C_a(b)-660-f(a)
+ =[V_b-660-f(b)]+[f(a)+f'(a)(b-a)-f(b)] .
+\]
+Both terms are nonnegative. The second vanishes only at $b=a$ by strict concavity. This identifies the desired minimum. A wrong reference drives the same mechanism toward the wrong equilibrium. The sector coupling and dissipative conversion law are new ingredients.
+\partpage{M19--M30}{5 \quad A sharp limit for conditional repair}
+M19's eight-class example on $W_1$ has a trivial observed surface sign. For redundancy M20 changes to the marked group $G=\mathbf Z_4\oplus\mathbf Z_2^3$ on $W_0$, taking the classification from Part III, Theorem 5.1. The register is auxiliary. No common gravitational background for the two constructions is assumed.
+
+Encode each triple $xyz$ with $q=2(x\oplus z)+(y\oplus z)$. The triple indexes the reference assignment below. The original population dictionary of Section 2 remains unchanged.
+\begin{center}
+\begin{tabular}{crrrrrrrr}\toprule
+$xyz$&000&001&010&011&100&101&110&111\\
+$q$&0&3&1&2&2&1&3&0\\
+$a$&125&200&227&318&284&149&174&255\\\bottomrule
+\end{tabular}
+\end{center}
+One fault replaces any one coordinate, including an arbitrary cyclic replacement. Each binary flip changes the displayed bits of $q$ by a different nonzero XOR mask. Each invalid class therefore has two possible origins, obtained by changing $q$ or flipping the unique matching binary bit. All 48 directed single faults are detected. Of 96 directed double replacements, 24 land on another valid word.
+
+\key{Proposition 3 (M21).} Given exact observations of the damaged class, population $b$ and signal $s\ge2$, score each possible origin $a$ by
+\[
+ J_a=ar+(660-a)/r-f(a)+\lambda(b-a)^2,\quad
+ r=(s+\sqrt{s^2-4})/2,\quad\lambda=0.004 .
+\]
+Below the first collision score the true origin is unique if its score satisfies the bound. The weight $\lambda$ defines a fault scale without a likelihood interpretation.
+
+\textit{Proof.} For origins $a<d$ and $a\le x\le d$, the maximum score dominates the average with weights $(d-x,x-a)/(d-a)$. Minimizing this average gives $b=x$, $r=m_x$ and value
+\[
+ F(x)=f(x)-{(d-x)f(a)+(x-a)f(d)\over d-a}+\lambda(x-a)(d-x).
+\]
+Strict concavity gives a unique interior maximum. At that point $F'=0$ says the two original scores agree at the minimizing readings. Hence the lower bound is attained. Minimize these maxima over the twelve cube edges. The first collision is between 149 and 200 at $b\simeq174.18397$, $s\simeq2.26884$, with score $5.487006729936\ldots$. Equality permits ambiguity. This threshold concerns the displayed assignment and score only.
+
+\partpage{M22--M38}{6 \quad Faults, resources and measurement}
+\key{Where the record goes.} M22--M27 track the compensating group increment in a helper and consider exporting the repair record into distinguishable radiation modes. A scalar bath energy alone cannot specify which correction occurred. A carrier, conservation law, transfer rule and clean outgoing channel are separate requirements. M28--M30 use adaptive character queries for diagnosis. Three binary answers can distinguish the seven possibilities including idle when the baseline and single-fault promise hold. Access to several characters is essential.
+
+\key{A finite workload.} M31 simulated 64 trajectories per scenario, each with a reserve of 540, a cap of 120 rounds and termination at the first failure. The first three schedules step through ordered words in both directions. The fourth selects uniformly among the seven other words. A snapshot contains a random elementary fault or idle, together with continuous displacements. The Normal noise scales are 0.0005 in signal, 0.5 in population and 0.05 radians in phase. Stress quadruples these scales and doubles displacement ranges. Ideal removes measurement noise while retaining physical faults.
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+M31 outcome & Ideal & Normal & Stress & Random\\\midrule
+Successful rounds &7353&6533&566&911\\
+Trajectories reaching cap &45&34&0&0\\
+Reserve exhausted at write or feedback &19&15&0&63\\
+Abstention or invalid proposal &0&14&61&1\\
+Wrong valid word &0&1&3&0\\\bottomrule
+\end{tabular}
+\end{center}
+A candidate-membership interlock stopped all four false repairs in retrospective replay. That selected replay provides no prospective reliability estimate. M32--M37 vary write duration, monitoring, Poisson exposure, latency and recoil. They leave stationary throughput open. The workload uses proxy observations, an ideal export channel and a reduced diagonal geometry. It does not simulate the interferometer below.
+
+\key{Nondemolition for which observable?} Assume a hold Hamiltonian $H_0(t)=\sum_c \Pi_c\otimes H_c(t)$ preserving each marked class. A character sign $W=\sum_c w_c\Pi_c$, $w_c=\pm1$, commutes with the hold. Write $M=(I-W)/2$. An ideal pulse of area $\pi$ multiplying $M\otimes(I-X)/2$ on a flag with flip $X$ implements $(I-M)\otimes I+M\otimes X$ in the hold interaction picture. A definite class retains its internal evolution. Ignoring the flag maps $\rho$ to
+\[
+ (I-M)\rho(I-M)+M\rho M .
+\]
+A balanced pure superposition of opposite signs loses half its purity. Classical repeatability therefore leaves a genuine quantum disturbance.
+
+\key{Boundary of the result.} The M21 threshold belongs to the printed assignment. The archived exhaustive search over $8!$ relabelings reports 5.554279 for the best assignment. Neither score is a physical noise probability. The unresolved interface is a law coupling a marked class to the stored populations with a specified cost and a protected source of reference information.
+\end{document}

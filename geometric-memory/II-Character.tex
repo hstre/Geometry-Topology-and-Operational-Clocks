@@ -1,0 +1,81 @@
+\pdfmapfile{+cm.map}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{006963}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\partpage}[2]{\newpage{\color{sea}\small RENTSCHLER \quad / \quad GEOMETRIC MEMORY \hfill #1}\section*{#2}}
+\newcommand{\key}[1]{\par{\color{sea}\bfseries #1}\quad}
+\raggedbottom
+\begin{document}
+{\color{sea}\small RESEARCH SKETCH II \quad / \quad GEOMETRIC MEMORY \hfill 15 DECEMBER 2026}
+
+{\LARGE\bfseries One surface sign and an exact return\par}
+Steffen Rentschler \quad $\cdot$ \quad Working draft for discussion
+
+\section*{1 \quad What can the marked space tell a detector?}
+The Klein-bottle construction distinguishes a flat class from the part of it available to a particular measurement. We follow one binary character from a swept surface to a pair of paths. A uniform ring has a spectral obstruction. Two engineered mirror chains give a perfect port flag and an exact return on the entire twelve-dimensional sensor space. The topology selects the candidate sign. A separate transport assumption turns the sign into hopping phases.
+
+\key{Input from Part III.} Use the vertical orientation system and the marked splitting on $W_0$ of Part III, Theorem 5.1 and Appendix A.6. Write $Q=(q,x,y,z)$ in $\mathbf Z_4\oplus\mathbf Z_2^3$. For the eight code classes choose
+\[
+ q=2(x\oplus z)+(y\oplus z).
+\]
+The binary character of Section 2 restricts to $(-1)^{x\oplus y\oplus z}$. In particular 000 and 011 yield the same outcome. A claim of full word recovery from this experiment would therefore be false. The auxiliary flux must be controlled, and the marking must be specified. On the alternative bundle $W_1$ of M19 the same surface diagnostic is trivial.
+
+\key{Relation to the main series.} The equality of the cup-product pairing and a swept-surface evaluation is the part directly reusable in Part III. The perfect-transfer construction stands independently as a statement about four complex links. Neither result identifies the physical carrier of the other.
+
+\key{Measurement convention.} Read the orbital within the receiving site. An ideal flag can be copied without entangling a definite sign with the alternative port. For a superposition of signs the record generally destroys cross-sign coherence if ignored. Identity return of the isolated sensor makes no promise about erasing an external record.
+\partpage{M25--M41}{2 \quad From a surface character to two paths}
+\key{The observable.} Take the marked level-four compact pair of Part III on $W_0$ with vertical orientation system $o_v$. Away from defects let $H=dB$ and $G_c=dC-4B$, so $dG_c=-4H$. Adding a global twisted form gives
+\[
+ B_{\rm f}=B+G_c/4,\qquad dB_{\rm f}=0,\qquad dC-4B_{\rm f}=0 .
+\]
+Keep all overlap and trivialization data. The local equality $B_{\rm f}=dC/4$ alone would miss the residual class $Q_{\rm f}\in H^2(W_0;(\mathbf Z/4)_{o_v})$. For a lifted chain with $\partial S=4L$, smooth variations $b,c$ change the completed phase by
+\[
+ \int_S b-\int_L c+\tfrac14\int_S(dc-4b)=0 .
+\]
+This removes the smooth variation of the insertion. Carrier kinetic energy and the cost of the controls remain.
+
+Let $w=w_1(o_v)$. In M26 the intermediate circle bundle over $\mathbf{RP}^3$ has two disjoint sections with duals $U$ and $w=A+U$, where $A$ is the base generator. Then $Uw=0$ gives $w^3=A^2w$. Restricting the section dual to $w$ over the generator loop dual to $A^2$ yields the swept surface $\Sigma$. Consequently
+\[
+ W_\Sigma=(-1)^{\langle\bar Q_{\rm f}w^3,[W_0]_2\rangle}
+          =(-1)^{\langle\bar Q_{\rm f},[\Sigma]_2\rangle}.
+\]
+In the M38 marking the exponent is $(q\bmod 2)\oplus x$. Four of the eight codewords give each sign. Additional characters are required even on valid inputs.
+
+\key{Transport assumption.} A probe wrapped around the inner circle sweeps the surface along the base loop. Orientation reversal takes a fixed charge $r$ to $-r$ modulo four, selecting $r=2$ as the unique nonzero invariant choice. Assume coherent transport on four strips. Endpoint frame factors cancel around the loop. Including ring flux $W_R$ gives unit link phases $z_j$ with $\prod_j z_j=W_R W_\Sigma=W$. Prepare $W_R=+1$.
+
+For a uniform four-site walk the frequencies at positive flux are $0,0,\pm2g$ and at negative flux $\pm\sqrt2 g$, each twice. The opposite-site probability is $(1+W)\sin^4(gt)/2$. Irrational frequency ratio prevents a common nonzero full return. M41 extends the obstruction for a position flag to four adjustable edges with zero site potentials. We now allow three orbitals per site.
+
+\partpage{M42--M43}{3 \quad Exact return with twelve orbitals}
+\key{Obstruction.} In M42 each direct ring edge of strength $a$ also has a three-hop path via its own dimer. With uniform on-site energies $h,\Delta,\Delta$, a uniform phase gauge and cell labels by dimer origin, only the direct hopping contributes a momentum-dependent diagonal term. Thus
+\[
+ {\rm tr}\,H(k)=h+2\Delta+2a\cos k,\quad k=2\pi j/4+\arg(W)/4 .
+\]
+A scalar return at $T$ puts each sector spectrum on a shifted lattice of spacing $2\pi/T$. Equal block sizes cancel the shift in trace differences. The pairs $(0,\pi)$ and $(\pi/4,3\pi/4)$ force $4a$ and $2\sqrt2 a$ to be integer multiples of the same spacing. This excludes $a\ne0$. It leaves open a return restricted to one input.
+
+\key{Theorem 1.} There is a time-independent four-site Hamiltonian with local orbital mixing and adjacent-site hopping that reads $W$ at $\tau=\pi/g$ and satisfies $U(2\tau)=I_{12}$ for either sign.
+
+\textit{Construction.} At each site use $p_i,q_i,r_i$ and put $s_i^\pm=(p_i\pm q_i)/\sqrt2$ at the endpoints. Each row specifies a chain $v_0,\ldots,v_5$ and five forward phases.
+\begin{center}
+\begin{tabular}{c|cccccc|c}
+$L$&$s_0^+$&$r_0$&$p_1$&$q_1$&$r_1$&$s_2^+$&$(1,z_0,1,1,z_1)$\\
+$R$&$s_0^-$&$p_3$&$q_3$&$r_3$&$r_2$&$s_2^-$&$(\bar z_3,1,1,\bar z_2,1)$
+\end{tabular}
+\end{center}
+Use the perfect-transfer couplings of [1]. With $u_j$ from the relevant row, set
+\[
+ H_s={g\over2}I+{g\over2}\sum_{L,R}\sum_{j=1}^5
+ \sqrt{j(6-j)}\big(u_j|v_j\rangle\langle v_{j-1}|+{\rm h.c.}\big).
+\]
+\textit{Proof.} Rephase each open chain. Its hopping equals $g\sum_{\ell=1}^5 X_\ell/2$ on the permutation-symmetric subspace of five spins. Between weights $j-1$ and $j$ the forward and backward counts are $6-j$ and $j$, giving the square root above. In the $X$ basis the offset gives energies $g\{-2,-1,0,1,2,3\}$ per chain. At $\tau$ five spin flips and the offset give $(-i)^6=-1$. Restoring $A=z_0z_1$ and $B=\bar z_3\bar z_2$ yields
+\[
+ U(\tau)p_0=-[(A+B)p_2+(A-B)q_2]/2,\qquad A/B=W .
+\]
+Thus the sign selects a definite orbital. A site-only detector always sees site 2. A resolved ideal flag preserves the selected state. Integer energies in units of $g$ prove the full uninterrupted return.
+
+\key{Checks and attribution.} The M43 matrix checks cover 16 real sign patterns and 1024 seeded complex phase choices with binary product. The transfer mechanism is standard [1]. The comparison concerns the restricted trace obstruction and the explicit orbital arrangement. Sketch III examines additional path records.
+
+\small
+[1] M. Christandl, N. Datta, A. Ekert and A. J. Landahl, \textit{Perfect State Transfer in Quantum Spin Networks}, arXiv:quant-ph/0309131 (2004 version).
+\end{document}

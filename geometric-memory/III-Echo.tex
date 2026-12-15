@@ -1,0 +1,91 @@
+\pdfmapfile{+cm.map}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{006963}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\partpage}[2]{\newpage{\color{sea}\small RENTSCHLER \quad / \quad GEOMETRIC MEMORY \hfill #1}\section*{#2}}
+\newcommand{\key}[1]{\par{\color{sea}\bfseries #1}\quad}
+\raggedbottom
+\begin{document}
+{\color{sea}\small RESEARCH SKETCH III \quad / \quad GEOMETRIC MEMORY \hfill 15 DECEMBER 2026}
+
+{\LARGE\bfseries When can an echo protect a readout?\par}
+Steffen Rentschler \quad $\cdot$ \quad Working draft for discussion
+
+\section*{1 \quad A record outside the sensor}
+A perfect return of the isolated twelve-orbital sensor does not force its environment to return. We distinguish three tests. Does each arm leave the same oscillator state? Does each arm acquire the required phase? Has the measurement already rejected a branch? These questions explain why a successful echo at the level of forces can fail as a readout protocol.
+
+\key{Starting point.} In Sketch II two six-site mirror chains have arm projectors $P_L,P_R$, hopping scale $g$ and mirror time $\tau=\pi/g$. The relative phase of the two arms is a fixed binary sign. A port check at $\tau$ and a home check at $2\tau$ constitute one cycle. In the numerical model, all oscillators start in vacuum once. Joint success requires every check and final vacuum, without intermediate vacuum resets.
+
+\key{Three levels of evidence.} Section 2 uses exact forced-oscillator dynamics for arbitrary input states at closure. Section 3 asks whether a reciprocal spectrum can supply the assumed force. Section 4 compares finite simulations of distinct protocols. The conditional phase and the mode spectrum are design choices, not consequences of the sign character.
+
+\key{A useful counterexample.} Even when the oscillator closes, a common force $f_0$ changes the arm forces to $f_0\pm f$. At $\omega\tau=2\pi m$ the relative phase is $8\pi m f_0 f/\omega^2$. The correct port probability is $\cos^2(\Delta\phi/2)$. The phase is first order in the imbalance but the loss in probability is second order near zero. The coupling must also commute with the sensor. At the endpoints an arm difference mixes the two local orbitals.
+
+\key{Provenance.} The closure argument is adapted from the earlier review draft. The common-force check incorporates its archived review. The later tests use M45--M60.
+\partpage{M43--M44}{2 \quad When the path record disappears}
+Let $S=P_L-P_R$ be the difference of the chain projectors. It commutes with $H_s$ and $S^2=I$. At shared endpoints it mixes orbitals locally. Introduce a single lossless harmonic oscillator, $n=a^\dagger a$, with a constant force of opposite sign along the two arms,
+\[
+ H=H_s+\omega n+fS(a+a^\dagger).
+\]
+Here $f$ is a real coupling. Equal arm probabilities give $\langle S\rangle=0$ before the flag. The force variance remains nonzero for $f\ne0$.
+
+\key{Proposition 1.} For $\omega=2mg$ with positive integer $m$, the joint evolution at the flag time equals the M43 mirror tensored with the oscillator identity up to a common phase. Every initial oscillator state is allowed.
+
+\textit{Proof.} In each arm $\sigma=\pm1$ complete the square with $a+\sigma f/\omega$. With $D(z)=\exp(za^\dagger-\bar z a)$, multiplying the two displacements gives
+\[
+ V_\sigma(t)=e^{i(f/\omega)^2(\omega t-\sin\omega t)}
+ D(\sigma\alpha(t))e^{-i\omega tn},\quad
+ \alpha(t)={f\over\omega}(e^{-i\omega t}-1).
+\]
+At $\tau=\pi/g$, both the displacement and the rotation close. The remaining phase depends on $\sigma^2$ only. The mirror construction gives a deterministic port for each fixed sign. After an ideal flag copy the second half restores the sensor and mode. For independent modes this argument requires simultaneous closure of every coupled mode. Related conditional oscillator trajectories are used in trapped-ion gates [2].
+
+\key{Off resonance.} For an initial vacuum the two branches are coherent states with overlap $e^{-2r}$ at the flag, where $r=4(f/\omega)^2\sin^2(\omega\tau/2)$. The sign-correct probability is $(1+e^{-2r})/2$. Let $C=(V_+(\tau)+V_-(\tau))/2$. A correct resolved flag followed by projection onto home and vacuum has probability $|\langle0|C^2|0\rangle|^2$, since the returning link phases conjugate. For $f/g=0.2$ we obtain
+\begin{center}\small
+\begin{tabular}{crr}\toprule
+$\omega/g$ & Correct flag & Correct flag, home and vacuum\\\midrule
+1.00&86.3075\%&74.4898\%\\
+1.98&99.9960\%&99.9919\%\\
+2.00&100\%&100\%\\
+2.02&99.9961\%&99.9923\%\\\bottomrule
+\end{tabular}
+\end{center}
+At $\omega=g$ the unobserved mode closes at $2\tau$. The lost contrast at $\tau$ shows why checking only the end of the cycle is insufficient.
+
+
+\partpage{M45--M54}{3 \quad Which force does the model supply?}
+With centered hopping eigenvalues $x=j-5/2$, the moving sensor needs a force proportional to $xr$. If all gaps are proportional to a mass $m$, a fixed weighted inverse-gap sum scales as $1/m$. For $m_\pm=e^{\pm r}$ the slope-normalized odd response is $\sinh r$. It agrees with $r$ at first order only. This prevents a direct identification of the original axial tower with the target source.
+
+M52 adds an independent continuum with fixed measure. Integrating to a cutoff and subtracting before taking the limit gives
+\[
+ \int_0^\infty \left({1\over\sqrt{p^2+1}}-
+ {1\over\sqrt{p^2+m^2}}\right)dp=\log m.
+\]
+The difference of inverse hyperbolic sines tends to $\log m$ for $m>0$. This is an existence example with extra spectral data. M53--M54 replace an instantaneous response by dynamical auxiliaries. An exact identity for the continuum does not certify the truncated dynamics.
+
+\key{The observable that cannot be repaired later.} Let $V_j$ be the conditional unitaries after the mirror phase is removed, $p_j={5\choose j}/32$, and $C=\sum_jp_j V_j$. For any unnormalized accepted state $F$,
+\[
+ \|F\|^2-\|CF\|^2=\tfrac12\sum_{j,k}p_jp_k\|(V_j-V_k)F\|^2 .
+\]
+Expansion gives the identity. Later contractions cannot restore the lost norm. In a projected calculation one must add the weighted sector norm deficit. A pair before measurement instead has the same index in both factors, $\sum_j p_j V_j(-e)V_j(e)$. The linear term of each product is the commutator $[V_j(0),V'_j(0)]$. Opposite modulation alone does not force it to vanish.
+
+\small
+[2] W. Ge, B. Sawyer, J. Britton, K. Jacobs, J. Bollinger and M. Foss-Feig, \textit{Trapped Ion Quantum Information Processing with Squeezed Phonons}, arXiv:1807.00924 (2019 version).
+
+\partpage{M55--M60}{4 \quad The price of moving the check}
+Use the two peaks of M59 B and a fixed distortion $u_e\propto u(1+e\cos 2t)$ at unit mean square. Write $\langle q\rangle=\int_0^\pi u^2q\,dt/\pi$ and $X=\cos 2t$. Differentiating the normalized resonant moment gives $2(\langle X^2\rangle-\langle X\rangle^2)$. A bounded pulse cannot make this variance zero. Weight near the zeros of $X$ reduces it. This identity concerns the drive, not the complete probability.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+100 cycles & $-1\%$ first & No error & $+1\%$ first\\\midrule
+M59 B &99.750698&99.993811&99.762589\\
+Alternating cycles &99.756645&99.993811&99.756645\\
+Paired before check &99.990169&99.990175&99.990167\\\bottomrule
+\end{tabular}
+\end{center}
+Percent joint success for a definite sign at $D=40$, $\beta=0.2$, ten geometry levels, sixteen auxiliaries with total cutoff three and 1200 steps per block. The paired case halves the bare sensor hopping only. It requires a reversible modulation sign and twice the duration and integrated drive per cycle. At equal duration it yields 50 reads for every 100 baseline reads. The positive-first paired run gives 99.990279 percent at twelve levels and 1400 steps. There is no certified auxiliary truncation bound.
+
+\key{What survives the comparison.} The robust inference is the distinction between coherent cancellation and recovery of discarded probability. The narrow numerical margin above 99.99 percent has little bearing on the existence of a physical memory. Deriving independently switchable controls from one microscopic Hamiltonian remains open.
+
+\key{Separate diagnostic.} The archived weak-value calculation perturbs a single sector of M59 A and postselects a linear combination of final levels. A negative real conditional response is compatible with a positive unconditioned occupation. It is not a negative duration or evidence for a new propagation mechanism. The script and original output are included for independent review.
+\end{document}
