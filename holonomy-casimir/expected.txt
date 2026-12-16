@@ -1,0 +1,12 @@
+D=3 U=0.25 deltaV=-28.219839524
+D=3 U=0.50 deltaV=-1.235102219
+D=3 U=1.00 deltaV=-0.014769286
+D=4 U=0.25 deltaV=-130.114045129
+D=4 U=0.50 deltaV=-3.155399371
+D=4 U=1.00 deltaV=-0.023208466
+11D t=0.025 supertrace=1.04037608
+11D t=0.100 supertrace=27.95626197
+11D t=0.400 supertrace=35.75596229
+11D t=2.000 supertrace=36.00000000
+11D t=10.000 supertrace=36.00000000
+Checks passed
